@@ -1,0 +1,18 @@
+[
+  {
+    "id": 1,
+    "nom": "Administrateur",
+    "email": "admin@app.com",
+    "motDePasse": "admin123",
+    "role": "Admin",
+    "statut": "actif"
+  },
+  {
+    "id": 2,
+    "nom": "Utilisateur Standard",
+    "email": "user@app.com",
+    "motDePasse": "user123",
+    "role": "User",
+    "statut": "actif"
+  }
+]
