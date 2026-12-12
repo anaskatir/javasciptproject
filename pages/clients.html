@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Backoffice — Clients</title>
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/ventes.css" />
+</head>
+
+<body>
+    <header class="navbar">
+        <div class="navbar-brand">Backoffice Admin</div>
+        <div class="navbar-user">
+            <span id="user-info">Connecté</span>
+            <button id="btn-logout" class="btn">Déconnexion</button>
+        </div>
+    </header>
+
+    <div class="app-layout">
+        <aside class="sidebar">
+            <ul class="sidebar-nav">
+                <li><a class="sidebar-link" href="../dashboard.html">Tableau de bord</a></li>
+                <li><a class="sidebar-link" href="categories.html">Catégories</a></li>
+                <li><a class="sidebar-link" href="produits.html">Produits</a></li>
+                <li><a class="sidebar-link active" href="clients.html">Clients</a></li>
+                <li><a class="sidebar-link" href="commandes.html">Commandes</a></li>
+                <li><a class="sidebar-link" href="factures.html">Factures</a></li>
+                <li><a class="sidebar-link" href="utilisateurs.html">Utilisateurs</a></li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            <div class="page-header">
+                <h1 class="page-title">Clients</h1>
+            </div>
+
+            <!-- Le tableau : table.js écrit les titres et les lignes dans ces deux zones vides -->
+            <div class="card">
+                <!-- NOUVEAU : la barre de recherche et les 2 filtres -->
+                <div class="barre-outils">
+                    <div class="champ-recherche"><span>🔍</span><input id="recherche" type="search"
+                            placeholder="Rechercher"></div>
+                    <div class="groupe-filtre"><label for="filtre0">Ville</label><select id="filtre0"></select></div>
+                    <div class="groupe-filtre"><label for="filtre1">Statut</label><select id="filtre1"></select></div>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr id="entetes"></tr>
+                        </thead>
+                        <tbody id="corps"></tbody>
+                    </table>
+                </div>
+
+                <!-- Sous le tableau : choix 10 / 25 / 50 et changement de page -->
+                <div class="pied-tableau">
+                    <div class="tailles">
+                        <button type="button" data-taille="10">10</button>/<button type="button"
+                            data-taille="25">25</button>/<button type="button" data-taille="50">50</button>
+                    </div>
+                    <div class="pagination">
+                        <button type="button" id="precedent">‹</button>
+                        <span id="numero-page" class="page-courante">1</span>
+                        <button type="button" id="suivant">›</button>
+                        <span id="info"></span>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/storage.js"></script>
+    <script src="../js/table.js"></script>
+    <script src="../js/clients.js"></script>
+</body>
+
+</html>
