@@ -41,7 +41,7 @@
           <div class="kpi-value" id="kpi-produits">0</div>
         </div>
         <div class="card">
-          <div class="kpi-label">Clients</div>
+          <div class="kpi-label">Total Clients</div>
           <div class="kpi-value" id="kpi-clients">0</div>
         </div>
         <div class="card">
@@ -52,17 +52,34 @@
           <div class="kpi-label">Factures</div>
           <div class="kpi-value" id="kpi-factures">0</div>
         </div>
+        <div class="card">
+          <div class="kpi-label">Commandes en attente</div>
+          <div class="kpi-value" id="kpi-attente">0</div>
+        </div>
+      </section>
+      <section class="grid-charts">
+        <div class="card">
+          <h2 class="chart-title">Commandes par statut</h2>
+          <div class="chart-box"><canvas id="graphique-statuts"></canvas></div>
+        </div>
+        <div class="card">
+          <h2 class="chart-title">Nouveaux clients par mois</h2>
+          <div class="chart-box"><canvas id="graphique-clients"></canvas></div>
+        </div>
       </section>
     </main>
   </div>
 
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="js/storage.js"></script>
+  <script src="js/charts.js"></script>
   <script>
     demarrer("data").then(() => {
       document.getElementById("kpi-produits").textContent = voir(KEYS.PRODUITS).length;
       document.getElementById("kpi-clients").textContent = voir(KEYS.CLIENTS).length;
       document.getElementById("kpi-commandes").textContent = voir(KEYS.COMMANDES).length;
       document.getElementById("kpi-factures").textContent = voir(KEYS.FACTURES).length;
+      dessinerPartieMohammed();
     });
   </script>
 </body>
