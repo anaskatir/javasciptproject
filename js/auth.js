@@ -1,0 +1,184 @@
+const auth_keys =
+{
+  UTILISATEURS : "app_utilisateurs",
+  SESSION : "app_session"
+}
+
+const comptes_par_defaut=[
+{
+  id : 1,
+  nom :"Administrateur",
+  email : "admin@app.com",
+  motDePasse : "admin123",
+  role:"Admin",
+  statut: "actif"
+},
+{
+  id : 2,
+  nom :"Utilisateur Standard",
+  email : "user@app.com",
+  motDePasse : "user123",
+  role:"User",
+  statut: "actif"
+}]
+
+function getsession()
+{
+  const data = localStorage.getItem(auth_keys.SESSION)
+  if(!data)
+  {
+    return null
+  }
+  return JSON.parse(data)
+}
+function estConnecte()
+{
+  if(getsession())
+  {
+    return true
+  }
+  return false
+}
+
+function estAdmin()
+{
+  const session =getsession()
+  if(!session)
+  {
+    return false
+  }
+  if(session.role.toLowerCase()=== "admin")
+  {
+    return true
+  }
+  return false
+}
+function chargerUtilisateurs()
+{
+  const data = localStorage.getItem(auth_keys.UTILISATEURS)
+  if(!data)
+  {
+    localStorage.setItem(auth_keys.UTILISATEURS, JSON.stringify(comptes_par_defaut))
+    return comptes_par_defaut
+  }
+  return JSON.parse(data)
+}
+
+function connecter(email,motDePasse)
+{
+  const emailclean = email.trim().toLowerCase()
+  const mdpclean = motDePasse.trim()
+  if(!emailclean || !mdpclean)
+  {
+    return {success : false, erreur:"Veuillez remplir tous les champs"}
+  }
+  const user = chargerUtilisateurs().find((u)=> u.email.toLowerCase() === emailclean && u.motDePasse=== mdpclean)
+  if(user)
+  {
+    const session =
+    {
+      id :user.id,
+      nom :user.nom,
+      email: user.email,
+      role : user.role
+    };
+    localStorage.setItem(auth_keys.SESSION,JSON.stringify(session))
+   return {success : true , session}
+  }
+  return { success: false, erreur: "Email ou mot de passe incorrect." }
+}
+
+function getloginpath()
+{
+  if (window.location.pathname.includes("/pages/")){
+    return "../index.html"}
+    return "index.html";
+}
+
+function deconnecter()
+{
+  localStorage.removeItem(auth_keys.SESSION)
+  window.location.href = getloginpath();
+}
+
+function verifierSession()
+{
+  const session = getsession()
+  if(!session)
+  {
+    window.location.href = getloginpath();
+    return null
+  }
+  return session
+}
+const loginform = document.getElementById("login-form")
+if(loginform)
+{
+  if(estConnecte())
+  {
+    window.location.href = "dashboard.html"
+  }
+
+  const toggleBtn = document.getElementById("toggle-password")
+  if(toggleBtn)
+  {
+    toggleBtn.addEventListener("click", function()
+    {
+      const input = document.getElementById("motDePasse")
+      if(input.type === "password")
+      {
+        input.type = "text"
+      }
+      else
+      {
+        input.type = "password"
+      }
+    })
+  }
+
+  const demoBtns = document.querySelectorAll("[data-demo-email]")
+  demoBtns.forEach(function(btn)
+  {
+    btn.addEventListener("click", function()
+    {
+      document.getElementById("email").value = btn.dataset.demoEmail
+      document.getElementById("motDePasse").value = btn.dataset.demoPassword
+      document.getElementById("login-error").classList.add("hidden")
+    })
+  })
+
+  loginform.addEventListener("submit", function(e)
+  {
+    e.preventDefault()
+    const email = document.getElementById("email").value.trim()
+    const password = document.getElementById("motDePasse").value.trim()
+    const result = connecter(email, password)
+
+    if(!result.success)
+    {
+      document.getElementById("login-error-text").textContent = result.erreur
+      document.getElementById("login-error").classList.remove("hidden")
+    }
+    else
+    {
+      window.location.href = "dashboard.html"
+    }
+  })
+}
+else
+{
+  const session = verifierSession()
+  if(session)
+  {
+    const userinfo = document.getElementById("user-info")
+    if(userinfo)
+    {
+      userinfo.textContent = session.nom + " (" + session.role + ")"
+    }
+    const btnLogout = document.getElementById("btn-logout")
+    if(btnLogout)
+    {
+      btnLogout.addEventListener("click", deconnecter)
+    }
+  }
+}
