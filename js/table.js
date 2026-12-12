@@ -1,41 +1,87 @@
+/* ===== table.js — ÉTAPE 3 (Jour 3) : version COMPLÈTE ===== */
+
 const Table = {
     init: function (cfg) {
 
         // ---------- 1. La "mémoire" du tableau ----------
         const colonnes = cfg.columns;
-        const filtres = cfg.filters || [];     // NOUVEAU
-        let page = 1;                          // la page affichée
-        let parPage = 10;                      // lignes par page
-        let colonneTri = -1;                   // NOUVEAU : numéro de la colonne triée (-1 = aucune)
-        let sens = 1;                          // NOUVEAU : 1 = croissant (A→Z), -1 = décroissant (Z→A)
-        let recherche = '';                    // NOUVEAU : le texte tapé dans la recherche
-        const choix = [];                      // NOUVEAU : la valeur choisie dans chaque filtre ('' = tous)
+        const filtres = cfg.filters || [];
+        const actions = cfg.actions || {};         // NOUVEAU
+        let page = 1;
+        let parPage = 10;
+        let colonneTri = -1;
+        let sens = 1;
+        let recherche = '';
+        const choix = [];
         for (let i = 0; i < filtres.length; i++) choix.push('');
 
         // ---------- 2. Les éléments qui existent déjà dans la page HTML ----------
         const ligneEntetes = document.getElementById('entetes');
         const corps = document.getElementById('corps');
-        const champRecherche = document.getElementById('recherche');          // NOUVEAU
-        const listesFiltres = [];                                              // NOUVEAU
+        const champRecherche = document.getElementById('recherche');
+        const compteur = document.getElementById('compteur');                 // NOUVEAU : le "(50)" du titre
+        const listesFiltres = [];
         for (let i = 0; i < filtres.length; i++) listesFiltres.push(document.getElementById('filtre' + i));
 
-        // ---------- 3. Écrire les titres des colonnes (une seule fois) ----------
+        // ---------- 3. NOUVEAU : petites fonctions utiles ----------
+
+        // Le texte qu'on VOIT dans une cellule (sert pour l'affichage, la recherche et le CSV)
+        function texteAffiche(ligne, colonne) {
+            if (colonne.format) return String(colonne.format(ligne));      // ex. "2026-03-15" devient "15/03/2026"
+            return String(ligne[colonne.key]);
+        }
+
+        // "En attente" devient "en-attente" (le CSS donne une couleur à la classe badge-en-attente)
+        function nomDeClasse(texte) {
+            return texte.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ /g, '-');
+        }
+
+        // Fabrique une cellule <td>, avec un badge si la colonne le demande
+        function creerCellule(ligne, colonne) {
+            const cellule = document.createElement('td');
+            const texte = texteAffiche(ligne, colonne);
+            if (colonne.badge) {
+                const badge = document.createElement('span');
+                badge.className = 'badge badge-' + nomDeClasse(texte);
+                badge.textContent = texte;
+                cellule.appendChild(badge);
+            } else {
+                cellule.textContent = texte;
+            }
+            return cellule;
+        }
+
+        // Fabrique un bouton d'action (👁 ✎ 🗑). Au clic, on appelle la fonction donnée par la page, avec la ligne.
+        function creerBoutonAction(icone, titre, classe, fonction, ligne) {
+            const bouton = document.createElement('button');
+            bouton.type = 'button';
+            bouton.className = 'bouton-icone ' + classe;
+            bouton.textContent = icone;
+            bouton.title = titre;
+            bouton.onclick = function () { fonction(ligne); };
+            return bouton;
+        }
+
+        // ---------- 4. Écrire les titres des colonnes (une seule fois) ----------
         function construireEntetes() {
             for (let i = 0; i < colonnes.length; i++) {
                 const th = document.createElement('th');
                 th.textContent = colonnes[i].label + ' ';
-                const fleche = document.createElement('span');                     // NOUVEAU : la flèche ▲ ▼
+                const fleche = document.createElement('span');
                 fleche.className = 'fleche';
                 th.appendChild(fleche);
-                brancherEntete(th, i);                                             // NOUVEAU : un clic sur le titre trie
+                brancherEntete(th, i);
                 ligneEntetes.appendChild(th);
             }
+            const thActions = document.createElement('th');                      // NOUVEAU : la colonne "Actions"
+            thActions.className = 'colonne-actions';
+            thActions.textContent = 'Actions';
+            ligneEntetes.appendChild(thActions);
         }
 
-        // ---------- 4. NOUVEAU : remplir la liste d'un filtre avec les valeurs qui existent dans les données ----------
+        // ---------- 5. Remplir les listes des filtres ----------
         function remplirFiltres() {
             for (let i = 0; i < filtres.length; i++) {
-                // On range dans "valeurs" chaque valeur différente (sans doublon). Exemple pour "ville" : Rabat, Fès, ...
                 const valeurs = [];
                 const toutes = cfg.data();
                 for (let j = 0; j < toutes.length; j++) {
@@ -43,8 +89,6 @@ const Table = {
                     if (valeurs.indexOf(v) === -1) valeurs.push(v);
                 }
                 valeurs.sort();
-
-                // On écrit la liste : d'abord "Tous", puis chaque valeur
                 listesFiltres[i].innerHTML = '';
                 const optionTous = document.createElement('option');
                 optionTous.value = '';
@@ -55,33 +99,30 @@ const Table = {
                     option.textContent = valeurs[j];
                     listesFiltres[i].appendChild(option);
                 }
-                listesFiltres[i].value = choix[i];          // on garde le choix de l'utilisateur
+                listesFiltres[i].value = choix[i];
             }
         }
 
-        // ---------- 5. NOUVEAU : calculer les lignes à montrer = recherche, puis filtres, puis tri ----------
+        // ---------- 6. Calculer les lignes à montrer : recherche, filtres, tri ----------
         function lignesAffichees() {
-            let lignes = cfg.data().slice();              // une COPIE, pour ne pas changer les vraies données
+            let lignes = cfg.data().slice();
 
-            // a) La recherche : on garde les lignes où AU MOINS UNE colonne contient le texte tapé
             if (recherche !== '') {
-                const mot = recherche.toLowerCase();        // en minuscules : "CASA" trouve aussi "Casablanca"
+                const mot = recherche.toLowerCase();
                 const resultat = [];
                 for (let i = 0; i < lignes.length; i++) {
                     let trouve = false;
                     for (let c = 0; c < colonnes.length; c++) {
-                        const texte = String(lignes[i][colonnes[c].key]).toLowerCase();
-                        if (texte.indexOf(mot) !== -1) trouve = true;     // indexOf = -1 veut dire "pas trouvé"
+                        // NOUVEAU : on cherche dans le texte AFFICHÉ (donc "15/03" trouve une date)
+                        if (texteAffiche(lignes[i], colonnes[c]).toLowerCase().indexOf(mot) !== -1) trouve = true;
                     }
                     if (trouve) resultat.push(lignes[i]);
                 }
                 lignes = resultat;
             }
 
-            // b) Les filtres : pour chaque filtre choisi, on garde les lignes qui ont cette valeur.
-            //    Comme on enchaîne, les 2 filtres se COMBINENT (ville = Rabat ET statut = Actif).
             for (let f = 0; f < filtres.length; f++) {
-                if (choix[f] === '') continue;              // "Tous" : on ne filtre pas
+                if (choix[f] === '') continue;
                 const resultat = [];
                 for (let i = 0; i < lignes.length; i++) {
                     if (String(lignes[i][filtres[f]]) === choix[f]) resultat.push(lignes[i]);
@@ -89,23 +130,22 @@ const Table = {
                 lignes = resultat;
             }
 
-            // c) Le tri : sort() compare les lignes deux par deux
             if (colonneTri !== -1) {
                 const cle = colonnes[colonneTri].key;
                 lignes.sort(function (a, b) {
                     let resultat;
-                    if (typeof a[cle] === 'number') resultat = a[cle] - b[cle];                  // nombres : une soustraction
-                    else resultat = String(a[cle]).localeCompare(String(b[cle]), 'fr');          // textes : ordre alphabétique
-                    return resultat * sens;                    // sens = -1 inverse l'ordre
+                    if (typeof a[cle] === 'number') resultat = a[cle] - b[cle];
+                    else resultat = String(a[cle]).localeCompare(String(b[cle]), 'fr');
+                    return resultat * sens;
                 });
             }
             return lignes;
         }
 
-        // ---------- 6. Afficher le tableau ----------
+        // ---------- 7. Afficher le tableau ----------
         function afficher() {
-            remplirFiltres();                              // NOUVEAU
-            const lignes = lignesAffichees();              // NOUVEAU : on utilise les lignes recherchées, filtrées et triées
+            remplirFiltres();
+            const lignes = lignesAffichees();
 
             const nbPages = Math.max(1, Math.ceil(lignes.length / parPage));
             if (page > nbPages) page = nbPages;
@@ -113,25 +153,31 @@ const Table = {
             const lignesDeLaPage = lignes.slice(debut, debut + parPage);
 
             corps.innerHTML = '';
-            if (lignesDeLaPage.length === 0) {             // NOUVEAU : message quand il n'y a aucun résultat
+            if (lignesDeLaPage.length === 0) {
                 const tr = document.createElement('tr');
                 const td = document.createElement('td');
-                td.colSpan = colonnes.length;
+                td.colSpan = colonnes.length + 1;
                 td.className = 'vide';
                 td.textContent = 'Aucun résultat';
                 tr.appendChild(td);
                 corps.appendChild(tr);
             }
             for (let i = 0; i < lignesDeLaPage.length; i++) {
+                const ligne = lignesDeLaPage[i];
                 const tr = document.createElement('tr');
-                for (let c = 0; c < colonnes.length; c++) {
-                    const td = document.createElement('td');
-                    td.textContent = lignesDeLaPage[i][colonnes[c].key];
-                    tr.appendChild(td);
-                }
+                for (let c = 0; c < colonnes.length; c++) tr.appendChild(creerCellule(ligne, colonnes[c]));   // NOUVEAU
+
+                // NOUVEAU : la dernière cellule contient les boutons. Un bouton n'existe que si la page a donné sa fonction.
+                const celluleActions = document.createElement('td');
+                celluleActions.className = 'cellule-actions';
+                if (actions.view) celluleActions.appendChild(creerBoutonAction('👁', 'Voir détails', '', actions.view, ligne));
+                if (actions.edit) celluleActions.appendChild(creerBoutonAction('✎', 'Modifier', '', actions.edit, ligne));
+                if (actions.remove) celluleActions.appendChild(creerBoutonAction('🗑', 'Supprimer', 'btn-supprimer', actions.remove, ligne));
+                tr.appendChild(celluleActions);
                 corps.appendChild(tr);
             }
 
+            if (compteur) compteur.textContent = '(' + cfg.data().length + ')';       // NOUVEAU : "Clients (50)"
             document.getElementById('info').textContent = lignes.length + ' entrées';
             document.getElementById('numero-page').textContent = page;
             document.getElementById('precedent').disabled = (page === 1);
@@ -143,7 +189,6 @@ const Table = {
                 else boutonsTaille[i].classList.remove('actif');
             }
 
-            // la flèche ▲ ou ▼ sur la colonne triée
             const fleches = ligneEntetes.querySelectorAll('.fleche');
             for (let i = 0; i < fleches.length; i++) {
                 let symbole = '';
@@ -152,7 +197,34 @@ const Table = {
             }
         }
 
-        // ---------- 7. Réagir aux actions : on change la mémoire, puis on réaffiche ----------
+        // ---------- 8. NOUVEAU : l'export CSV (les lignes filtrées, séparées par des ;) ----------
+        function exporterCSV() {
+            const lignes = lignesAffichees();                  // seulement ce qui est affiché après recherche et filtres
+
+            // Première ligne : les titres des colonnes
+            const entete = [];
+            for (let c = 0; c < colonnes.length; c++) entete.push(colonnes[c].label);
+            let texte = entete.join(';') + '\n';
+
+            // Puis une ligne par client. Chaque valeur est entre guillemets ; un guillemet à l'intérieur est doublé.
+            for (let i = 0; i < lignes.length; i++) {
+                const cellules = [];
+                for (let c = 0; c < colonnes.length; c++) {
+                    cellules.push('"' + texteAffiche(lignes[i], colonnes[c]).replace(/"/g, '""') + '"');
+                }
+                texte += cellules.join(';') + '\n';
+            }
+
+            // On fabrique un fichier en mémoire, puis on "clique" sur un lien invisible pour le télécharger.
+            // \ufeff est un petit marqueur qui permet à Excel d'afficher correctement les accents.
+            const fichier = new Blob(['\ufeff' + texte], { type: 'text/csv;charset=utf-8' });
+            const lien = document.createElement('a');
+            lien.href = URL.createObjectURL(fichier);
+            lien.download = (cfg.csvName || 'export') + '.csv';
+            lien.click();
+        }
+
+        // ---------- 9. Réagir aux actions de l'utilisateur ----------
         function brancherTaille(bouton) {
             bouton.onclick = function () {
                 parPage = Number(bouton.dataset.taille);
@@ -166,14 +238,12 @@ const Table = {
         document.getElementById('precedent').onclick = function () { page = page - 1; afficher(); };
         document.getElementById('suivant').onclick = function () { page = page + 1; afficher(); };
 
-        // la recherche. "oninput" se déclenche à CHAQUE lettre tapée = recherche instantanée
         champRecherche.oninput = function () {
             recherche = champRecherche.value;
-            page = 1;                                     // on revient à la page 1
+            page = 1;
             afficher();
         };
 
-        // un filtre change
         function brancherFiltre(i) {
             listesFiltres[i].onchange = function () {
                 choix[i] = listesFiltres[i].value;
@@ -183,18 +253,19 @@ const Table = {
         }
         for (let i = 0; i < filtres.length; i++) brancherFiltre(i);
 
-        // un clic sur le titre d'une colonne
         function brancherEntete(th, numero) {
             th.onclick = function () {
-                if (colonneTri === numero) sens = -sens;    // même colonne : on inverse l'ordre
-                else { colonneTri = numero; sens = 1; }     // autre colonne : on trie dans l'ordre croissant
+                if (colonneTri === numero) sens = -sens;
+                else { colonneTri = numero; sens = 1; }
                 afficher();
             };
         }
 
-        // ---------- 8. Démarrage ----------
+        document.getElementById('bouton-csv').onclick = exporterCSV;      // NOUVEAU
+
+        // ---------- 10. Démarrage ----------
         construireEntetes();
         afficher();
-        return { refresh: afficher };
+        return { refresh: afficher };     // la page rappelle refresh() après un ajout, une modification ou une suppression
     }
 };

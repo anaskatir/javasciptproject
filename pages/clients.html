@@ -6,7 +6,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Backoffice — Clients</title>
     <link rel="stylesheet" href="../css/style.css" />
-    <link rel="stylesheet" href="../css/ventes.css" />
 </head>
 
 <body>
@@ -33,7 +32,7 @@
 
         <main class="main-content">
             <div class="page-header">
-                <h1 class="page-title">Clients</h1>
+                <h1 class="page-title">Clients <span id="compteur" class="compteur"></span></h1>
             </div>
 
             <!-- Le tableau : table.js écrit les titres et les lignes dans ces deux zones vides -->
@@ -44,6 +43,8 @@
                             placeholder="Rechercher"></div>
                     <div class="groupe-filtre"><label for="filtre0">Ville</label><select id="filtre0"></select></div>
                     <div class="groupe-filtre"><label for="filtre1">Statut</label><select id="filtre1"></select></div>
+                    <!-- NOUVEAU : le bouton d'export -->
+                    <button type="button" id="bouton-csv" class="btn">⬇ Exporter CSV</button>
                 </div>
 
                 <div class="table-wrapper">
@@ -73,6 +74,7 @@
     </div>
 
     <script src="../js/storage.js"></script>
+    <script src="../js/outils.js"></script>
     <script src="../js/table.js"></script>
     <script src="../js/clients.js"></script>
 </body>

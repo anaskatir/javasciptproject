@@ -1,7 +1,4 @@
 // ===== charts.js — partie Mohammed =====
-// 1 KPI (Commandes en attente) + 2 graphiques (Commandes par statut, Nouveaux clients par mois).
-// Le KPI "Total clients" est déjà dans le dashboard d'Anas : c'est sa carte "Clients".
-// Cette fonction s'appelle quand les données sont prêtes (voir dashboard.html).
 
 function dessinerPartieMohammed() {
     const clients = voir(KEYS.CLIENTS);
