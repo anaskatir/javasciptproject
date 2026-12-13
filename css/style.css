@@ -268,8 +268,7 @@ th {
 }
 
 /* ---------- Champs de formulaire ---------- */
-input:not([type="checkbox"]):not([type="radio"]),
-select {
+:where(input:not([type="checkbox"]):not([type="radio"]), select) {
   padding: 8px 10px;
   border: 1px solid var(--border-color);
   border-radius: 6px;
@@ -278,8 +277,7 @@ select {
   font: inherit;
 }
 
-input:focus,
-select:focus {
+:where(input:focus, select:focus) {
   outline: 2px solid var(--accent);
   border-color: var(--accent);
 }
