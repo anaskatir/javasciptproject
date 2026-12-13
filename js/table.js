@@ -19,7 +19,8 @@ const Table = {
         const listesFiltres = [];                                              // NOUVEAU
         for (let i = 0; i < filtres.length; i++) listesFiltres.push(document.getElementById('filtre' + i));
 
-        const hasActions = Boolean(cfg.onView || cfg.onEdit || cfg.onDelete);
+        const canDelete = Boolean(cfg.onDelete) && (typeof estAdmin !== 'function' || estAdmin());
+        const hasActions = Boolean(cfg.onView || cfg.onEdit || canDelete);
 
         // ---------- 3. Écrire les titres des colonnes (une seule fois) ----------
         function construireEntetes() {
@@ -156,7 +157,7 @@ const Table = {
                         btnModifier.onclick = function () { cfg.onEdit(item); };
                         tdActions.appendChild(btnModifier);
                     }
-                    if (cfg.onDelete) {
+                    if (canDelete) {
                         const btnSupprimer = document.createElement('button');
                         btnSupprimer.type = 'button';
                         btnSupprimer.textContent = 'Supprimer';
