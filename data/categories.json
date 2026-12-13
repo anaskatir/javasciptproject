@@ -1,0 +1,482 @@
+[
+  {
+    "id": 1,
+    "nom": "Ordinateurs Portables",
+    "description": "PC portables professionnels, ultrabooks et stations mobiles.",
+    "icone": "💻",
+    "statut": "Actif",
+    "dateCreation": "2026-01-01"
+  },
+  {
+    "id": 2,
+    "nom": "PC de Bureau",
+    "description": "Tours professionnelles, mini-PC et ordinateurs tout-en-un.",
+    "icone": "🖥️",
+    "statut": "Actif",
+    "dateCreation": "2026-04-08"
+  },
+  {
+    "id": 3,
+    "nom": "Écrans & Moniteurs",
+    "description": "Moniteurs 4K, écrans incurvés et dalles IPS bureautiques.",
+    "icone": "🖥️",
+    "statut": "Actif",
+    "dateCreation": "2026-07-15"
+  },
+  {
+    "id": 4,
+    "nom": "Claviers & Packs",
+    "description": "Claviers mécaniques, ergonomiques et combos sans fil.",
+    "icone": "⌨️",
+    "statut": "Actif",
+    "dateCreation": "2026-10-22"
+  },
+  {
+    "id": 5,
+    "nom": "Souris & Trackpads",
+    "description": "Souris optiques, verticales et sans fil haute précision.",
+    "icone": "🖱️",
+    "statut": "Actif",
+    "dateCreation": "2026-02-02"
+  },
+  {
+    "id": 6,
+    "nom": "Disques SSD NVMe",
+    "description": "Stockage interne haute vitesse PCIe Gen4 et Gen5.",
+    "icone": "💾",
+    "statut": "Actif",
+    "dateCreation": "2026-05-09"
+  },
+  {
+    "id": 7,
+    "nom": "Disques Durs Externes",
+    "description": "Solutions de sauvegarde portables USB-C et NAS.",
+    "icone": "💽",
+    "statut": "Inactif",
+    "dateCreation": "2026-08-16"
+  },
+  {
+    "id": 8,
+    "nom": "Mémoire RAM",
+    "description": "Barrettes DDR4 et DDR5 pour postes de travail et serveurs.",
+    "icone": "🧩",
+    "statut": "Actif",
+    "dateCreation": "2026-11-23"
+  },
+  {
+    "id": 9,
+    "nom": "Cartes Graphiques",
+    "description": "GPU professionnels pour CAO, IA et rendu 3D.",
+    "icone": "🎮",
+    "statut": "Actif",
+    "dateCreation": "2026-03-03"
+  },
+  {
+    "id": 10,
+    "nom": "Processeurs CPU",
+    "description": "Processeurs multi-cœurs pour postes et serveurs.",
+    "icone": "⚙️",
+    "statut": "Actif",
+    "dateCreation": "2026-06-10"
+  },
+  {
+    "id": 11,
+    "nom": "Cartes Mères",
+    "description": "Cartes mères ATX, Micro-ATX et workstations.",
+    "icone": "🔌",
+    "statut": "Actif",
+    "dateCreation": "2026-09-17"
+  },
+  {
+    "id": 12,
+    "nom": "Alimentations PC",
+    "description": "Blocs d'alimentation certifiés 80 Plus Gold et Platinum.",
+    "icone": "⚡",
+    "statut": "Actif",
+    "dateCreation": "2026-01-24"
+  },
+  {
+    "id": 13,
+    "nom": "Boîtiers & Refroidissement",
+    "description": "Boîtiers silencieux, ventirads et watercooling.",
+    "icone": "❄️",
+    "statut": "Actif",
+    "dateCreation": "2026-04-04"
+  },
+  {
+    "id": 14,
+    "nom": "Serveurs Rack",
+    "description": "Serveurs d'entreprise 1U et 2U haute disponibilité.",
+    "icone": "🗄️",
+    "statut": "Inactif",
+    "dateCreation": "2026-07-11"
+  },
+  {
+    "id": 15,
+    "nom": "Stockage NAS",
+    "description": "Boîtiers NAS multi-baies pour sauvegarde réseau.",
+    "icone": "📦",
+    "statut": "Actif",
+    "dateCreation": "2026-10-18"
+  },
+  {
+    "id": 16,
+    "nom": "Routeurs & Wi-Fi 6E",
+    "description": "Routeurs professionnels et bornes Wi-Fi mesh.",
+    "icone": "📡",
+    "statut": "Actif",
+    "dateCreation": "2026-02-25"
+  },
+  {
+    "id": 17,
+    "nom": "Switches Réseau",
+    "description": "Commutateurs Ethernet Gigabit et PoE administrables.",
+    "icone": "🔀",
+    "statut": "Actif",
+    "dateCreation": "2026-05-05"
+  },
+  {
+    "id": 18,
+    "nom": "Câbles & Connectique",
+    "description": "Câbles RJ45 Cat6a, HDMI 2.1, DisplayPort et USB-C.",
+    "icone": "🔗",
+    "statut": "Actif",
+    "dateCreation": "2026-08-12"
+  },
+  {
+    "id": 19,
+    "nom": "Onduleurs UPS",
+    "description": "Protection électrique et batteries de secours.",
+    "icone": "🔋",
+    "statut": "Actif",
+    "dateCreation": "2026-11-19"
+  },
+  {
+    "id": 20,
+    "nom": "Imprimantes Laser",
+    "description": "Imprimantes monochromes et couleur haute cadence.",
+    "icone": "🖨️",
+    "statut": "Actif",
+    "dateCreation": "2026-03-26"
+  },
+  {
+    "id": 21,
+    "nom": "Scanners Documentaires",
+    "description": "Scanners recto-verso rapides pour archivage bureau.",
+    "icone": "📄",
+    "statut": "Inactif",
+    "dateCreation": "2026-06-06"
+  },
+  {
+    "id": 22,
+    "nom": "Consommables & Toners",
+    "description": "Cartouches d'encre, toners originaux et tambours.",
+    "icone": "🧴",
+    "statut": "Actif",
+    "dateCreation": "2026-09-13"
+  },
+  {
+    "id": 23,
+    "nom": "Webcams & Visioconférence",
+    "description": "Caméras Full HD/4K et barres de conférence.",
+    "icone": "📷",
+    "statut": "Actif",
+    "dateCreation": "2026-01-20"
+  },
+  {
+    "id": 24,
+    "nom": "Casques & Micros",
+    "description": "Casques antibruit professionnels et microphones USB.",
+    "icone": "🎧",
+    "statut": "Actif",
+    "dateCreation": "2026-04-27"
+  },
+  {
+    "id": 25,
+    "nom": "Enceintes de Bureau",
+    "description": "Systèmes audio compacts pour salles et bureaux.",
+    "icone": "🔊",
+    "statut": "Actif",
+    "dateCreation": "2026-07-07"
+  },
+  {
+    "id": 26,
+    "nom": "Tablettes Professionnelles",
+    "description": "Tablettes tactiles et stylets pour équipes mobiles.",
+    "icone": "📱",
+    "statut": "Actif",
+    "dateCreation": "2026-10-14"
+  },
+  {
+    "id": 27,
+    "nom": "Smartphones Entreprise",
+    "description": "Téléphones mobiles compatibles gestion de flotte.",
+    "icone": "📲",
+    "statut": "Actif",
+    "dateCreation": "2026-02-21"
+  },
+  {
+    "id": 28,
+    "nom": "Accessoires Mobiles",
+    "description": "Chargeurs GaN, batteries externes et supports.",
+    "icone": "🔌",
+    "statut": "Inactif",
+    "dateCreation": "2026-05-01"
+  },
+  {
+    "id": 29,
+    "nom": "Stations d'Accueil",
+    "description": "Docks Thunderbolt et hubs USB-C multi-ports.",
+    "icone": "🔌",
+    "statut": "Actif",
+    "dateCreation": "2026-08-08"
+  },
+  {
+    "id": 30,
+    "nom": "Vidéoprojecteurs",
+    "description": "Projecteurs LED et laser pour salles de réunion.",
+    "icone": "📽️",
+    "statut": "Actif",
+    "dateCreation": "2026-11-15"
+  },
+  {
+    "id": 31,
+    "nom": "Écrans Interactifs",
+    "description": "Tableaux numériques tactiles pour présentations.",
+    "icone": "📊",
+    "statut": "Actif",
+    "dateCreation": "2026-03-22"
+  },
+  {
+    "id": 32,
+    "nom": "Lecteurs Code-Barres",
+    "description": "Douchettes 1D/2D filaires et Bluetooth pour caisse.",
+    "icone": "🏷️",
+    "statut": "Actif",
+    "dateCreation": "2026-06-02"
+  },
+  {
+    "id": 33,
+    "nom": "Imprimantes Tickets",
+    "description": "Imprimantes thermiques POS pour points de vente.",
+    "icone": "🧾",
+    "statut": "Actif",
+    "dateCreation": "2026-09-09"
+  },
+  {
+    "id": 34,
+    "nom": "Terminaux POS",
+    "description": "Caisses tactiles complètes et tiroirs-caisses.",
+    "icone": "💳",
+    "statut": "Actif",
+    "dateCreation": "2026-01-16"
+  },
+  {
+    "id": 35,
+    "nom": "Caméras de Surveillance",
+    "description": "Caméras IP intérieures et extérieures PoE.",
+    "icone": "📹",
+    "statut": "Inactif",
+    "dateCreation": "2026-04-23"
+  },
+  {
+    "id": 36,
+    "nom": "Enregistreurs NVR",
+    "description": "Enregistreurs vidéo réseau pour vidéosurveillance.",
+    "icone": "🎞️",
+    "statut": "Actif",
+    "dateCreation": "2026-07-03"
+  },
+  {
+    "id": 37,
+    "nom": "Contrôle d'Accès",
+    "description": "Badges RFID, pointeuses biométriques et lecteurs.",
+    "icone": "🔐",
+    "statut": "Actif",
+    "dateCreation": "2026-10-10"
+  },
+  {
+    "id": 38,
+    "nom": "Sécurité & Pare-feu",
+    "description": "Boîtiers firewall matériels et clés de sécurité USB.",
+    "icone": "🛡️",
+    "statut": "Actif",
+    "dateCreation": "2026-02-17"
+  },
+  {
+    "id": 39,
+    "nom": "Licences Bureautique",
+    "description": "Suites bureautiques et outils collaboratifs cloud.",
+    "icone": "📝",
+    "statut": "Actif",
+    "dateCreation": "2026-05-24"
+  },
+  {
+    "id": 40,
+    "nom": "Licences Antivirus",
+    "description": "Solutions de cybersécurité pour postes et serveurs.",
+    "icone": "🦠",
+    "statut": "Actif",
+    "dateCreation": "2026-08-04"
+  },
+  {
+    "id": 41,
+    "nom": "Logiciels Gestion",
+    "description": "Licences ERP, comptabilité et facturation.",
+    "icone": "📈",
+    "statut": "Actif",
+    "dateCreation": "2026-11-11"
+  },
+  {
+    "id": 42,
+    "nom": "Supports & Bras Écran",
+    "description": "Bras articulés, supports laptop et rehausseurs.",
+    "icone": "🦾",
+    "statut": "Inactif",
+    "dateCreation": "2026-03-18"
+  },
+  {
+    "id": 43,
+    "nom": "Mobilier Ergonomique",
+    "description": "Fauteuils de bureau ergonomiques et bureaux assis-debout.",
+    "icone": "🪑",
+    "statut": "Actif",
+    "dateCreation": "2026-06-25"
+  },
+  {
+    "id": 44,
+    "nom": "Éclairage Bureau",
+    "description": "Lampes LED anti-reflet et barres lumineuses écran.",
+    "icone": "💡",
+    "statut": "Actif",
+    "dateCreation": "2026-09-05"
+  },
+  {
+    "id": 45,
+    "nom": "Sacs & Housses PC",
+    "description": "Sacs à dos antivol, sacoches et housses renforcées.",
+    "icone": "🎒",
+    "statut": "Actif",
+    "dateCreation": "2026-01-12"
+  },
+  {
+    "id": 46,
+    "nom": "Multiprises Parafoudre",
+    "description": "Blocs multiprises avec protection surtension.",
+    "icone": "⚡",
+    "statut": "Actif",
+    "dateCreation": "2026-04-19"
+  },
+  {
+    "id": 47,
+    "nom": "Baies de Brassage",
+    "description": "Armoires réseau murales, panneaux et étagères.",
+    "icone": "🏗️",
+    "statut": "Actif",
+    "dateCreation": "2026-07-26"
+  },
+  {
+    "id": 48,
+    "nom": "Clés USB & Cartes SD",
+    "description": "Mémoires flash rapides USB 3.2 et microSD Pro.",
+    "icone": "💳",
+    "statut": "Actif",
+    "dateCreation": "2026-10-06"
+  },
+  {
+    "id": 49,
+    "nom": "Adaptateurs & Convertisseurs",
+    "description": "Adaptateurs USB-C vers HDMI, VGA et Ethernet.",
+    "icone": "🔄",
+    "statut": "Inactif",
+    "dateCreation": "2026-02-13"
+  },
+  {
+    "id": 50,
+    "nom": "Outils Maintenance IT",
+    "description": "Kits de tournevis de précision et testeurs réseau.",
+    "icone": "🧰",
+    "statut": "Actif",
+    "dateCreation": "2026-05-20"
+  },
+  {
+    "id": 51,
+    "nom": "Nettoyage Informatique",
+    "description": "Bombes air sec, lingettes écrans et kits entretien.",
+    "icone": "🧹",
+    "statut": "Actif",
+    "dateCreation": "2026-08-27"
+  },
+  {
+    "id": 52,
+    "nom": "Téléphonie IP",
+    "description": "Postes téléphoniques VoIP SIP et casques DECT.",
+    "icone": "☎️",
+    "statut": "Actif",
+    "dateCreation": "2026-11-07"
+  },
+  {
+    "id": 53,
+    "nom": "Domotique Bureau",
+    "description": "Prises connectées, capteurs température et badges.",
+    "icone": "🏠",
+    "statut": "Actif",
+    "dateCreation": "2026-03-14"
+  },
+  {
+    "id": 54,
+    "nom": "Gravure & Lecteurs Optiques",
+    "description": "Lecteurs/graveurs DVD et Blu-ray externes USB.",
+    "icone": "💿",
+    "statut": "Actif",
+    "dateCreation": "2026-06-21"
+  },
+  {
+    "id": 55,
+    "nom": "Tablettes Graphiques",
+    "description": "Tablettes à stylet pour designers et architectes.",
+    "icone": "✏️",
+    "statut": "Actif",
+    "dateCreation": "2026-09-01"
+  },
+  {
+    "id": 56,
+    "nom": "Équipement Audio Podcast",
+    "description": "Interfaces audio USB, bras micro et filtres anti-pop.",
+    "icone": "🎙️",
+    "statut": "Inactif",
+    "dateCreation": "2026-01-08"
+  },
+  {
+    "id": 57,
+    "nom": "Panneaux Solaires Portables",
+    "description": "Stations d'énergie nomades pour déplacements.",
+    "icone": "☀️",
+    "statut": "Actif",
+    "dateCreation": "2026-04-15"
+  },
+  {
+    "id": 58,
+    "nom": "Drones Professionnels",
+    "description": "Drones d'inspection et accessoires batterie.",
+    "icone": "🚁",
+    "statut": "Actif",
+    "dateCreation": "2026-07-22"
+  },
+  {
+    "id": 59,
+    "nom": "Impression 3D",
+    "description": "Imprimantes 3D résine/FDM et filaments PLA/ABS.",
+    "icone": "🧱",
+    "statut": "Actif",
+    "dateCreation": "2026-10-02"
+  },
+  {
+    "id": 60,
+    "nom": "Accessoires Gaming Pro",
+    "description": "Tapis XXL, manettes et fauteuils haute endurance.",
+    "icone": "🕹️",
+    "statut": "Actif",
+    "dateCreation": "2026-02-09"
+  }
+]
