@@ -1,0 +1,1382 @@
+[
+    {
+        "id": 1,
+        "clientId": 29,
+        "date": "2026-01-02",
+        "statut": "Expédiée",
+        "lignes": [
+            {
+                "produitId": 33,
+                "quantite": 2,
+                "prixUnitaire": 149
+            },
+            {
+                "produitId": 5,
+                "quantite": 2,
+                "prixUnitaire": 49.9
+            }
+        ],
+        "total": 397.8
+    },
+    {
+        "id": 2,
+        "clientId": 6,
+        "date": "2026-01-05",
+        "statut": "Validée",
+        "lignes": [
+            {
+                "produitId": 47,
+                "quantite": 3,
+                "prixUnitaire": 499.9
+            },
+            {
+                "produitId": 21,
+                "quantite": 3,
+                "prixUnitaire": 29.9
+            }
+        ],
+        "total": 1589.4
+    },
+    {
+        "id": 3,
+        "clientId": 17,
+        "date": "2026-01-21",
+        "statut": "Livrée",
+        "lignes": [
+            {
+                "produitId": 34,
+                "quantite": 1,
+                "prixUnitaire": 899
+            },
+            {
+                "produitId": 27,
+                "quantite": 3,
+                "prixUnitaire": 29.9
+            },
+            {
+                "produitId": 11,
+                "quantite": 1,
+                "prixUnitaire": 59
+            }
+        ],
+        "total": 1047.7
+    },
+    {
+        "id": 4,
+        "clientId": 32,
+        "date": "2026-02-04",
+        "statut": "Validée",
+        "lignes": [
+            {
+                "produitId": 27,
+                "quantite": 1,
+                "prixUnitaire": 29.9
+            },
+            {
+                "produitId": 8,
+                "quantite": 1,
+                "prixUnitaire": 149
+            },
+            {
+                "produitId": 9,
+                "quantite": 2,
+                "prixUnitaire": 199.9
+            }
+        ],
+        "total": 578.7
+    },
+    {
+        "id": 5,
+        "clientId": 41,
+        "date": "2026-02-17",
+        "statut": "Livrée",
+        "lignes": [
+            {
+                "produitId": 5,
+                "quantite": 3,
+                "prixUnitaire": 49.9
+            }
+        ],
+        "total": 149.7
+    },
+    {
+        "id": 6,
+        "clientId": 34,
+        "date": "2026-02-21",
+        "statut": "Livrée",
+        "lignes": [
+            {
+                "produitId": 22,
+                "quantite": 3,
+                "prixUnitaire": 899.9
+            },
+            {
+                "produitId": 9,
+                "quantite": 3,
+                "prixUnitaire": 199.9
+            },
+            {
+                "produitId": 43,
+                "quantite": 3,
+                "prixUnitaire": 49.9
+            }
+        ],
+        "total": 3449.1
+    },
+    {
+        "id": 7,
+        "clientId": 30,
+        "date": "2026-02-22",
+        "statut": "Validée",
+        "lignes": [
+            {
+                "produitId": 23,
+                "quantite": 2,
+                "prixUnitaire": 149.9
+            },
+            {
+                "produitId": 4,
+                "quantite": 1,
+                "prixUnitaire": 29
+            },
+            {
+                "produitId": 26,
+                "quantite": 1,
+                "prixUnitaire": 79
+            }
+        ],
+        "total": 407.8
+    },
+    {
+        "id": 8,
+        "clientId": 12,
+        "date": "2026-02-22",
+        "statut": "Annulée",
+        "lignes": [
+            {
+                "produitId": 35,
+                "quantite": 2,
+                "prixUnitaire": 499
+            }
+        ],
+        "total": 998
+    },
+    {
+        "id": 9,
+        "clientId": 2,
+        "date": "2026-02-24",
+        "statut": "Livrée",
+        "lignes": [
+            {
+                "produitId": 48,
+                "quantite": 3,
+                "prixUnitaire": 199.9
+            }
+        ],
+        "total": 599.7
+    },
+    {
+        "id": 10,
+        "clientId": 24,
+        "date": "2026-02-25",
+        "statut": "Expédiée",
+        "lignes": [
+            {
+                "produitId": 23,
+                "quantite": 3,
+                "prixUnitaire": 149.9
+            }
+        ],
+        "total": 449.7
+    },
+    {
+        "id": 11,
+        "clientId": 5,
+        "date": "2026-02-27",
+        "statut": "En attente",
+        "lignes": [
+            {
+                "produitId": 24,
+                "quantite": 3,
+                "prixUnitaire": 49
+            },
+            {
+                "produitId": 10,
+                "quantite": 2,
+                "prixUnitaire": 99
+            }
+        ],
+        "total": 345
+    },
+    {
+        "id": 12,
+        "clientId": 25,
+        "date": "2026-03-06",
+        "statut": "Validée",
+        "lignes": [
+            {
+                "produitId": 50,
+                "quantite": 1,
+                "prixUnitaire": 59
+            },
+            {
+                "produitId": 40,
+                "quantite": 3,
+                "prixUnitaire": 59
+            }
+        ],
+        "total": 236
+    },
+    {
+        "id": 13,
+        "clientId": 20,
+        "date": "2026-03-07",
+        "statut": "Expédiée",
+        "lignes": [
+            {
+                "produitId": 33,
+                "quantite": 1,
+                "prixUnitaire": 149
+            },
+            {
+                "produitId": 24,
+                "quantite": 2,
+                "prixUnitaire": 49
+            }
+        ],
+        "total": 247
+    },
+    {
+        "id": 14,
+        "clientId": 5,
+        "date": "2026-03-09",
+        "statut": "Livrée",
+        "lignes": [
+            {
+                "produitId": 29,
+                "quantite": 2,
+                "prixUnitaire": 499
+            },
+            {
+                "produitId": 5,
+                "quantite": 3,
+                "prixUnitaire": 49.9
+            },
+            {
+                "produitId": 6,
+                "quantite": 1,
+                "prixUnitaire": 199
+            }
+        ],
+        "total": 1346.7
+    },
+    {
+        "id": 15,
+        "clientId": 43,
+        "date": "2026-03-12",
+        "statut": "Expédiée",
+        "lignes": [
+            {
+                "produitId": 43,
+                "quantite": 2,
+                "prixUnitaire": 49.9
+            },
+            {
+                "produitId": 39,
+                "quantite": 1,
+                "prixUnitaire": 29.9
+            },
+            {
+                "produitId": 10,
+                "quantite": 3,
+                "prixUnitaire": 99
+            }
+        ],
+        "total": 426.7
+    },
+    {
+        "id": 16,
+        "clientId": 4,
+        "date": "2026-03-24",
+        "statut": "Livrée",
+        "lignes": [
+            {
+                "produitId": 12,
+                "quantite": 2,
+                "prixUnitaire": 299
+            }
+        ],
+        "total": 598
+    },
+    {
+        "id": 17,
+        "clientId": 21,
+        "date": "2026-03-26",
+        "statut": "Livrée",
+        "lignes": [
+            {
+                "produitId": 26,
+                "quantite": 1,
+                "prixUnitaire": 79
+            }
+        ],
+        "total": 79
+    },
+    {
+        "id": 18,
+        "clientId": 3,
+        "date": "2026-04-13",
+        "statut": "Livrée",
+        "lignes": [
+            {
+                "produitId": 44,
+                "quantite": 3,
+                "prixUnitaire": 899.9
+            },
+            {
+                "produitId": 38,
+                "quantite": 3,
+                "prixUnitaire": 59
+            },
+            {
+                "produitId": 32,
+                "quantite": 2,
+                "prixUnitaire": 49
+            }
+        ],
+        "total": 2974.7
+    },
+    {
+        "id": 19,
+        "clientId": 7,
+        "date": "2026-04-14",
+        "statut": "Livrée",
+        "lignes": [
+            {
+                "produitId": 45,
+                "quantite": 1,
+                "prixUnitaire": 49.9
+            },
+            {
+                "produitId": 24,
+                "quantite": 2,
+                "prixUnitaire": 49
+            }
+        ],
+        "total": 147.9
+    },
+    {
+        "id": 20,
+        "clientId": 44,
+        "date": "2026-04-16",
+        "statut": "En attente",
+        "lignes": [
+            {
+                "produitId": 17,
+                "quantite": 3,
+                "prixUnitaire": 29
+            },
+            {
+                "produitId": 38,
+                "quantite": 2,
+                "prixUnitaire": 59
+            },
+            {
+                "produitId": 25,
+                "quantite": 1,
+                "prixUnitaire": 299
+            }
+        ],
+        "total": 504
+    },
+    {
+        "id": 21,
+        "clientId": 46,
+        "date": "2026-04-17",
+        "statut": "Livrée",
+        "lignes": [
+            {
+                "produitId": 25,
+                "quantite": 3,
+                "prixUnitaire": 299
+            }
+        ],
+        "total": 897
+    },
+    {
+        "id": 22,
+        "clientId": 23,
+        "date": "2026-04-19",
+        "statut": "Expédiée",
+        "lignes": [
+            {
+                "produitId": 9,
+                "quantite": 1,
+                "prixUnitaire": 199.9
+            }
+        ],
+        "total": 199.9
+    },
+    {
+        "id": 23,
+        "clientId": 20,
+        "date": "2026-04-25",
+        "statut": "Validée",
+        "lignes": [
+            {
+                "produitId": 1,
+                "quantite": 1,
+                "prixUnitaire": 1299
+            }
+        ],
+        "total": 1299
+    },
+    {
+        "id": 24,
+        "clientId": 8,
+        "date": "2026-05-03",
+        "statut": "Annulée",
+        "lignes": [
+            {
+                "produitId": 36,
+                "quantite": 3,
+                "prixUnitaire": 99
+            },
+            {
+                "produitId": 7,
+                "quantite": 3,
+                "prixUnitaire": 99
+            }
+        ],
+        "total": 594
+    },
+    {
+        "id": 25,
+        "clientId": 10,
+        "date": "2026-05-07",
+        "statut": "Validée",
+        "lignes": [
+            {
+                "produitId": 16,
+                "quantite": 1,
+                "prixUnitaire": 59
+            }
+        ],
+        "total": 59
+    },
+    {
+        "id": 26,
+        "clientId": 49,
+        "date": "2026-05-11",
+        "statut": "Expédiée",
+        "lignes": [
+            {
+                "produitId": 45,
+                "quantite": 1,
+                "prixUnitaire": 49.9
+            },
+            {
+                "produitId": 18,
+                "quantite": 2,
+                "prixUnitaire": 1299.9
+            },
+            {
+                "produitId": 2,
+                "quantite": 3,
+                "prixUnitaire": 499
+            }
+        ],
+        "total": 4146.7
+    },
+    {
+        "id": 27,
+        "clientId": 34,
+        "date": "2026-05-15",
+        "statut": "Livrée",
+        "lignes": [
+            {
+                "produitId": 38,
+                "quantite": 2,
+                "prixUnitaire": 59
+            },
+            {
+                "produitId": 36,
+                "quantite": 2,
+                "prixUnitaire": 99
+            },
+            {
+                "produitId": 46,
+                "quantite": 3,
+                "prixUnitaire": 499
+            }
+        ],
+        "total": 1813
+    },
+    {
+        "id": 28,
+        "clientId": 6,
+        "date": "2026-05-18",
+        "statut": "Livrée",
+        "lignes": [
+            {
+                "produitId": 45,
+                "quantite": 1,
+                "prixUnitaire": 49.9
+            },
+            {
+                "produitId": 43,
+                "quantite": 3,
+                "prixUnitaire": 49.9
+            },
+            {
+                "produitId": 26,
+                "quantite": 3,
+                "prixUnitaire": 79
+            }
+        ],
+        "total": 436.6
+    },
+    {
+        "id": 29,
+        "clientId": 20,
+        "date": "2026-05-19",
+        "statut": "En attente",
+        "lignes": [
+            {
+                "produitId": 5,
+                "quantite": 2,
+                "prixUnitaire": 49.9
+            },
+            {
+                "produitId": 31,
+                "quantite": 3,
+                "prixUnitaire": 79.9
+            }
+        ],
+        "total": 339.5
+    },
+    {
+        "id": 30,
+        "clientId": 4,
+        "date": "2026-05-20",
+        "statut": "Expédiée",
+        "lignes": [
+            {
+                "produitId": 8,
+                "quantite": 3,
+                "prixUnitaire": 149
+            },
+            {
+                "produitId": 27,
+                "quantite": 2,
+                "prixUnitaire": 29.9
+            },
+            {
+                "produitId": 23,
+                "quantite": 3,
+                "prixUnitaire": 149.9
+            }
+        ],
+        "total": 956.5
+    },
+    {
+        "id": 31,
+        "clientId": 50,
+        "date": "2026-05-25",
+        "statut": "Livrée",
+        "lignes": [
+            {
+                "produitId": 44,
+                "quantite": 2,
+                "prixUnitaire": 899.9
+            },
+            {
+                "produitId": 37,
+                "quantite": 2,
+                "prixUnitaire": 99
+            }
+        ],
+        "total": 1997.8
+    },
+    {
+        "id": 32,
+        "clientId": 1,
+        "date": "2026-05-28",
+        "statut": "Validée",
+        "lignes": [
+            {
+                "produitId": 14,
+                "quantite": 2,
+                "prixUnitaire": 1299.9
+            },
+            {
+                "produitId": 38,
+                "quantite": 1,
+                "prixUnitaire": 59
+            },
+            {
+                "produitId": 15,
+                "quantite": 3,
+                "prixUnitaire": 99
+            }
+        ],
+        "total": 2955.8
+    },
+    {
+        "id": 33,
+        "clientId": 5,
+        "date": "2026-05-28",
+        "statut": "Annulée",
+        "lignes": [
+            {
+                "produitId": 13,
+                "quantite": 1,
+                "prixUnitaire": 199.9
+            },
+            {
+                "produitId": 15,
+                "quantite": 1,
+                "prixUnitaire": 99
+            }
+        ],
+        "total": 298.9
+    },
+    {
+        "id": 34,
+        "clientId": 30,
+        "date": "2026-06-06",
+        "statut": "Expédiée",
+        "lignes": [
+            {
+                "produitId": 25,
+                "quantite": 2,
+                "prixUnitaire": 299
+            }
+        ],
+        "total": 598
+    },
+    {
+        "id": 35,
+        "clientId": 48,
+        "date": "2026-06-08",
+        "statut": "Expédiée",
+        "lignes": [
+            {
+                "produitId": 34,
+                "quantite": 2,
+                "prixUnitaire": 899
+            },
+            {
+                "produitId": 6,
+                "quantite": 2,
+                "prixUnitaire": 199
+            }
+        ],
+        "total": 2196
+    },
+    {
+        "id": 36,
+        "clientId": 13,
+        "date": "2026-06-20",
+        "statut": "Livrée",
+        "lignes": [
+            {
+                "produitId": 36,
+                "quantite": 2,
+                "prixUnitaire": 99
+            },
+            {
+                "produitId": 48,
+                "quantite": 3,
+                "prixUnitaire": 199.9
+            },
+            {
+                "produitId": 3,
+                "quantite": 3,
+                "prixUnitaire": 899
+            }
+        ],
+        "total": 3494.7
+    },
+    {
+        "id": 37,
+        "clientId": 30,
+        "date": "2026-06-22",
+        "statut": "Livrée",
+        "lignes": [
+            {
+                "produitId": 1,
+                "quantite": 3,
+                "prixUnitaire": 1299
+            },
+            {
+                "produitId": 17,
+                "quantite": 1,
+                "prixUnitaire": 29
+            }
+        ],
+        "total": 3926
+    },
+    {
+        "id": 38,
+        "clientId": 27,
+        "date": "2026-06-22",
+        "statut": "Livrée",
+        "lignes": [
+            {
+                "produitId": 50,
+                "quantite": 3,
+                "prixUnitaire": 59
+            },
+            {
+                "produitId": 40,
+                "quantite": 2,
+                "prixUnitaire": 59
+            },
+            {
+                "produitId": 11,
+                "quantite": 1,
+                "prixUnitaire": 59
+            }
+        ],
+        "total": 354
+    },
+    {
+        "id": 39,
+        "clientId": 23,
+        "date": "2026-07-04",
+        "statut": "Expédiée",
+        "lignes": [
+            {
+                "produitId": 18,
+                "quantite": 3,
+                "prixUnitaire": 1299.9
+            },
+            {
+                "produitId": 14,
+                "quantite": 1,
+                "prixUnitaire": 1299.9
+            }
+        ],
+        "total": 5199.6
+    },
+    {
+        "id": 40,
+        "clientId": 40,
+        "date": "2026-07-09",
+        "statut": "En attente",
+        "lignes": [
+            {
+                "produitId": 47,
+                "quantite": 3,
+                "prixUnitaire": 499.9
+            },
+            {
+                "produitId": 10,
+                "quantite": 1,
+                "prixUnitaire": 99
+            },
+            {
+                "produitId": 27,
+                "quantite": 2,
+                "prixUnitaire": 29.9
+            }
+        ],
+        "total": 1658.5
+    },
+    {
+        "id": 41,
+        "clientId": 44,
+        "date": "2026-07-10",
+        "statut": "Expédiée",
+        "lignes": [
+            {
+                "produitId": 42,
+                "quantite": 2,
+                "prixUnitaire": 299.9
+            },
+            {
+                "produitId": 22,
+                "quantite": 1,
+                "prixUnitaire": 899.9
+            },
+            {
+                "produitId": 5,
+                "quantite": 3,
+                "prixUnitaire": 49.9
+            }
+        ],
+        "total": 1649.4
+    },
+    {
+        "id": 42,
+        "clientId": 15,
+        "date": "2026-07-11",
+        "statut": "Annulée",
+        "lignes": [
+            {
+                "produitId": 28,
+                "quantite": 2,
+                "prixUnitaire": 99
+            }
+        ],
+        "total": 198
+    },
+    {
+        "id": 43,
+        "clientId": 21,
+        "date": "2026-07-11",
+        "statut": "Livrée",
+        "lignes": [
+            {
+                "produitId": 26,
+                "quantite": 3,
+                "prixUnitaire": 79
+            },
+            {
+                "produitId": 27,
+                "quantite": 1,
+                "prixUnitaire": 29.9
+            }
+        ],
+        "total": 266.9
+    },
+    {
+        "id": 44,
+        "clientId": 2,
+        "date": "2026-08-03",
+        "statut": "Annulée",
+        "lignes": [
+            {
+                "produitId": 23,
+                "quantite": 3,
+                "prixUnitaire": 149.9
+            },
+            {
+                "produitId": 5,
+                "quantite": 1,
+                "prixUnitaire": 49.9
+            },
+            {
+                "produitId": 26,
+                "quantite": 2,
+                "prixUnitaire": 79
+            }
+        ],
+        "total": 657.6
+    },
+    {
+        "id": 45,
+        "clientId": 29,
+        "date": "2026-08-17",
+        "statut": "Livrée",
+        "lignes": [
+            {
+                "produitId": 16,
+                "quantite": 3,
+                "prixUnitaire": 59
+            }
+        ],
+        "total": 177
+    },
+    {
+        "id": 46,
+        "clientId": 28,
+        "date": "2026-08-20",
+        "statut": "Livrée",
+        "lignes": [
+            {
+                "produitId": 4,
+                "quantite": 2,
+                "prixUnitaire": 29
+            },
+            {
+                "produitId": 44,
+                "quantite": 2,
+                "prixUnitaire": 899.9
+            },
+            {
+                "produitId": 6,
+                "quantite": 3,
+                "prixUnitaire": 199
+            }
+        ],
+        "total": 2454.8
+    },
+    {
+        "id": 47,
+        "clientId": 20,
+        "date": "2026-08-21",
+        "statut": "En attente",
+        "lignes": [
+            {
+                "produitId": 15,
+                "quantite": 3,
+                "prixUnitaire": 99
+            },
+            {
+                "produitId": 40,
+                "quantite": 3,
+                "prixUnitaire": 59
+            },
+            {
+                "produitId": 3,
+                "quantite": 3,
+                "prixUnitaire": 899
+            }
+        ],
+        "total": 3171
+    },
+    {
+        "id": 48,
+        "clientId": 41,
+        "date": "2026-08-23",
+        "statut": "Expédiée",
+        "lignes": [
+            {
+                "produitId": 36,
+                "quantite": 1,
+                "prixUnitaire": 99
+            },
+            {
+                "produitId": 21,
+                "quantite": 3,
+                "prixUnitaire": 29.9
+            },
+            {
+                "produitId": 40,
+                "quantite": 1,
+                "prixUnitaire": 59
+            }
+        ],
+        "total": 247.7
+    },
+    {
+        "id": 49,
+        "clientId": 32,
+        "date": "2026-08-25",
+        "statut": "Livrée",
+        "lignes": [
+            {
+                "produitId": 10,
+                "quantite": 1,
+                "prixUnitaire": 99
+            },
+            {
+                "produitId": 49,
+                "quantite": 1,
+                "prixUnitaire": 99
+            },
+            {
+                "produitId": 42,
+                "quantite": 3,
+                "prixUnitaire": 299.9
+            }
+        ],
+        "total": 1097.7
+    },
+    {
+        "id": 50,
+        "clientId": 20,
+        "date": "2026-08-27",
+        "statut": "Validée",
+        "lignes": [
+            {
+                "produitId": 35,
+                "quantite": 1,
+                "prixUnitaire": 499
+            }
+        ],
+        "total": 499
+    },
+    {
+        "id": 51,
+        "clientId": 42,
+        "date": "2026-09-01",
+        "statut": "Livrée",
+        "lignes": [
+            {
+                "produitId": 15,
+                "quantite": 3,
+                "prixUnitaire": 99
+            },
+            {
+                "produitId": 28,
+                "quantite": 3,
+                "prixUnitaire": 99
+            },
+            {
+                "produitId": 36,
+                "quantite": 3,
+                "prixUnitaire": 99
+            }
+        ],
+        "total": 891
+    },
+    {
+        "id": 52,
+        "clientId": 48,
+        "date": "2026-09-02",
+        "statut": "Livrée",
+        "lignes": [
+            {
+                "produitId": 33,
+                "quantite": 3,
+                "prixUnitaire": 149
+            }
+        ],
+        "total": 447
+    },
+    {
+        "id": 53,
+        "clientId": 39,
+        "date": "2026-09-13",
+        "statut": "Livrée",
+        "lignes": [
+            {
+                "produitId": 5,
+                "quantite": 1,
+                "prixUnitaire": 49.9
+            },
+            {
+                "produitId": 42,
+                "quantite": 3,
+                "prixUnitaire": 299.9
+            }
+        ],
+        "total": 949.6
+    },
+    {
+        "id": 54,
+        "clientId": 45,
+        "date": "2026-09-14",
+        "statut": "Livrée",
+        "lignes": [
+            {
+                "produitId": 9,
+                "quantite": 2,
+                "prixUnitaire": 199.9
+            },
+            {
+                "produitId": 25,
+                "quantite": 3,
+                "prixUnitaire": 299
+            },
+            {
+                "produitId": 30,
+                "quantite": 3,
+                "prixUnitaire": 899
+            }
+        ],
+        "total": 3993.8
+    },
+    {
+        "id": 55,
+        "clientId": 38,
+        "date": "2026-09-18",
+        "statut": "Expédiée",
+        "lignes": [
+            {
+                "produitId": 36,
+                "quantite": 1,
+                "prixUnitaire": 99
+            }
+        ],
+        "total": 99
+    },
+    {
+        "id": 56,
+        "clientId": 6,
+        "date": "2026-09-21",
+        "statut": "Validée",
+        "lignes": [
+            {
+                "produitId": 10,
+                "quantite": 1,
+                "prixUnitaire": 99
+            },
+            {
+                "produitId": 4,
+                "quantite": 2,
+                "prixUnitaire": 29
+            },
+            {
+                "produitId": 29,
+                "quantite": 3,
+                "prixUnitaire": 499
+            }
+        ],
+        "total": 1654
+    },
+    {
+        "id": 57,
+        "clientId": 50,
+        "date": "2026-09-24",
+        "statut": "Annulée",
+        "lignes": [
+            {
+                "produitId": 28,
+                "quantite": 1,
+                "prixUnitaire": 99
+            },
+            {
+                "produitId": 7,
+                "quantite": 3,
+                "prixUnitaire": 99
+            },
+            {
+                "produitId": 45,
+                "quantite": 3,
+                "prixUnitaire": 49.9
+            }
+        ],
+        "total": 545.7
+    },
+    {
+        "id": 58,
+        "clientId": 44,
+        "date": "2026-10-02",
+        "statut": "Annulée",
+        "lignes": [
+            {
+                "produitId": 11,
+                "quantite": 2,
+                "prixUnitaire": 59
+            },
+            {
+                "produitId": 24,
+                "quantite": 2,
+                "prixUnitaire": 49
+            },
+            {
+                "produitId": 19,
+                "quantite": 2,
+                "prixUnitaire": 79.9
+            }
+        ],
+        "total": 375.8
+    },
+    {
+        "id": 59,
+        "clientId": 33,
+        "date": "2026-10-04",
+        "statut": "Livrée",
+        "lignes": [
+            {
+                "produitId": 8,
+                "quantite": 2,
+                "prixUnitaire": 149
+            },
+            {
+                "produitId": 48,
+                "quantite": 2,
+                "prixUnitaire": 199.9
+            },
+            {
+                "produitId": 5,
+                "quantite": 2,
+                "prixUnitaire": 49.9
+            }
+        ],
+        "total": 797.6
+    },
+    {
+        "id": 60,
+        "clientId": 9,
+        "date": "2026-10-07",
+        "statut": "En attente",
+        "lignes": [
+            {
+                "produitId": 41,
+                "quantite": 1,
+                "prixUnitaire": 1299
+            },
+            {
+                "produitId": 39,
+                "quantite": 2,
+                "prixUnitaire": 29.9
+            },
+            {
+                "produitId": 2,
+                "quantite": 1,
+                "prixUnitaire": 499
+            }
+        ],
+        "total": 1857.8
+    },
+    {
+        "id": 61,
+        "clientId": 28,
+        "date": "2026-11-04",
+        "statut": "Livrée",
+        "lignes": [
+            {
+                "produitId": 31,
+                "quantite": 2,
+                "prixUnitaire": 79.9
+            }
+        ],
+        "total": 159.8
+    },
+    {
+        "id": 62,
+        "clientId": 21,
+        "date": "2026-11-11",
+        "statut": "Validée",
+        "lignes": [
+            {
+                "produitId": 29,
+                "quantite": 3,
+                "prixUnitaire": 499
+            },
+            {
+                "produitId": 44,
+                "quantite": 3,
+                "prixUnitaire": 899.9
+            },
+            {
+                "produitId": 37,
+                "quantite": 3,
+                "prixUnitaire": 99
+            }
+        ],
+        "total": 4493.7
+    },
+    {
+        "id": 63,
+        "clientId": 7,
+        "date": "2026-11-12",
+        "statut": "Livrée",
+        "lignes": [
+            {
+                "produitId": 24,
+                "quantite": 2,
+                "prixUnitaire": 49
+            },
+            {
+                "produitId": 14,
+                "quantite": 1,
+                "prixUnitaire": 1299.9
+            },
+            {
+                "produitId": 29,
+                "quantite": 2,
+                "prixUnitaire": 499
+            }
+        ],
+        "total": 2395.9
+    },
+    {
+        "id": 64,
+        "clientId": 37,
+        "date": "2026-11-13",
+        "statut": "En attente",
+        "lignes": [
+            {
+                "produitId": 12,
+                "quantite": 1,
+                "prixUnitaire": 299
+            }
+        ],
+        "total": 299
+    },
+    {
+        "id": 65,
+        "clientId": 46,
+        "date": "2026-11-14",
+        "statut": "Expédiée",
+        "lignes": [
+            {
+                "produitId": 37,
+                "quantite": 3,
+                "prixUnitaire": 99
+            },
+            {
+                "produitId": 28,
+                "quantite": 2,
+                "prixUnitaire": 99
+            }
+        ],
+        "total": 495
+    },
+    {
+        "id": 66,
+        "clientId": 10,
+        "date": "2026-11-16",
+        "statut": "Validée",
+        "lignes": [
+            {
+                "produitId": 7,
+                "quantite": 3,
+                "prixUnitaire": 99
+            },
+            {
+                "produitId": 37,
+                "quantite": 1,
+                "prixUnitaire": 99
+            }
+        ],
+        "total": 396
+    },
+    {
+        "id": 67,
+        "clientId": 48,
+        "date": "2026-12-12",
+        "statut": "Annulée",
+        "lignes": [
+            {
+                "produitId": 28,
+                "quantite": 1,
+                "prixUnitaire": 99
+            }
+        ],
+        "total": 99
+    },
+    {
+        "id": 68,
+        "clientId": 32,
+        "date": "2026-12-14",
+        "statut": "Validée",
+        "lignes": [
+            {
+                "produitId": 19,
+                "quantite": 1,
+                "prixUnitaire": 79.9
+            },
+            {
+                "produitId": 21,
+                "quantite": 1,
+                "prixUnitaire": 29.9
+            }
+        ],
+        "total": 109.8
+    },
+    {
+        "id": 69,
+        "clientId": 19,
+        "date": "2026-12-26",
+        "statut": "Livrée",
+        "lignes": [
+            {
+                "produitId": 29,
+                "quantite": 3,
+                "prixUnitaire": 499
+            }
+        ],
+        "total": 1497
+    },
+    {
+        "id": 70,
+        "clientId": 23,
+        "date": "2026-12-27",
+        "statut": "Livrée",
+        "lignes": [
+            {
+                "produitId": 50,
+                "quantite": 2,
+                "prixUnitaire": 59
+            }
+        ],
+        "total": 118
+    }
+]
