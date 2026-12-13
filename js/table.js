@@ -1,95 +1,160 @@
+// ===== table.js — Version unifiée (Anas, Ahmed, Mohammed) =====
+// Gère : recherche instantanée, 2 filtres combinables, tri par colonne,
+// pagination (10/25/50), badges, formatage, actions (onView/onEdit/onDelete et actions.*),
+// contrôle des rôles (estAdmin) et export CSV.
+
 const Table = {
     init: function (cfg) {
 
         // ---------- 1. La "mémoire" du tableau ----------
         const colonnes = cfg.columns;
-        const filtres = cfg.filters || [];     // NOUVEAU
-        let page = 1;                          // la page affichée
-        let parPage = 10;                      // lignes par page
-        let colonneTri = -1;                   // NOUVEAU : numéro de la colonne triée (-1 = aucune)
-        let sens = 1;                          // NOUVEAU : 1 = croissant (A→Z), -1 = décroissant (Z→A)
-        let recherche = '';                    // NOUVEAU : le texte tapé dans la recherche
-        const choix = [];                      // NOUVEAU : la valeur choisie dans chaque filtre ('' = tous)
+        const filtres = cfg.filters || [];
+        const actions = cfg.actions || null;
+        let page = 1;
+        let parPage = 10;
+        let colonneTri = -1;
+        let sens = 1;
+        let recherche = '';
+        const choix = [];
         for (let i = 0; i < filtres.length; i++) choix.push('');
 
         // ---------- 2. Les éléments qui existent déjà dans la page HTML ----------
         const ligneEntetes = document.getElementById('entetes');
         const corps = document.getElementById('corps');
-        const champRecherche = document.getElementById('recherche');          // NOUVEAU
-        const listesFiltres = [];                                              // NOUVEAU
-        for (let i = 0; i < filtres.length; i++) listesFiltres.push(document.getElementById('filtre' + i));
+        const champRecherche = document.getElementById('recherche');
+        const compteur = document.getElementById('compteur');
+        const listesFiltres = [];
+        for (let i = 0; i < filtres.length; i++) {
+            listesFiltres.push(document.getElementById('filtre' + i));
+        }
 
-        const canDelete = Boolean(cfg.onDelete) && (typeof estAdmin !== 'function' || estAdmin());
-        const hasActions = Boolean(cfg.onView || cfg.onEdit || canDelete);
+        // Contrôle des rôles : seul un Admin peut supprimer
+        const estAutoriseSupprimer = (typeof estAdmin !== 'function' || estAdmin());
+        const onView = actions ? actions.view : cfg.onView;
+        const onEdit = actions ? actions.edit : cfg.onEdit;
+        const onDeleteBrut = actions ? actions.remove : cfg.onDelete;
+        const onDelete = (onDeleteBrut && estAutoriseSupprimer) ? onDeleteBrut : null;
+        const hasActions = Boolean(onView || onEdit || onDelete);
 
-        // ---------- 3. Écrire les titres des colonnes (une seule fois) ----------
+        // ---------- 3. Petites fonctions utiles ----------
+
+        // Texte affiché dans une cellule (sert pour l'affichage, la recherche et le CSV)
+        function texteAffiche(ligne, colonne) {
+            if (colonne.format) return String(colonne.format(ligne));
+            const val = ligne[colonne.key];
+            if (val === undefined || val === null) return '';
+            return String(val);
+        }
+
+        // "En attente" devient "en-attente" pour la classe CSS du badge
+        function nomDeClasse(texte) {
+            return texte.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ /g, '-');
+        }
+
+        // Fabrique une cellule <td>, avec un badge si colonne.badge est vrai
+        function creerCellule(ligne, colonne) {
+            const cellule = document.createElement('td');
+            const texte = texteAffiche(ligne, colonne);
+            if (colonne.badge) {
+                const badge = document.createElement('span');
+                badge.className = 'badge badge-' + nomDeClasse(texte);
+                badge.textContent = texte;
+                cellule.appendChild(badge);
+            } else {
+                cellule.textContent = texte;
+            }
+            return cellule;
+        }
+
+        // Fabrique un bouton d'action (style icône Mohammed ou style texte Anas/Ahmed)
+        function creerBoutonIcone(icone, titre, classe, fonction, ligne) {
+            const bouton = document.createElement('button');
+            bouton.type = 'button';
+            bouton.className = classe ? 'bouton-icone ' + classe : 'bouton-icone';
+            bouton.textContent = icone;
+            bouton.title = titre;
+            bouton.onclick = function () { fonction(ligne); };
+            return bouton;
+        }
+
+        function creerBoutonTexte(texte, classe, fonction, ligne) {
+            const bouton = document.createElement('button');
+            bouton.type = 'button';
+            bouton.className = classe;
+            bouton.textContent = texte;
+            bouton.onclick = function () { fonction(ligne); };
+            return bouton;
+        }
+
+        // ---------- 4. Écrire les titres des colonnes (une seule fois) ----------
         function construireEntetes() {
+            ligneEntetes.innerHTML = '';
             for (let i = 0; i < colonnes.length; i++) {
                 const th = document.createElement('th');
                 th.textContent = colonnes[i].label + ' ';
-                const fleche = document.createElement('span');                     // NOUVEAU : la flèche ▲ ▼
+                const fleche = document.createElement('span');
                 fleche.className = 'fleche';
                 th.appendChild(fleche);
-                brancherEntete(th, i);                                             // NOUVEAU : un clic sur le titre trie
+                brancherEntete(th, i);
                 ligneEntetes.appendChild(th);
             }
             if (hasActions) {
                 const thActions = document.createElement('th');
+                if (actions) thActions.className = 'colonne-actions';
                 thActions.textContent = 'Actions';
                 ligneEntetes.appendChild(thActions);
             }
         }
 
-        // ---------- 4. NOUVEAU : remplir la liste d'un filtre avec les valeurs qui existent dans les données ----------
+        // ---------- 5. Remplir les listes des filtres ----------
         function remplirFiltres() {
+            const toutes = cfg.data();
             for (let i = 0; i < filtres.length; i++) {
-                // On range dans "valeurs" chaque valeur différente (sans doublon). Exemple pour "ville" : Rabat, Fès, ...
+                if (!listesFiltres[i]) continue;
                 const valeurs = [];
-                const toutes = cfg.data();
                 for (let j = 0; j < toutes.length; j++) {
                     const v = String(toutes[j][filtres[i]]);
                     if (valeurs.indexOf(v) === -1) valeurs.push(v);
                 }
                 valeurs.sort();
 
-                // On écrit la liste : d'abord "Tous", puis chaque valeur
                 listesFiltres[i].innerHTML = '';
                 const optionTous = document.createElement('option');
                 optionTous.value = '';
                 optionTous.textContent = 'Tous';
                 listesFiltres[i].appendChild(optionTous);
+
                 for (let j = 0; j < valeurs.length; j++) {
                     const option = document.createElement('option');
+                    option.value = valeurs[j];
                     option.textContent = valeurs[j];
                     listesFiltres[i].appendChild(option);
                 }
-                listesFiltres[i].value = choix[i];          // on garde le choix de l'utilisateur
+                listesFiltres[i].value = choix[i];
             }
         }
 
-        // ---------- 5. NOUVEAU : calculer les lignes à montrer = recherche, puis filtres, puis tri ----------
+        // ---------- 6. Calculer les lignes à montrer : recherche, filtres, tri ----------
         function lignesAffichees() {
-            let lignes = cfg.data().slice();              // une COPIE, pour ne pas changer les vraies données
+            let lignes = cfg.data().slice();
 
-            // a) La recherche : on garde les lignes où AU MOINS UNE colonne contient le texte tapé
             if (recherche !== '') {
-                const mot = recherche.toLowerCase();        // en minuscules : "CASA" trouve aussi "Casablanca"
+                const mot = recherche.toLowerCase();
                 const resultat = [];
                 for (let i = 0; i < lignes.length; i++) {
                     let trouve = false;
                     for (let c = 0; c < colonnes.length; c++) {
-                        const texte = String(lignes[i][colonnes[c].key]).toLowerCase();
-                        if (texte.indexOf(mot) !== -1) trouve = true;     // indexOf = -1 veut dire "pas trouvé"
+                        if (texteAffiche(lignes[i], colonnes[c]).toLowerCase().indexOf(mot) !== -1) {
+                            trouve = true;
+                        }
                     }
                     if (trouve) resultat.push(lignes[i]);
                 }
                 lignes = resultat;
             }
 
-            // b) Les filtres : pour chaque filtre choisi, on garde les lignes qui ont cette valeur.
-            //    Comme on enchaîne, les 2 filtres se COMBINENT (ville = Rabat ET statut = Actif).
             for (let f = 0; f < filtres.length; f++) {
-                if (choix[f] === '') continue;              // "Tous" : on ne filtre pas
+                if (choix[f] === '') continue;
                 const resultat = [];
                 for (let i = 0; i < lignes.length; i++) {
                     if (String(lignes[i][filtres[f]]) === choix[f]) resultat.push(lignes[i]);
@@ -97,23 +162,25 @@ const Table = {
                 lignes = resultat;
             }
 
-            // c) Le tri : sort() compare les lignes deux par deux
             if (colonneTri !== -1) {
                 const cle = colonnes[colonneTri].key;
                 lignes.sort(function (a, b) {
                     let resultat;
-                    if (typeof a[cle] === 'number') resultat = a[cle] - b[cle];                  // nombres : une soustraction
-                    else resultat = String(a[cle]).localeCompare(String(b[cle]), 'fr');          // textes : ordre alphabétique
-                    return resultat * sens;                    // sens = -1 inverse l'ordre
+                    if (typeof a[cle] === 'number' && typeof b[cle] === 'number') {
+                        resultat = a[cle] - b[cle];
+                    } else {
+                        resultat = String(a[cle]).localeCompare(String(b[cle]), 'fr');
+                    }
+                    return resultat * sens;
                 });
             }
             return lignes;
         }
 
-        // ---------- 6. Afficher le tableau ----------
+        // ---------- 7. Afficher le tableau ----------
         function afficher() {
-            remplirFiltres();                              // NOUVEAU
-            const lignes = lignesAffichees();              // NOUVEAU : on utilise les lignes recherchées, filtrées et triées
+            remplirFiltres();
+            const lignes = lignesAffichees();
 
             const nbPages = Math.max(1, Math.ceil(lignes.length / parPage));
             if (page > nbPages) page = nbPages;
@@ -121,7 +188,7 @@ const Table = {
             const lignesDeLaPage = lignes.slice(debut, debut + parPage);
 
             corps.innerHTML = '';
-            if (lignesDeLaPage.length === 0) {             // NOUVEAU : message quand il n'y a aucun résultat
+            if (lignesDeLaPage.length === 0) {
                 const tr = document.createElement('tr');
                 const td = document.createElement('td');
                 td.colSpan = colonnes.length + (hasActions ? 1 : 0);
@@ -130,46 +197,35 @@ const Table = {
                 tr.appendChild(td);
                 corps.appendChild(tr);
             }
+
             for (let i = 0; i < lignesDeLaPage.length; i++) {
+                const ligne = lignesDeLaPage[i];
                 const tr = document.createElement('tr');
-                const item = lignesDeLaPage[i];
                 for (let c = 0; c < colonnes.length; c++) {
-                    const td = document.createElement('td');
-                    td.textContent = item[colonnes[c].key];
-                    tr.appendChild(td);
+                    tr.appendChild(creerCellule(ligne, colonnes[c]));
                 }
+
                 if (hasActions) {
                     const tdActions = document.createElement('td');
-                    tdActions.className = 'actions';
-                    if (cfg.onView) {
-                        const btnVoir = document.createElement('button');
-                        btnVoir.type = 'button';
-                        btnVoir.textContent = 'Voir';
-                        btnVoir.className = 'btn-voir';
-                        btnVoir.onclick = function () { cfg.onView(item); };
-                        tdActions.appendChild(btnVoir);
-                    }
-                    if (cfg.onEdit) {
-                        const btnModifier = document.createElement('button');
-                        btnModifier.type = 'button';
-                        btnModifier.textContent = 'Modifier';
-                        btnModifier.className = 'btn-modifier';
-                        btnModifier.onclick = function () { cfg.onEdit(item); };
-                        tdActions.appendChild(btnModifier);
-                    }
-                    if (canDelete) {
-                        const btnSupprimer = document.createElement('button');
-                        btnSupprimer.type = 'button';
-                        btnSupprimer.textContent = 'Supprimer';
-                        btnSupprimer.className = 'btn-supprimer';
-                        btnSupprimer.onclick = function () { cfg.onDelete(item); };
-                        tdActions.appendChild(btnSupprimer);
+                    if (actions) {
+                        // Syntaxe Mohammed : cfg.actions ({ view, edit, remove })
+                        tdActions.className = 'cellule-actions';
+                        if (onView) tdActions.appendChild(creerBoutonIcone('👁', 'Voir détails', '', onView, ligne));
+                        if (onEdit) tdActions.appendChild(creerBoutonIcone('✎', 'Modifier', '', onEdit, ligne));
+                        if (onDelete) tdActions.appendChild(creerBoutonIcone('🗑', 'Supprimer', 'btn-supprimer', onDelete, ligne));
+                    } else {
+                        // Syntaxe Anas / Ahmed : onView, onEdit, onDelete
+                        tdActions.className = 'actions';
+                        if (onView) tdActions.appendChild(creerBoutonTexte('Voir', 'btn-voir', onView, ligne));
+                        if (onEdit) tdActions.appendChild(creerBoutonTexte('Modifier', 'btn-modifier', onEdit, ligne));
+                        if (onDelete) tdActions.appendChild(creerBoutonTexte('Supprimer', 'btn-supprimer', onDelete, ligne));
                     }
                     tr.appendChild(tdActions);
                 }
                 corps.appendChild(tr);
             }
 
+            if (compteur) compteur.textContent = '(' + cfg.data().length + ')';
             document.getElementById('info').textContent = lignes.length + ' entrées';
             document.getElementById('numero-page').textContent = page;
             document.getElementById('precedent').disabled = (page === 1);
@@ -181,7 +237,6 @@ const Table = {
                 else boutonsTaille[i].classList.remove('actif');
             }
 
-            // la flèche ▲ ou ▼ sur la colonne triée
             const fleches = ligneEntetes.querySelectorAll('.fleche');
             for (let i = 0; i < fleches.length; i++) {
                 let symbole = '';
@@ -190,7 +245,35 @@ const Table = {
             }
         }
 
-        // ---------- 7. Réagir aux actions : on change la mémoire, puis on réaffiche ----------
+        // ---------- 8. Export CSV des lignes affichées (filtrées + triées) ----------
+        function exporterCSV(nomFichier) {
+            const lignes = lignesAffichees();
+            const entetes = [];
+            for (let c = 0; c < colonnes.length; c++) {
+                entetes.push('"' + String(colonnes[c].label).replace(/"/g, '""') + '"');
+            }
+            const contenu = [entetes.join(';')];
+            for (let i = 0; i < lignes.length; i++) {
+                const valeurs = [];
+                for (let c = 0; c < colonnes.length; c++) {
+                    valeurs.push('"' + texteAffiche(lignes[i], colonnes[c]).replace(/"/g, '""') + '"');
+                }
+                contenu.push(valeurs.join(';'));
+            }
+
+            const nomFinal = nomFichier || cfg.csvFilename || ((cfg.csvName || 'export') + '.csv');
+            const blob = new Blob(['\uFEFF' + contenu.join('\n')], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const lien = document.createElement('a');
+            lien.href = url;
+            lien.download = nomFinal;
+            document.body.appendChild(lien);
+            lien.click();
+            document.body.removeChild(lien);
+            URL.revokeObjectURL(url);
+        }
+
+        // ---------- 9. Réagir aux actions de l'utilisateur ----------
         function brancherTaille(bouton) {
             bouton.onclick = function () {
                 parPage = Number(bouton.dataset.taille);
@@ -204,15 +287,16 @@ const Table = {
         document.getElementById('precedent').onclick = function () { page = page - 1; afficher(); };
         document.getElementById('suivant').onclick = function () { page = page + 1; afficher(); };
 
-        // la recherche. "oninput" se déclenche à CHAQUE lettre tapée = recherche instantanée
-        champRecherche.oninput = function () {
-            recherche = champRecherche.value;
-            page = 1;                                     // on revient à la page 1
-            afficher();
-        };
+        if (champRecherche) {
+            champRecherche.oninput = function () {
+                recherche = champRecherche.value;
+                page = 1;
+                afficher();
+            };
+        }
 
-        // un filtre change
         function brancherFiltre(i) {
+            if (!listesFiltres[i]) return;
             listesFiltres[i].onchange = function () {
                 choix[i] = listesFiltres[i].value;
                 page = 1;
@@ -221,48 +305,20 @@ const Table = {
         }
         for (let i = 0; i < filtres.length; i++) brancherFiltre(i);
 
-        // un clic sur le titre d'une colonne
         function brancherEntete(th, numero) {
             th.onclick = function () {
-                if (colonneTri === numero) sens = -sens;    // même colonne : on inverse l'ordre
-                else { colonneTri = numero; sens = 1; }     // autre colonne : on trie dans l'ordre croissant
+                if (colonneTri === numero) sens = -sens;
+                else { colonneTri = numero; sens = 1; }
                 afficher();
             };
         }
 
-        // ---------- 7b. Export CSV des lignes affichées (filtrées + triées) ----------
-        function exporterCSV(nomFichier) {
-            const lignes = lignesAffichees();
-            const entetes = [];
-            for (let c = 0; c < colonnes.length; c++) {
-                entetes.push('"' + String(colonnes[c].label).replace(/"/g, '""') + '"');
-            }
-            const contenu = [entetes.join(';')];
-            for (let i = 0; i < lignes.length; i++) {
-                const valeurs = [];
-                for (let c = 0; c < colonnes.length; c++) {
-                    const val = lignes[i][colonnes[c].key];
-                    valeurs.push('"' + String(val === undefined || val === null ? '' : val).replace(/"/g, '""') + '"');
-                }
-                contenu.push(valeurs.join(';'));
-            }
-            const blob = new Blob(['\uFEFF' + contenu.join('\n')], { type: 'text/csv;charset=utf-8;' });
-            const url = URL.createObjectURL(blob);
-            const lien = document.createElement('a');
-            lien.href = url;
-            lien.download = nomFichier || cfg.csvFilename || 'export.csv';
-            document.body.appendChild(lien);
-            lien.click();
-            document.body.removeChild(lien);
-            URL.revokeObjectURL(url);
-        }
-
-        const btnExport = document.getElementById('export-csv');
+        const btnExport = document.getElementById('export-csv') || document.getElementById('bouton-csv');
         if (btnExport) {
             btnExport.onclick = function () { exporterCSV(); };
         }
 
-        // ---------- 8. Démarrage ----------
+        // ---------- 10. Démarrage ----------
         construireEntetes();
         afficher();
         return { refresh: afficher, exportCSV: exporterCSV };
