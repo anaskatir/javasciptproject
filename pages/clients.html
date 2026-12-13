@@ -33,17 +33,16 @@
         <main class="main-content">
             <div class="page-header">
                 <h1 class="page-title">Clients <span id="compteur" class="compteur"></span></h1>
+                <button id="btn-ajouter" class="btn btn-primary">Nouveau client</button>
             </div>
 
-            <!-- Le tableau : table.js écrit les titres et les lignes dans ces deux zones vides -->
+            <!-- Le tableau : table.js remplit les en-têtes et les lignes -->
             <div class="card">
-                <!-- NOUVEAU : la barre de recherche et les 2 filtres -->
                 <div class="barre-outils">
                     <div class="champ-recherche"><span>🔍</span><input id="recherche" type="search"
                             placeholder="Rechercher"></div>
                     <div class="groupe-filtre"><label for="filtre0">Ville</label><select id="filtre0"></select></div>
                     <div class="groupe-filtre"><label for="filtre1">Statut</label><select id="filtre1"></select></div>
-                    <!-- NOUVEAU : le bouton d'export -->
                     <button type="button" id="bouton-csv" class="btn">⬇ Exporter CSV</button>
                 </div>
 
@@ -56,12 +55,9 @@
                     </table>
                 </div>
 
-                <!-- Sous le tableau : choix 10 / 25 / 50 et changement de page -->
                 <div class="pied-tableau">
-                    <div class="tailles">
-                        <button type="button" data-taille="10">10</button>/<button type="button"
-                            data-taille="25">25</button>/<button type="button" data-taille="50">50</button>
-                    </div>
+                    <div class="tailles"><button type="button" data-taille="10">10</button>/<button type="button"
+                            data-taille="25">25</button>/<button type="button" data-taille="50">50</button></div>
                     <div class="pagination">
                         <button type="button" id="precedent">‹</button>
                         <span id="numero-page" class="page-courante">1</span>
@@ -73,7 +69,51 @@
         </main>
     </div>
 
+    <!-- Fenêtre : ajouter / modifier un client -->
+    <dialog id="form-client">
+        <form id="f-client" novalidate>
+            <h2 id="titre-client"></h2>
+            <div class="champ"><label for="nom">Nom complet</label><input id="nom" name="nom"></div>
+            <div class="champ"><label for="email">Email</label><input id="email" name="email" type="email"></div>
+            <div class="champ"><label for="telephone">Téléphone</label><input id="telephone" name="telephone"></div>
+            <div class="champ"><label for="ville">Ville</label><input id="ville" name="ville"></div>
+            <div class="champ">
+                <label for="statut">Statut</label>
+                <select id="statut" name="statut">
+                    <option>Actif</option>
+                    <option>Inactif</option>
+                </select>
+            </div>
+            <p id="erreur-client" class="erreur"></p>
+            <div class="boutons-formulaire">
+                <button type="button" id="annuler-client" class="btn">Annuler</button>
+                <button class="btn btn-primary">Enregistrer</button>
+            </div>
+        </form>
+    </dialog>
+
+    <!-- Fenêtre : détails d'un client -->
+    <dialog id="details-client">
+        <h2>Détails du client</h2>
+        <dl class="details">
+            <dt>Nom</dt>
+            <dd id="d-nom"></dd>
+            <dt>Email</dt>
+            <dd id="d-email"></dd>
+            <dt>Téléphone</dt>
+            <dd id="d-telephone"></dd>
+            <dt>Ville</dt>
+            <dd id="d-ville"></dd>
+            <dt>Inscription</dt>
+            <dd id="d-date"></dd>
+            <dt>Statut</dt>
+            <dd id="d-statut"></dd>
+        </dl>
+        <div class="boutons-formulaire"><button type="button" id="fermer-details" class="btn">Fermer</button></div>
+    </dialog>
+
     <script src="../js/storage.js"></script>
+    <script src="../js/donnees.js"></script>
     <script src="../js/outils.js"></script>
     <script src="../js/table.js"></script>
     <script src="../js/clients.js"></script>

@@ -1,4 +1,5 @@
-/* ===== table.js — ÉTAPE 3 (Jour 3) : version COMPLÈTE ===== */
+// ===== table.js — ÉTAPE 3 (Jour 3) : version COMPLÈTE =====
+// affiche le texte dans une pastille colorée
 
 const Table = {
     init: function (cfg) {
