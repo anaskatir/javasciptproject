@@ -128,6 +128,13 @@ document.getElementById("btn-confirmer-supprimer").addEventListener("click", fun
   document.getElementById("modal-supprimer").classList.add("hidden")
   table.refresh()
 })
+if (!localStorage.getItem(KEYS.CATEGORIES) || localStorage.getItem(KEYS.CATEGORIES) === "[]") {
+  localStorage.removeItem(KEYS.CATEGORIES)
+}
+if (!localStorage.getItem(KEYS.PRODUITS) || localStorage.getItem(KEYS.PRODUITS) === "[]") {
+  localStorage.removeItem(KEYS.PRODUITS)
+}
+
 demarrer("../data").then(function () {
   table = Table.init({
     data: function () {
