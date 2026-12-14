@@ -824,6 +824,11 @@ dialog h2,
   .carte-emeraude-sombre,
   .carte-boarding,
   .carte-statut-sombre,
+  .boite-metal-statuts,
+  .carte-polaroid,
+  .note-scotchee,
+  .carte-editorial-mensuel,
+  .carte-clients-editorial,
   .vitrine-podium,
   .carte-article {
     background: #FFFFFF !important;
@@ -832,6 +837,15 @@ dialog h2,
     -webkit-backdrop-filter: none !important;
     box-shadow: none !important;
     border: 1px solid #E5E7EB !important;
+  }
+
+  .boite-metal-statuts {
+    background-image: none !important;
+    filter: none !important;
+  }
+
+  .note-scotchee::before {
+    display: none !important;
   }
 
   .separateur-ticket::before,
@@ -1270,4 +1284,166 @@ dialog h2,
   .carte-article.podium-cote-1 {
     display: none;
   }
+}
+
+/* ---------- Boîte métallique & Polaroids — Commandes par statut (Anas) ---------- */
+.font-manuscrite {
+  font-family: "Caveat", cursive;
+}
+
+.boite-metal-statuts {
+  position: relative;
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  background-image: url("../assets/images/boite-metal.png");
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 25px 35px rgba(0, 0, 0, 0.35));
+  padding: 44px 9.5% 50px 9.5%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 60px;
+}
+
+.carte-polaroid {
+  position: relative;
+  background-color: #F8F5EE;
+  background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.6) 0%, rgba(234, 228, 211, 0.35) 100%);
+  padding: 10px 10px 18px 10px;
+  border-radius: 4px;
+  border: 1px solid rgba(19, 42, 19, 0.12);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.28);
+  transition: all 0.3s ease;
+  cursor: default;
+  z-index: 10;
+}
+
+.carte-polaroid.angle-1 { transform: rotate(-3deg); }
+.carte-polaroid.angle-2 { transform: rotate(1.5deg); }
+.carte-polaroid.angle-3 { transform: rotate(3deg); }
+.carte-polaroid.angle-4 { transform: rotate(-2.5deg); }
+.carte-polaroid.angle-5 { transform: rotate(2deg); }
+
+.carte-polaroid:hover {
+  transform: rotate(0deg) scale(1.07);
+  z-index: 30;
+  box-shadow: 0 18px 34px rgba(0, 0, 0, 0.38);
+}
+
+.polaroid-ecran {
+  position: relative;
+  background-color: #0E1714;
+  background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.02) 38%, transparent 48%);
+  border-radius: 2px;
+  aspect-ratio: 1 / 0.92;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.65);
+}
+
+.note-scotchee {
+  position: relative;
+  background: #F5F0E4;
+  border: 1px solid rgba(19, 42, 19, 0.14);
+  border-radius: 3px;
+  padding: 22px 16px 16px 16px;
+  transform: rotate(2deg);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.22);
+  transition: transform 0.3s ease;
+  color: #0F2922;
+}
+
+.note-scotchee:hover {
+  transform: rotate(0deg) scale(1.04);
+  z-index: 25;
+}
+
+.note-scotchee::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-2deg);
+  width: 64px;
+  height: 22px;
+  background: rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+}
+
+@media (max-width: 767px) {
+  .boite-metal-statuts {
+    background-image: linear-gradient(145deg, #d8dde2 0%, #aeb6bf 48%, #e2e6ea 100%);
+    border-radius: 24px;
+    border: 3px solid #6b7280;
+    padding: 20px 16px;
+    gap: 20px;
+    filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.28));
+  }
+
+  .carte-polaroid.angle-1,
+  .carte-polaroid.angle-2,
+  .carte-polaroid.angle-3,
+  .carte-polaroid.angle-4,
+  .carte-polaroid.angle-5 {
+    transform: rotate(0deg);
+  }
+}
+
+/* ---------- Aperçu mensuel éditorial — Barres horizontales fondues (Anas) ---------- */
+.carte-editorial-mensuel {
+  background: linear-gradient(160deg, #F8F5EE 0%, #F4F0E6 65%, #EDE7D9 100%);
+  border: 1px solid rgba(19, 42, 19, 0.15);
+  border-radius: 16px;
+  box-shadow: 0 12px 30px rgba(13, 59, 46, 0.10);
+}
+
+.trait-repere-mensuel {
+  width: 24px;
+  height: 1px;
+  background-color: rgba(19, 42, 19, 0.25);
+  flex-shrink: 0;
+}
+
+.barre-mensuelle-piste {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.barre-mensuelle-fondue {
+  height: 100%;
+  border-radius: 4px 0 0 4px;
+  background: linear-gradient(90deg, #2D6A4F 0%, #52B788 65%, rgba(82, 183, 136, 0) 100%);
+  transition: width 0.6s ease, filter 0.2s ease;
+}
+
+.barre-mensuelle-fondue.barre-record {
+  background: linear-gradient(90deg, #132A13 0%, #008060 65%, rgba(0, 128, 96, 0) 100%);
+}
+
+.ligne-mensuelle:hover .barre-mensuelle-fondue {
+  filter: brightness(1.1);
+}
+
+/* ---------- Graphique Nouveaux clients éditorial (Anas) ---------- */
+.font-serif-editorial {
+  font-family: "Playfair Display", Georgia, serif;
+}
+
+.carte-clients-editorial {
+  background-color: #F8F5EE;
+  background-image: radial-gradient(circle at 0% 0%, rgba(0, 128, 96, 0.12), transparent 45%);
+  border: 1px solid rgba(19, 42, 19, 0.15);
+  border-radius: 16px;
+  box-shadow: 0 12px 28px rgba(13, 59, 46, 0.10);
 }

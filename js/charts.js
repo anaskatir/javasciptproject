@@ -1,5 +1,7 @@
 // ===== charts.js — partie Mohammed (adaptée à la palette Émeraude & Crème) =====
 
+let chartClients = null;
+
 function dessinerPartieMohammed() {
     const clients = voir(KEYS.CLIENTS);
     const commandes = voir(KEYS.COMMANDES);
@@ -11,77 +13,169 @@ function dessinerPartieMohammed() {
     }
     document.getElementById('kpi-attente').textContent = nbEnAttente;
 
-    // Section : Cartes sombres "Commandes par statut"
-    afficherCartesStatuts();
+    // Section : Boîte métallique + Polaroids "Commandes par statut"
+    afficherBoiteStatuts();
 
-    // Graphique : Nouveaux clients par mois (barres sauge + courbe vert forêt)
+    // Graphique éditorial : Nouveaux clients par mois
+    dessinerGraphiqueClients(clients);
+}
+
+
+// ===== Graphique éditorial "Nouveaux clients par mois" (barres fondues) =====
+
+function dessinerGraphiqueClients(clients) {
     const ANNEE = 2026;
     const nomsMois = ['Jan', 'Fév', 'Mar', 'Avr', 'Mai', 'Juin', 'Juil', 'Août', 'Sep', 'Oct', 'Nov', 'Déc'];
     const nbParMois = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+    let totalAnnee = 0;
+
+    // Compter les nouveaux clients inscrits chaque mois de l'année
     for (let i = 0; i < clients.length; i++) {
         const date = clients[i].dateInscription;
-        if (Number(date.slice(0, 4)) === ANNEE) {
+        if (date && Number(date.slice(0, 4)) === ANNEE) {
             const numeroMois = Number(date.slice(5, 7));
-            nbParMois[numeroMois - 1]++;
+            if (numeroMois >= 1 && numeroMois <= 12) {
+                nbParMois[numeroMois - 1]++;
+                totalAnnee++;
+            }
         }
     }
-    new Chart(document.getElementById('graphique-clients'), {
+
+    // Mettre à jour le titre bicolore dynamique
+    const elTotal = document.getElementById('total-clients-annee');
+    if (elTotal) {
+        const libelle = totalAnnee > 1 ? ' nouveaux clients' : ' nouveau client';
+        elTotal.textContent = totalAnnee + libelle;
+    }
+
+    const canvas = document.getElementById('graphique-clients');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+
+    // Trouver le mois record pour le mettre en valeur
+    let maxClients = 0;
+    for (let m = 0; m < nbParMois.length; m++) {
+        if (nbParMois[m] > maxClients) maxClients = nbParMois[m];
+    }
+
+    // Créer 2 dégradés verticaux qui se fondent vers le bas dans le papier crème
+    const degradeStandard = ctx.createLinearGradient(0, 0, 0, 260);
+    degradeStandard.addColorStop(0, '#008060');
+    degradeStandard.addColorStop(0.55, 'rgba(77, 158, 122, 0.45)');
+    degradeStandard.addColorStop(1, 'rgba(0, 128, 96, 0)');
+
+    const degradeRecord = ctx.createLinearGradient(0, 0, 0, 260);
+    degradeRecord.addColorStop(0, '#132A13');
+    degradeRecord.addColorStop(0.55, 'rgba(0, 128, 96, 0.55)');
+    degradeRecord.addColorStop(1, 'rgba(19, 42, 19, 0)');
+
+    const fondsBarres = [];
+    for (let m = 0; m < nbParMois.length; m++) {
+        if (maxClients > 0 && nbParMois[m] === maxClients) {
+            fondsBarres.push(degradeRecord);
+        } else {
+            fondsBarres.push(degradeStandard);
+        }
+    }
+
+    // Petit plugin Chart.js pour écrire le chiffre exact au-dessus de chaque barre
+    const pluginValeursAuDessus = {
+        id: 'valeursAuDessusClients',
+        afterDatasetsDraw: function (chart) {
+            const c = chart.ctx;
+            const meta = chart.getDatasetMeta(0);
+            const valeurs = chart.data.datasets[0].data;
+
+            c.save();
+            c.font = 'bold 11px Inter, sans-serif';
+            c.fillStyle = '#0F2922';
+            c.textAlign = 'center';
+            c.textBaseline = 'bottom';
+
+            for (let i = 0; i < meta.data.length; i++) {
+                const valeur = valeurs[i];
+                if (valeur > 0) {
+                    const barre = meta.data[i];
+                    c.fillText(valeur, barre.x, barre.y - 6);
+                }
+            }
+            c.restore();
+        }
+    };
+
+    if (chartClients) chartClients.destroy();
+    chartClients = new Chart(canvas, {
         type: 'bar',
         data: {
             labels: nomsMois,
-            datasets: [
-                {
-                    type: 'bar',
-                    data: nbParMois,
-                    backgroundColor: 'rgba(0, 128, 96, 0.22)',
-                    borderColor: '#008060',
-                    borderWidth: 1,
-                    borderRadius: 6
-                },
-                {
-                    type: 'line',
-                    data: nbParMois,
-                    borderColor: '#132A13',
-                    backgroundColor: '#132A13',
-                    tension: 0.3,
-                    pointRadius: 2.5
-                }
-            ]
+            datasets: [{
+                data: nbParMois,
+                backgroundColor: fondsBarres,
+                borderWidth: 0,
+                borderRadius: { topLeft: 6, topRight: 6 },
+                borderSkipped: false,
+                barPercentage: 0.55
+            }]
         },
         options: {
             responsive: true,
             maintainAspectRatio: false,
+            layout: { padding: { top: 20 } },
             plugins: { legend: { display: false } },
             scales: {
-                x: { grid: { display: false }, ticks: { color: '#4A635B', font: { size: 10 } } },
-                y: { beginAtZero: true, grid: { color: 'rgba(19, 42, 19, 0.08)' }, ticks: { color: '#4A635B', font: { size: 10 } } }
+                x: {
+                    grid: { display: false },
+                    border: { color: 'rgba(19, 42, 19, 0.12)' },
+                    ticks: { color: '#4A635B', font: { size: 11 } }
+                },
+                y: {
+                    beginAtZero: true,
+                    suggestedMax: maxClients + 2,
+                    border: { display: false },
+                    grid: { color: 'rgba(19, 42, 19, 0.06)' },
+                    ticks: { color: '#4A635B', font: { size: 11 }, precision: 0 }
+                }
             }
-        }
+        },
+        plugins: [pluginValeursAuDessus]
     });
 }
 
 
-// ===== Cartes sombres "Commandes par statut" (Style Trading / PnL) =====
+// ===== Boîte métallique & Polaroids "Commandes par statut" =====
 
-function afficherCartesStatuts() {
+// Retourne la date du jour au format court JJ.MM.AA (ex: 14.12.26)
+function formaterDateCourte() {
+    const aujourdhui = new Date();
+    const jour = aujourdhui.getDate();
+    const mois = aujourdhui.getMonth() + 1;
+    const annee = String(aujourdhui.getFullYear()).slice(-2);
+
+    const jourTxt = jour < 10 ? '0' + jour : String(jour);
+    const moisTxt = mois < 10 ? '0' + mois : String(mois);
+    return jourTxt + '.' + moisTxt + '.' + annee;
+}
+
+function afficherBoiteStatuts() {
     const commandes = voir(KEYS.COMMANDES);
-    const grille = document.getElementById('grille-statuts');
+    const compartimentHaut = document.getElementById('compartiment-haut');
+    const compartimentBasCartes = document.getElementById('compartiment-bas-cartes');
     const elTotal = document.getElementById('statuts-total');
 
     const totalCommandes = commandes.length;
     if (elTotal) elTotal.textContent = totalCommandes.toLocaleString('fr-FR');
-    if (!grille) return;
+    if (!compartimentHaut || !compartimentBasCartes) return;
 
-    // Configuration des 5 statuts
+    // Configuration des 5 statuts dans l'ordre d'affichage
     const listeStatuts = [
-        { nom: 'Livrée', badge: 'Terminé', halo: 'halo-vert', couleur: '#4ADE80', pastille: '#22C55E', fleche: '↗', signe: '+' },
-        { nom: 'Validée', badge: 'Confirmée', halo: 'halo-vert', couleur: '#4ADE80', pastille: '#22C55E', fleche: '↗', signe: '+' },
-        { nom: 'Expédiée', badge: 'En cours', halo: 'halo-vert', couleur: '#4ADE80', pastille: '#10B981', fleche: '↗', signe: '+' },
-        { nom: 'En attente', badge: 'À traiter', halo: 'halo-olive', couleur: '#84CC16', pastille: '#84CC16', fleche: '→', signe: '' },
-        { nom: 'Annulée', badge: 'Annulé', halo: 'halo-rouge', couleur: '#F97316', pastille: '#F97316', fleche: '↘', signe: '-' }
+        { nom: 'Livrée', pastille: '#22C55E', angle: 'angle-1' },
+        { nom: 'Validée', pastille: '#0D9488', angle: 'angle-2' },
+        { nom: 'Expédiée', pastille: '#86B094', angle: 'angle-3' },
+        { nom: 'En attente', pastille: '#A3B84C', angle: 'angle-4' },
+        { nom: 'Annulée', pastille: '#E06D53', angle: 'angle-5' }
     ];
 
-    // Compter le nombre de commandes et additionner les montants par statut
+    // Compter les commandes et additionner le montant total par statut
     const comptes = [0, 0, 0, 0, 0];
     const montants = [0, 0, 0, 0, 0];
 
@@ -95,58 +189,46 @@ function afficherCartesStatuts() {
         }
     }
 
-    // Générer les 5 cartes sombres dans la grille
-    grille.innerHTML = '';
+    const dateJour = formaterDateCourte();
+    compartimentHaut.innerHTML = '';
+    compartimentBasCartes.innerHTML = '';
+
+    // Construire chaque carte Polaroid et la ranger dans le bon compartiment
     for (let s = 0; s < listeStatuts.length; s++) {
         const st = listeStatuts[s];
         const nb = comptes[s];
         const montant = Math.round(montants[s]).toLocaleString('fr-FR');
         const pourcentage = totalCommandes > 0 ? Math.round((nb / totalCommandes) * 100) : 0;
 
-        const carte = document.createElement('div');
-        carte.className = 'carte-statut-sombre ' + st.halo;
-        carte.innerHTML =
-            // 1. Ligne du haut : Meta & Badge
-            '<div class="flex items-center justify-between gap-2 mb-4">' +
-                '<span class="text-xs text-gray-400">Mis à jour aujourd\'hui</span>' +
-                '<span class="bg-white/10 text-gray-200 text-xs rounded-md px-2.5 py-1">' + st.badge + '</span>' +
+        const polaroid = document.createElement('article');
+        polaroid.className = 'carte-polaroid ' + st.angle;
+        polaroid.innerHTML =
+            '<div class="polaroid-ecran">' +
+                '<div class="flex items-center justify-between">' +
+                    '<span class="font-manuscrite text-sm text-[#F8F5EE]/75">' + dateJour + '</span>' +
+                    '<span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: ' + st.pastille + ';"></span>' +
+                '</div>' +
+                '<div class="flex flex-col items-center justify-center text-center my-auto">' +
+                    '<span class="font-manuscrite text-4xl md:text-5xl font-bold text-[#F8F5EE] leading-none">' + pourcentage + '%</span>' +
+                    '<span class="font-manuscrite text-lg text-[#F8F5EE]/90 mt-1">' + nb + ' CMD</span>' +
+                '</div>' +
+                '<div class="h-1"></div>' +
             '</div>' +
+            '<p class="font-manuscrite text-base font-semibold text-[#132A13] text-center mt-2.5 leading-tight">' +
+                st.nom + ' • ' + montant + ' MAD' +
+            '</p>';
 
-            // 2. Ligne centrale : Statut + Gros pourcentage fléché
-            '<div class="flex items-center justify-between gap-2">' +
-                '<div>' +
-                    '<div class="flex items-center gap-2">' +
-                        '<span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: ' + st.pastille + ';"></span>' +
-                        '<h3 class="text-lg font-bold text-white uppercase tracking-wide">' + st.nom + '</h3>' +
-                    '</div>' +
-                    '<p class="text-xs text-gray-400 mt-0.5">Sur ' + totalCommandes + ' cmd</p>' +
-                '</div>' +
-                '<div class="text-right">' +
-                    '<div class="text-3xl font-bold font-mono leading-none" style="color: ' + st.couleur + ';">' + st.fleche + ' ' + pourcentage + '%</div>' +
-                    '<p class="text-xs font-mono mt-1" style="color: ' + st.couleur + ';">' + st.signe + nb + ' commandes</p>' +
-                '</div>' +
-            '</div>' +
-
-            // 3. Ligne du bas : 2 colonnes de données
-            '<div class="mt-5 pt-3 border-t border-white/10 grid grid-cols-2 gap-4">' +
-                '<div>' +
-                    '<p class="text-[10px] uppercase tracking-wider text-gray-500">NOMBRE</p>' +
-                    '<p class="text-sm font-mono font-semibold text-white mt-0.5">' + nb + ' CMD</p>' +
-                '</div>' +
-                '<div>' +
-                    '<p class="text-[10px] uppercase tracking-wider text-gray-500">MONTANT TOTAL</p>' +
-                    '<p class="text-sm font-mono font-semibold text-white mt-0.5">' + montant + ' MAD</p>' +
-                '</div>' +
-            '</div>';
-
-        grille.appendChild(carte);
+        if (s < 3) {
+            compartimentHaut.appendChild(polaroid);
+        } else {
+            compartimentBasCartes.appendChild(polaroid);
+        }
     }
 }
 
 
 // ===== charts.js — partie Anas (Thème Émeraude & Crème) =====
 
-let chartRevenus = null;
 let indexActif = 0;
 let timerCarrousel = null;
 let indexArticleActif = 0;
@@ -239,66 +321,14 @@ function dessinerPartieAnas() {
     document.getElementById('badge-mois-label').textContent = nomsMois[dernierMoisIndex];
     document.getElementById('kpi-factures-impayees').textContent = nbImpayees;
 
-    // 2. Graphique barres verticales "Aperçu mensuel" (#graphique-revenus) avec filtre période
-    function dessinerBarresRevenus(periode) {
-        let debut = 0;
-        let fin = 12;
-        if (periode === 's1') {
-            debut = 0;
-            fin = 6;
-        } else if (periode === 's2') {
-            debut = 6;
-            fin = 12;
-        }
-
-        const labelsPeriode = nomsMois.slice(debut, fin);
-        const valeursPeriode = revenusParMois.slice(debut, fin);
-
-        // Mettre le mois le plus élevé en vert forêt #132A13, les autres en sauge clair #A7C4B5
-        let maxVal = 0;
-        for (let i = 0; i < valeursPeriode.length; i++) {
-            if (valeursPeriode[i] > maxVal) maxVal = valeursPeriode[i];
-        }
-
-        const couleursBarres = [];
-        for (let i = 0; i < valeursPeriode.length; i++) {
-            if (valeursPeriode[i] === maxVal && maxVal > 0) {
-                couleursBarres.push('#132A13');
-            } else {
-                couleursBarres.push('#A7C4B5');
-            }
-        }
-
-        if (chartRevenus) chartRevenus.destroy();
-        chartRevenus = new Chart(document.getElementById('graphique-revenus'), {
-            type: 'bar',
-            data: {
-                labels: labelsPeriode,
-                datasets: [{
-                    label: 'Revenus TTC (MAD)',
-                    data: valeursPeriode,
-                    backgroundColor: couleursBarres,
-                    borderRadius: 8,
-                    borderSkipped: false
-                }]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: { legend: { display: false } },
-                scales: {
-                    x: { grid: { display: false }, ticks: { color: '#4A635B', font: { size: 10 } } },
-                    y: { beginAtZero: true, grid: { color: 'rgba(19, 42, 19, 0.08)' }, ticks: { color: '#4A635B', font: { size: 10 } } }
-                }
-            }
-        });
-    }
-
-    dessinerBarresRevenus('annee');
+    // 2. Graphique éditorial en barres horizontales "Aperçu mensuel" (#graphique-revenus)
     const selectPeriode = document.getElementById('filtre-periode-revenus');
+    const periodeInitiale = selectPeriode ? selectPeriode.value : 'annee';
+    afficherApercuMensuel(revenusParMois, periodeInitiale);
+
     if (selectPeriode) {
         selectPeriode.onchange = function () {
-            dessinerBarresRevenus(selectPeriode.value);
+            afficherApercuMensuel(revenusParMois, selectPeriode.value);
         };
     }
 
@@ -330,6 +360,91 @@ function dessinerPartieAnas() {
             pastille.textContent = initiales;
             zoneAvatars.appendChild(pastille);
         }
+    }
+}
+
+
+// ===== Aperçu mensuel éditorial (Barres horizontales à dégradé fondu) =====
+
+function filtrerPeriode(revenusParMois, periode) {
+    const moisComplets = [
+        'Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin',
+        'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre'
+    ];
+
+    const tous = [];
+    for (let i = 0; i < 12; i++) {
+        tous.push({
+            mois: moisComplets[i],
+            montant: revenusParMois[i] || 0
+        });
+    }
+
+    if (periode === 's1') {
+        return tous.slice(0, 6);
+    }
+    if (periode === 's2') {
+        return tous.slice(6, 12);
+    }
+    if (periode === 'top6') {
+        const tries = tous.slice();
+        tries.sort(function (a, b) {
+            return b.montant - a.montant;
+        });
+        return tries.slice(0, 6);
+    }
+    return tous;
+}
+
+function afficherApercuMensuel(revenusParMois, periode) {
+    const conteneur = document.getElementById('graphique-revenus');
+    const elPic = document.getElementById('pic-mensuel-info');
+    if (!conteneur) return;
+
+    const liste = filtrerPeriode(revenusParMois, periode);
+
+    // Trouver le mois record sur la période sélectionnée
+    let maxMontant = 0;
+    let meilleurMois = '—';
+    for (let i = 0; i < liste.length; i++) {
+        if (liste[i].montant > maxMontant) {
+            maxMontant = liste[i].montant;
+            meilleurMois = liste[i].mois;
+        }
+    }
+
+    if (elPic) {
+        if (maxMontant > 0) {
+            elPic.textContent = 'Pic en ' + meilleurMois + ' : ' + formatMAD(maxMontant);
+        } else {
+            elPic.textContent = 'Aucune facture enregistrée sur cette période';
+        }
+    }
+
+    // Adapter l'épaisseur des barres : plus fines si 12 mois affichés
+    const hauteurBarre = periode === 'annee' ? 'h-6' : 'h-8';
+    conteneur.innerHTML = '';
+
+    for (let i = 0; i < liste.length; i++) {
+        const item = liste[i];
+        const largeur = (item.montant > 0 && maxMontant > 0)
+            ? Math.max(4, Math.round((item.montant / maxMontant) * 100))
+            : 0;
+        const estRecord = (maxMontant > 0 && item.montant === maxMontant);
+        const classeRecord = estRecord ? ' barre-record' : '';
+
+        const ligne = document.createElement('div');
+        ligne.className = 'ligne-mensuelle flex items-center gap-3 my-2';
+        ligne.innerHTML =
+            '<span class="w-24 text-right text-sm font-bold text-[#0F2922] shrink-0">' + formatMAD(item.montant) + '</span>' +
+            '<span class="trait-repere-mensuel"></span>' +
+            '<div class="barre-mensuelle-piste ' + hauteurBarre + '">' +
+                '<div class="barre-mensuelle-fondue' + classeRecord + '" style="width: ' + largeur + '%;" title="' + item.mois + ' : ' + formatMAD(item.montant) + '"></div>' +
+            '</div>' +
+            '<span class="trait-repere-mensuel"></span>' +
+            '<span class="w-20 text-xs font-medium text-[#132A13] shrink-0">' + item.mois + '</span>';
+
+        conteneur.appendChild(ligne);
     }
 }
 
