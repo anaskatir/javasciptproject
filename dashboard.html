@@ -513,20 +513,20 @@
           </section>
 
           <!-- Ligne 2 bis : Carrousel Coverflow Ventes par catégorie (Anas) -->
-          <section class="carte-verre rounded-2xl p-6">
+          <section class="section-sombre-halo rounded-2xl p-6">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
               <div>
-                <h2 class="text-sm font-semibold text-[#0F2922]">Ventes par catégorie</h2>
-                <p class="text-xs text-[#4A635B]">Rotation automatique — survolez pour mettre en pause ou cliquez sur une carte</p>
+                <h2 class="text-sm font-semibold text-white">Ventes par catégorie</h2>
+                <p class="text-xs text-white/60">Rotation automatique — survolez pour mettre en pause ou cliquez sur une carte</p>
               </div>
 
               <div class="flex items-center gap-2">
-                <a href="pages/categories.html" class="text-xs text-[#008060] hover:underline font-medium mr-2">Catégories →</a>
+                <a href="pages/categories.html" class="text-xs text-[#BEF264] hover:underline font-medium mr-2">Catégories →</a>
                 <button
                   type="button"
                   id="btn-cat-prec"
                   aria-label="Catégorie précédente"
-                  class="w-8 h-8 rounded-full bg-[#EAE4D3] hover:bg-[#132A13] hover:text-[#F8F5EE] text-[#132A13] font-bold flex items-center justify-center transition cursor-pointer"
+                  class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white border border-white/15 font-bold flex items-center justify-center transition cursor-pointer"
                 >
                   ‹
                 </button>
@@ -534,7 +534,7 @@
                   type="button"
                   id="btn-cat-suiv"
                   aria-label="Catégorie suivante"
-                  class="w-8 h-8 rounded-full bg-[#EAE4D3] hover:bg-[#132A13] hover:text-[#F8F5EE] text-[#132A13] font-bold flex items-center justify-center transition cursor-pointer"
+                  class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white border border-white/15 font-bold flex items-center justify-center transition cursor-pointer"
                 >
                   ›
                 </button>
@@ -548,14 +548,14 @@
             </div>
           </section>
 
-          <!-- Graphique Nouveaux clients par mois (Style éditorial minimaliste) -->
-          <section class="carte-clients-editorial rounded-2xl p-6 md:p-8">
+          <!-- Graphique Nouveaux clients par mois (Fond sombre à halos lumineux) -->
+          <section class="section-sombre-halo rounded-2xl p-6 md:p-8">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
               <h2 class="font-serif-editorial text-xl md:text-2xl font-bold leading-snug">
-                <span id="total-clients-annee" class="text-[#008060]">0 nouveaux clients</span>
-                <span class="text-[#0F2922]"> enregistrés cette année</span>
+                <span id="total-clients-annee" class="text-[#BEF264]">0 nouveaux clients</span>
+                <span class="text-white"> enregistrés cette année</span>
               </h2>
-              <a href="pages/clients.html" class="text-sm font-medium text-[#008060] hover:underline shrink-0">Clients →</a>
+              <a href="pages/clients.html" class="text-sm font-medium text-[#BEF264] hover:underline shrink-0">Clients →</a>
             </div>
             <div class="relative h-64">
               <canvas id="graphique-clients"></canvas>
@@ -563,13 +563,13 @@
           </section>
 
           <!-- Ligne 3 : Bloc Tableau "Activité récente" branché sur table.js -->
-          <section id="section-tableau" class="carte-verre rounded-2xl p-6">
+          <section id="section-tableau" class="section-sombre-halo rounded-2xl p-6">
             <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
               <div>
-                <h2 class="text-lg font-semibold text-[#0F2922]">
-                  Activité récente — Factures <span id="compteur" class="text-sm font-normal text-[#4A635B]"></span>
+                <h2 class="text-lg font-semibold text-[#F8F5EE]">
+                  Activité récente — Factures <span id="compteur" class="text-sm font-normal text-[#BEF264]"></span>
                 </h2>
-                <p class="text-xs text-[#4A635B]">Recherche, filtres combinables, tri et export CSV</p>
+                <p class="text-xs text-white/60">Recherche, filtres combinables, tri et export CSV</p>
               </div>
 
               <div class="flex flex-wrap items-center gap-2">
@@ -577,22 +577,22 @@
                   id="recherche"
                   type="search"
                   placeholder="Rechercher..."
-                  class="rounded-full border border-[#132A13]/15 bg-[#F8F5EE]/90 text-sm text-[#0F2922] placeholder-[#4A635B] px-3.5 py-1.5 focus:border-[#008060] focus:ring-[#008060]"
+                  class="rounded-full border border-white/15 bg-white/10 text-sm text-[#F8F5EE] placeholder-white/50 px-3.5 py-1.5 focus:border-[#BEF264] focus:ring-[#BEF264]"
                 />
                 <select
                   id="filtre0"
                   aria-label="Filtrer par statut"
-                  class="rounded-full border border-[#132A13]/15 bg-[#F8F5EE]/90 text-sm text-[#0F2922] px-3 py-1.5 focus:border-[#008060] focus:ring-[#008060]"
+                  class="rounded-full border border-white/15 bg-white/10 text-sm text-[#F8F5EE] px-3 py-1.5 focus:border-[#BEF264] focus:ring-[#BEF264]"
                 ></select>
                 <select
                   id="filtre1"
                   aria-label="Filtrer par client"
-                  class="rounded-full border border-[#132A13]/15 bg-[#F8F5EE]/90 text-sm text-[#0F2922] px-3 py-1.5 focus:border-[#008060] focus:ring-[#008060]"
+                  class="rounded-full border border-white/15 bg-white/10 text-sm text-[#F8F5EE] px-3 py-1.5 focus:border-[#BEF264] focus:ring-[#BEF264]"
                 ></select>
                 <button
                   type="button"
                   id="export-csv"
-                  class="bg-[#132A13] hover:bg-[#008060] text-[#F8F5EE] rounded-full px-4 py-1.5 text-sm font-medium transition cursor-pointer"
+                  class="bg-[#BEF264] hover:bg-[#A3E635] text-[#071611] rounded-full px-4 py-1.5 text-sm font-semibold transition cursor-pointer"
                 >
                   Exporter CSV
                 </button>
@@ -602,7 +602,7 @@
             <div class="table-wrapper overflow-x-auto">
               <table class="w-full text-sm text-left">
                 <thead>
-                  <tr id="entetes" class="text-xs uppercase text-[#132A13] border-b border-[#132A13]/10"></tr>
+                  <tr id="entetes" class="text-xs uppercase text-[#BEF264]/90 border-b border-white/10"></tr>
                 </thead>
                 <tbody id="corps"></tbody>
               </table>
@@ -640,58 +640,58 @@
           </div>
 
           <!-- Carte Actions rapides -->
-          <div class="carte-verre rounded-2xl p-5 space-y-4">
-            <h2 class="text-sm font-semibold text-[#0F2922]">Actions rapides</h2>
+          <div class="section-sombre-halo rounded-2xl p-5 space-y-4">
+            <h2 class="text-sm font-semibold text-[#F8F5EE]">Actions rapides</h2>
 
             <!-- 4 raccourcis ronds avec icônes -->
             <div class="grid grid-cols-4 gap-2 text-center">
               <a href="pages/factures.html" class="group flex flex-col items-center gap-1.5">
-                <span class="w-11 h-11 rounded-full bg-[#EAE4D3] group-hover:bg-[#132A13] group-hover:text-[#F8F5EE] text-[#132A13] flex items-center justify-center transition">
+                <span class="w-11 h-11 rounded-full bg-white/10 border border-white/15 group-hover:bg-[#BEF264] group-hover:text-[#071611] group-hover:border-[#BEF264] text-[#BEF264] flex items-center justify-center transition">
                   <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                   </svg>
                 </span>
-                <span class="text-[11px] font-medium text-[#4A635B]">Factures</span>
+                <span class="text-[11px] font-medium text-white/70 group-hover:text-white transition">Factures</span>
               </a>
 
               <a href="pages/clients.html" class="group flex flex-col items-center gap-1.5">
-                <span class="w-11 h-11 rounded-full bg-[#EAE4D3] group-hover:bg-[#132A13] group-hover:text-[#F8F5EE] text-[#132A13] flex items-center justify-center transition">
+                <span class="w-11 h-11 rounded-full bg-white/10 border border-white/15 group-hover:bg-[#BEF264] group-hover:text-[#071611] group-hover:border-[#BEF264] text-[#BEF264] flex items-center justify-center transition">
                   <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
                   </svg>
                 </span>
-                <span class="text-[11px] font-medium text-[#4A635B]">Clients</span>
+                <span class="text-[11px] font-medium text-white/70 group-hover:text-white transition">Clients</span>
               </a>
 
               <a href="pages/produits.html" class="group flex flex-col items-center gap-1.5">
-                <span class="w-11 h-11 rounded-full bg-[#EAE4D3] group-hover:bg-[#132A13] group-hover:text-[#F8F5EE] text-[#132A13] flex items-center justify-center transition">
+                <span class="w-11 h-11 rounded-full bg-white/10 border border-white/15 group-hover:bg-[#BEF264] group-hover:text-[#071611] group-hover:border-[#BEF264] text-[#BEF264] flex items-center justify-center transition">
                   <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
                   </svg>
                 </span>
-                <span class="text-[11px] font-medium text-[#4A635B]">Produits</span>
+                <span class="text-[11px] font-medium text-white/70 group-hover:text-white transition">Produits</span>
               </a>
 
               <a href="pages/utilisateurs.html" class="group flex flex-col items-center gap-1.5">
-                <span class="w-11 h-11 rounded-full bg-[#EAE4D3] group-hover:bg-[#132A13] group-hover:text-[#F8F5EE] text-[#132A13] flex items-center justify-center transition">
+                <span class="w-11 h-11 rounded-full bg-white/10 border border-white/15 group-hover:bg-[#BEF264] group-hover:text-[#071611] group-hover:border-[#BEF264] text-[#BEF264] flex items-center justify-center transition">
                   <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
                   </svg>
                 </span>
-                <span class="text-[11px] font-medium text-[#4A635B]">Comptes</span>
+                <span class="text-[11px] font-medium text-white/70 group-hover:text-white transition">Comptes</span>
               </a>
             </div>
 
             <!-- Derniers clients sous forme d'avatars -->
-            <div class="pt-3 border-t border-[#132A13]/10 flex items-center justify-between">
-              <span class="text-xs text-[#4A635B]">Clients récents</span>
+            <div class="pt-3 border-t border-white/10 flex items-center justify-between">
+              <span class="text-xs text-white/65">Clients récents</span>
               <div id="avatars-recents" class="flex -space-x-2"></div>
             </div>
 
             <!-- Bouton pilule pleine largeur -->
             <a
               href="pages/factures.html"
-              class="block text-center w-full bg-[#132A13] hover:bg-[#008060] text-[#F8F5EE] rounded-full py-2.5 text-sm font-medium transition"
+              class="block text-center w-full bg-[#BEF264] hover:bg-[#A3E635] text-[#071611] rounded-full py-2.5 text-sm font-semibold transition"
             >
               Gérer les factures
             </a>
@@ -700,14 +700,14 @@
         </aside>
 
         <!-- 3. APERÇU MENSUEL ÉDITORIAL PLEINE LARGEUR (xl:col-span-12) -->
-        <section class="xl:col-span-12 carte-editorial-mensuel rounded-2xl p-6 md:p-8">
+        <section class="xl:col-span-12 section-sombre-halo rounded-2xl p-6 md:p-8">
           <!-- Micro-en-tête -->
           <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
-            <h2 class="text-xs font-bold uppercase tracking-widest text-[#132A13]">APERÇU MENSUEL</h2>
+            <h2 class="text-xs font-bold uppercase tracking-widest text-[#BEF264]">APERÇU MENSUEL</h2>
             <select
               id="filtre-periode-revenus"
               aria-label="Période des revenus"
-              class="rounded-full border border-[#132A13]/25 bg-white/60 text-xs font-medium text-[#132A13] px-3 py-1 focus:border-[#008060] focus:ring-[#008060] cursor-pointer"
+              class="rounded-full border border-white/20 bg-white/10 text-xs font-medium text-[#F8F5EE] px-3 py-1 focus:border-[#BEF264] focus:ring-[#BEF264] cursor-pointer"
             >
               <option value="annee">Toute l'année</option>
               <option value="s1">S1 (Jan-Juin)</option>
@@ -720,17 +720,17 @@
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <!-- Colonne gauche : Bloc Titre Éditorial -->
             <div class="lg:col-span-4 space-y-4">
-              <svg class="w-6 h-6 text-[#132A13]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <svg class="w-6 h-6 text-[#BEF264]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
                 <circle cx="12" cy="12" r="9" />
                 <circle cx="12" cy="12" r="4" />
               </svg>
 
               <h3 class="text-3xl md:text-4xl leading-tight tracking-tight">
-                <span class="font-bold text-[#0F2922]">Suivez vos ventes</span>
-                <span class="font-light text-[#4A635B]"> mois par mois cette année</span>
+                <span class="font-bold text-[#F8F5EE]">Suivez vos ventes</span>
+                <span class="font-light text-white/65"> mois par mois cette année</span>
               </h3>
 
-              <p id="pic-mensuel-info" class="text-xs font-medium text-[#4A635B] pt-1">Pic en — : 0 MAD</p>
+              <p id="pic-mensuel-info" class="text-xs font-medium text-[#BEF264]/90 pt-1">Pic en — : 0 MAD</p>
             </div>
 
             <!-- Colonne droite : Barres horizontales à extrémité fondue -->
@@ -740,7 +740,7 @@
           </div>
 
           <!-- Micro-pied de page éditorial -->
-          <div class="mt-6 pt-3 border-t border-[#132A13]/10 flex flex-wrap justify-between gap-2 text-[10px] uppercase tracking-wider text-[#4A635B]">
+          <div class="mt-6 pt-3 border-t border-white/10 flex flex-wrap justify-between gap-2 text-[10px] uppercase tracking-wider text-white/50">
             <span>*DONNÉES CALCULÉES DEPUIS LES FACTURES ENREGISTRÉES</span>
             <span>EXERCICE 2026</span>
           </div>

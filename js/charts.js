@@ -58,16 +58,16 @@ function dessinerGraphiqueClients(clients) {
         if (nbParMois[m] > maxClients) maxClients = nbParMois[m];
     }
 
-    // Créer 2 dégradés verticaux qui se fondent vers le bas dans le papier crème
-    const degradeStandard = ctx.createLinearGradient(0, 0, 0, 260);
-    degradeStandard.addColorStop(0, '#008060');
-    degradeStandard.addColorStop(0.55, 'rgba(77, 158, 122, 0.45)');
-    degradeStandard.addColorStop(1, 'rgba(0, 128, 96, 0)');
+    // Créer 2 dégradés verticaux adaptés au fond sombre (vert lime -> émeraude -> transparent)
+    const degradeStandard = ctx.createLinearGradient(0, 0, 0, 280);
+    degradeStandard.addColorStop(0, '#A3E635');
+    degradeStandard.addColorStop(0.55, '#10B981');
+    degradeStandard.addColorStop(1, 'rgba(16, 185, 129, 0)');
 
-    const degradeRecord = ctx.createLinearGradient(0, 0, 0, 260);
-    degradeRecord.addColorStop(0, '#132A13');
-    degradeRecord.addColorStop(0.55, 'rgba(0, 128, 96, 0.55)');
-    degradeRecord.addColorStop(1, 'rgba(19, 42, 19, 0)');
+    const degradeRecord = ctx.createLinearGradient(0, 0, 0, 280);
+    degradeRecord.addColorStop(0, '#D9F99D');
+    degradeRecord.addColorStop(0.55, '#22C55E');
+    degradeRecord.addColorStop(1, 'rgba(16, 185, 129, 0)');
 
     const fondsBarres = [];
     for (let m = 0; m < nbParMois.length; m++) {
@@ -78,7 +78,7 @@ function dessinerGraphiqueClients(clients) {
         }
     }
 
-    // Petit plugin Chart.js pour écrire le chiffre exact au-dessus de chaque barre
+    // Petit plugin Chart.js pour écrire le chiffre exact en blanc au-dessus de chaque barre
     const pluginValeursAuDessus = {
         id: 'valeursAuDessusClients',
         afterDatasetsDraw: function (chart) {
@@ -87,8 +87,8 @@ function dessinerGraphiqueClients(clients) {
             const valeurs = chart.data.datasets[0].data;
 
             c.save();
-            c.font = 'bold 11px Inter, sans-serif';
-            c.fillStyle = '#0F2922';
+            c.font = 'bold 12px Inter, sans-serif';
+            c.fillStyle = '#FFFFFF';
             c.textAlign = 'center';
             c.textBaseline = 'bottom';
 
@@ -125,15 +125,15 @@ function dessinerGraphiqueClients(clients) {
             scales: {
                 x: {
                     grid: { display: false },
-                    border: { color: 'rgba(19, 42, 19, 0.12)' },
-                    ticks: { color: '#4A635B', font: { size: 11 } }
+                    border: { color: 'rgba(255, 255, 255, 0.14)' },
+                    ticks: { color: 'rgba(255, 255, 255, 0.65)', font: { size: 11 } }
                 },
                 y: {
                     beginAtZero: true,
                     suggestedMax: maxClients + 2,
                     border: { display: false },
-                    grid: { color: 'rgba(19, 42, 19, 0.06)' },
-                    ticks: { color: '#4A635B', font: { size: 11 }, precision: 0 }
+                    grid: { color: 'rgba(255, 255, 255, 0.08)' },
+                    ticks: { color: 'rgba(255, 255, 255, 0.65)', font: { size: 11 }, precision: 0 }
                 }
             }
         },
@@ -356,7 +356,7 @@ function dessinerPartieAnas() {
             const initiales = nomClient.trim().slice(0, 2).toUpperCase();
             const pastille = document.createElement('span');
             pastille.title = nomClient;
-            pastille.className = 'w-8 h-8 rounded-full border-2 border-[#F8F5EE] text-xs font-bold flex items-center justify-center ' + couleursAvatars[i % couleursAvatars.length];
+            pastille.className = 'w-8 h-8 rounded-full border-2 border-[#071611] text-xs font-bold flex items-center justify-center ' + couleursAvatars[i % couleursAvatars.length];
             pastille.textContent = initiales;
             zoneAvatars.appendChild(pastille);
         }
@@ -436,13 +436,13 @@ function afficherApercuMensuel(revenusParMois, periode) {
         const ligne = document.createElement('div');
         ligne.className = 'ligne-mensuelle flex items-center gap-3 my-2';
         ligne.innerHTML =
-            '<span class="w-24 text-right text-sm font-bold text-[#0F2922] shrink-0">' + formatMAD(item.montant) + '</span>' +
+            '<span class="w-24 text-right text-sm font-bold text-[#F8F5EE] shrink-0">' + formatMAD(item.montant) + '</span>' +
             '<span class="trait-repere-mensuel"></span>' +
             '<div class="barre-mensuelle-piste ' + hauteurBarre + '">' +
                 '<div class="barre-mensuelle-fondue' + classeRecord + '" style="width: ' + largeur + '%;" title="' + item.mois + ' : ' + formatMAD(item.montant) + '"></div>' +
             '</div>' +
             '<span class="trait-repere-mensuel"></span>' +
-            '<span class="w-20 text-xs font-medium text-[#132A13] shrink-0">' + item.mois + '</span>';
+            '<span class="w-20 text-xs font-medium text-white/75 shrink-0">' + item.mois + '</span>';
 
         conteneur.appendChild(ligne);
     }
@@ -719,7 +719,7 @@ function afficherCarrouselCategories() {
     zonePoints.innerHTML = '';
 
     if (liste.length === 0 || totalGlobal === 0) {
-        piste.innerHTML = '<div class="flex items-center justify-center h-full text-sm text-[#4A635B]">Aucune vente enregistrée pour le moment.</div>';
+        piste.innerHTML = '<div class="flex items-center justify-center h-full text-sm text-white/60">Aucune vente enregistrée pour le moment.</div>';
         return;
     }
 
@@ -746,7 +746,7 @@ function afficherCarrouselCategories() {
                     '<div class="charge-remplissage" style="width: ' + pourcentage + '%;"></div>' +
                 '</div>' +
             '</div>' +
-            '<div class="flex items-center justify-between pt-2 text-xs" style="border-top: 1px solid rgba(128, 128, 128, 0.22);">' +
+            '<div class="flex items-center justify-between pt-2 text-xs" style="border-top: 1px solid rgba(255, 255, 255, 0.12);">' +
                 '<strong class="font-bold">' + Math.round(cat.total).toLocaleString('fr-FR') + ' DH</strong>' +
                 '<span class="texte-sub">' + cat.unites + ' ventes</span>' +
             '</div>';
@@ -789,9 +789,9 @@ function afficherCarrouselCategories() {
             cartes[i].className = 'carte-coverflow ' + classePos;
 
             if (i === indexActif) {
-                points[i].className = 'h-2 w-6 rounded-full bg-[#132A13] transition-all cursor-pointer';
+                points[i].className = 'h-2 w-6 rounded-full bg-white transition-all cursor-pointer';
             } else {
-                points[i].className = 'h-2 w-2 rounded-full bg-[#132A13]/25 hover:bg-[#132A13]/50 transition-all cursor-pointer';
+                points[i].className = 'h-2 w-2 rounded-full bg-white/25 hover:bg-white/50 transition-all cursor-pointer';
             }
         }
     }
