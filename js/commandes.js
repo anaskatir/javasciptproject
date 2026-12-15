@@ -1,5 +1,4 @@
-// ===== commandes.js — ÉTAPE 6 (Jour 6) : plusieurs produits + total en direct =====
-
+// ===== commandes.js — ÉTAPE 7 (Jour 7) : contrôle du stock + baisse du stock à la validation =====
 // Tout le code de la page est dans cette fonction : elle démarre quand les données sont prêtes.
 function lancerPage() {
 
@@ -11,6 +10,8 @@ function lancerPage() {
   const zoneLignes = document.getElementById('lignes');                  // NOUVEAU
   const affichageTotal = document.getElementById('total');               // NOUVEAU
   const boutonAjouterLigne = document.getElementById('ajouter-ligne');   // NOUVEAU
+  const alerteStock = document.getElementById('alerte-stock');           // NOUVEAU : le cadre rouge "Stock insuffisant"
+  const texteAlerte = document.getElementById('texte-alerte');           // NOUVEAU
   const messageErreur = document.getElementById('erreur-commande');
   const boutonValider = document.getElementById('bouton-valider');
   const boutonAnnuler = document.getElementById('annuler-modification');
@@ -128,6 +129,13 @@ function lancerPage() {
     }
     total = Math.round(total * 100) / 100;       // arrondi à 2 décimales
     affichageTotal.textContent = Outils.montant(total);
+
+    // NOUVEAU : alerte de stock EN DIRECT (seulement quand on crée une commande)
+    if (commandeModifiee === null) {
+      const probleme = verifierStock(lireLignes());
+      alerteStock.hidden = (probleme === '');              // le cadre rouge n'apparaît que s'il y a un problème
+      texteAlerte.textContent = probleme;
+    }
     return total;
   }
 
@@ -147,7 +155,37 @@ function lancerPage() {
     return resultat;
   }
 
-  // ---------- 4. La liste déroulante des clients ----------
+  // ---------- 4. NOUVEAU : le stock ----------
+
+  // Renvoie un message si le stock ne suffit pas, sinon un texte vide ''
+  function verifierStock(lignes) {
+    // D'abord, on compte la quantité TOTALE demandée pour chaque produit
+    // (si le même produit est sur 2 lignes, on additionne : 1 + 2 = 3)
+    const demande = {};                                    // exemple : { 3: 2, 4: 3 } = 2 du produit 3, 3 du produit 4
+    for (let i = 0; i < lignes.length; i++) {
+      const id = lignes[i].produitId;
+      if (demande[id] === undefined) demande[id] = 0;
+      demande[id] += lignes[i].quantite;
+    }
+    // Ensuite, pour chaque produit, on compare à son stock
+    for (const id in demande) {
+      const produit = Donnees.getById(KEYS.PRODUITS, id);
+      if (demande[id] > produit.stock) {
+        return produit.nom + ' : ' + produit.stock + ' en stock, ' + demande[id] + ' demandé(s).';
+      }
+    }
+    return '';
+  }
+
+  // Diminue le stock de chaque produit commandé
+  function diminuerStock(lignes) {
+    for (let i = 0; i < lignes.length; i++) {
+      const produit = Donnees.getById(KEYS.PRODUITS, lignes[i].produitId);       // on relit le produit
+      Donnees.update(KEYS.PRODUITS, produit.id, { stock: produit.stock - lignes[i].quantite });   // ancien stock - quantité
+    }
+  }
+
+  // ---------- 5. La liste déroulante des clients ----------
   function remplirListeClients(idChoisi) {
     listeClients.innerHTML = '';
     const optionVide = document.createElement('option');
@@ -164,7 +202,7 @@ function lancerPage() {
     listeClients.value = idChoisi;
   }
 
-  // ---------- 5. Le panneau en mode "création" ----------
+  // ---------- 6. Le panneau en mode "création" ----------
   function remettreEnModeCreation() {
     commandeModifiee = null;
     document.getElementById('titre-commande').textContent = 'Nouvelle commande';
@@ -185,7 +223,7 @@ function lancerPage() {
   };
   boutonAnnuler.onclick = remettreEnModeCreation;
 
-  // ---------- 6. Modifier : client, date et statut modifiables ----------
+  // ---------- 7. Modifier : client, date et statut modifiables ----------
   function ouvrirModification(ligneTableau) {
     const commande = Donnees.getById(KEYS.COMMANDES, ligneTableau.id);
     commandeModifiee = commande;
@@ -194,6 +232,7 @@ function lancerPage() {
     boutonAnnuler.hidden = false;
     boutonAjouterLigne.hidden = true;                     // NOUVEAU : on ne peut pas ajouter de produit en modification
     messageErreur.textContent = '';
+    alerteStock.hidden = true;                            // NOUVEAU : pas de contrôle de stock en modification
     remplirListeClients(commande.clientId);
     champDate.value = commande.date;
     listeStatuts.value = commande.statut;
@@ -203,7 +242,7 @@ function lancerPage() {
     formulaire.scrollIntoView();
   }
 
-  // ---------- 7. Enregistrer (création ou modification) avec validation ----------
+  // ---------- 8. Enregistrer (création ou modification) avec validation ----------
   formulaire.onsubmit = function (evenement) {
     evenement.preventDefault();
     const clientId = Number(listeClients.value);
@@ -231,13 +270,17 @@ function lancerPage() {
       }
     }
 
+    // NOUVEAU : si le stock ne suffit pas, on REFUSE la commande
+    if (verifierStock(lignes) !== '') { messageErreur.textContent = 'Stock insuffisant : corrigez les quantités.'; return; }
+
     // On enregistre la commande avec ses lignes et son total
     Donnees.save(KEYS.COMMANDES, { clientId: clientId, date: date, statut: statut, lignes: lignes, total: calculerTotal() });
+    diminuerStock(lignes);                                 // NOUVEAU : le stock baisse à la validation
     remettreEnModeCreation();
     tableau.refresh();
   };
 
-  // ---------- 8. Voir les détails ----------
+  // ---------- 9. Voir les détails ----------
   function voirDetails(ligneTableau) {
     const commande = Donnees.getById(KEYS.COMMANDES, ligneTableau.id);
     document.getElementById('d-numero').textContent = Outils.numeroCommande(commande.id, commande.date);
@@ -257,7 +300,7 @@ function lancerPage() {
   }
   document.getElementById('fermer-details').onclick = function () { dialogueDetails.close(); };
 
-  // ---------- 9. Supprimer avec confirmation ----------
+  // ---------- 10. Supprimer avec confirmation ----------
   function supprimerCommande(ligneTableau) {
     if (confirm('Supprimer la commande ' + Outils.numeroCommande(ligneTableau.id, ligneTableau.date) + ' ?')) {
       Donnees.remove(KEYS.COMMANDES, ligneTableau.id);
