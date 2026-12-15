@@ -268,8 +268,7 @@ th {
 }
 
 /* ---------- Champs de formulaire ---------- */
-input:not([type="checkbox"]):not([type="radio"]),
-select {
+:where(input:not([type="checkbox"]):not([type="radio"]), select) {
   padding: 8px 10px;
   border: 1px solid var(--border-color);
   border-radius: 6px;
@@ -278,8 +277,7 @@ select {
   font: inherit;
 }
 
-input:focus,
-select:focus {
+:where(input:focus, select:focus) {
   outline: 2px solid var(--accent);
   border-color: var(--accent);
 }
@@ -702,4 +700,933 @@ dialog h2,
 
 .btn-supprimer:hover {
   background: #FEE2E2;
+}
+
+/* ---------- Dashboard Velodrome (Anas) & Badges Factures ---------- */
+.hero-velodrome {
+  background-color: #132A13;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.04) 0px,
+      rgba(255, 255, 255, 0.04) 2px,
+      rgba(0, 0, 0, 0.18) 2px,
+      rgba(0, 0, 0, 0.18) 9px
+    ),
+    radial-gradient(circle at 68% 45%, rgba(132, 204, 22, 0.45) 0%, rgba(0, 128, 96, 0.35) 38%, rgba(19, 42, 19, 0.94) 78%),
+    linear-gradient(125deg, #132A13 0%, #008060 55%, #84CC16 100%);
+}
+
+.badge-payee {
+  background: #DCFCE7;
+  color: #15803D;
+}
+
+.badge-en-retard {
+  background: #FEE2E2;
+  color: #B91C1C;
+}
+
+/* ---------- Dashboard Bankio (Anas) & Impression ---------- */
+.bankio-card-dark {
+  background-color: #132A13;
+  background-image:
+    radial-gradient(circle at 85% 20%, rgba(132, 204, 22, 0.28) 0%, transparent 45%),
+    linear-gradient(135deg, #132A13 0%, #008060 100%);
+}
+
+@media print {
+  #sidebar-bankio,
+  .bankio-header-actions {
+    display: none !important;
+  }
+}
+
+/* ---------- Thème Émeraude & Crème Organique (Anas) ---------- */
+.fond-emeraude {
+  position: relative;
+  background-color: #0D3B2E;
+  background-image:
+    radial-gradient(ellipse 65% 55% at 15% 15%, rgba(234, 228, 211, 0.92) 0%, rgba(216, 210, 190, 0.45) 38%, transparent 72%),
+    radial-gradient(ellipse 70% 60% at 85% 20%, rgba(92, 141, 123, 0.75) 0%, rgba(61, 112, 95, 0.35) 45%, transparent 78%),
+    radial-gradient(ellipse 75% 65% at 65% 85%, rgba(234, 228, 211, 0.78) 0%, rgba(92, 141, 123, 0.30) 48%, transparent 80%),
+    radial-gradient(ellipse 60% 60% at 12% 85%, rgba(19, 42, 19, 0.92) 0%, rgba(13, 59, 46, 0.65) 55%, transparent 85%),
+    linear-gradient(135deg, #0D3B2E 0%, #3D705F 50%, #132A13 100%);
+  background-attachment: fixed;
+}
+
+/* Très léger grain subtil sans image externe */
+.fond-emeraude::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.carte-verre {
+  background: rgba(248, 245, 238, 0.84);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 0 10px 30px rgba(13, 59, 46, 0.12);
+}
+
+.sidebar-verre {
+  background: rgba(244, 240, 230, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-right: 1px solid rgba(255, 255, 255, 0.55);
+}
+
+.carte-emeraude-sombre {
+  background: linear-gradient(135deg, #0D3B2E 0%, #1E5245 100%);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #F8F5EE;
+  box-shadow: 0 12px 32px rgba(13, 59, 46, 0.25);
+}
+
+/* Styles tableau harmonisés uniquement à l'intérieur de .carte-verre */
+.carte-verre .table-wrapper th {
+  background: rgba(19, 42, 19, 0.05);
+  color: #132A13;
+  border-bottom-color: rgba(19, 42, 19, 0.10);
+}
+
+.carte-verre .table-wrapper td {
+  border-bottom-color: rgba(19, 42, 19, 0.10);
+  color: #0F2922;
+}
+
+.carte-verre .table-wrapper tbody tr:hover {
+  background: rgba(19, 42, 19, 0.05);
+}
+
+@media print {
+  .fond-emeraude {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+
+  .fond-emeraude::before,
+  .sidebar-verre,
+  .zone-sidebar,
+  .languette-sidebar,
+  .sidebar-escamotable,
+  .sidebar-glass,
+  #btn-menu-mobile {
+    display: none !important;
+  }
+
+  .carte-verre,
+  .carte-emeraude-sombre,
+  .carte-boarding,
+  .carte-statut-sombre,
+  .boite-metal-statuts,
+  .carte-polaroid,
+  .note-scotchee,
+  .carte-editorial-mensuel,
+  .carte-clients-editorial,
+  .section-sombre-halo,
+  .vitrine-podium,
+  .carte-article {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    box-shadow: none !important;
+    border: 1px solid #E5E7EB !important;
+  }
+
+  .section-sombre-halo {
+    background-image: none !important;
+  }
+
+  .boite-metal-statuts {
+    background-image: none !important;
+    filter: none !important;
+  }
+
+  .note-scotchee::before {
+    display: none !important;
+  }
+
+  .separateur-ticket::before,
+  .separateur-ticket::after {
+    display: none !important;
+  }
+}
+
+/* ---------- Carrousel Coverflow Ventes par Catégorie (Anas) ---------- */
+.coverflow-scene {
+  position: relative;
+  height: 250px;
+  overflow: hidden;
+}
+
+.carte-coverflow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 245px;
+  max-width: 84%;
+  border-radius: 16px;
+  padding: 20px;
+  cursor: pointer;
+  transition: all 0.6s ease;
+  background: rgba(248, 245, 238, 0.92);
+  color: #0F2922;
+  border: 1px solid rgba(19, 42, 19, 0.12);
+  box-shadow: 0 8px 20px rgba(13, 59, 46, 0.10);
+}
+
+.carte-coverflow.pos-centre {
+  z-index: 30;
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 1;
+  filter: blur(0);
+  background: linear-gradient(135deg, #0D3B2E 0%, #132A13 100%);
+  color: #F8F5EE;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 16px 35px rgba(13, 59, 46, 0.30);
+}
+
+.carte-coverflow.pos-gauche-1 {
+  z-index: 20;
+  transform: translate(calc(-50% - 155px), -50%) scale(0.86);
+  opacity: 0.75;
+  filter: blur(1px);
+}
+
+.carte-coverflow.pos-droite-1 {
+  z-index: 20;
+  transform: translate(calc(-50% + 155px), -50%) scale(0.86);
+  opacity: 0.75;
+  filter: blur(1px);
+}
+
+.carte-coverflow.pos-gauche-2 {
+  z-index: 10;
+  transform: translate(calc(-50% - 270px), -50%) scale(0.72);
+  opacity: 0.45;
+  filter: blur(2px);
+}
+
+.carte-coverflow.pos-droite-2 {
+  z-index: 10;
+  transform: translate(calc(-50% + 270px), -50%) scale(0.72);
+  opacity: 0.45;
+  filter: blur(2px);
+}
+
+.carte-coverflow.pos-cachee {
+  z-index: 0;
+  transform: translate(-50%, -50%) scale(0.55);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.carte-coverflow .badge-rang {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  background: #EAE4D3;
+  color: #132A13;
+}
+
+.carte-coverflow.pos-centre .badge-rang {
+  background: rgba(248, 245, 238, 0.16);
+  color: #84CC16;
+}
+
+.carte-coverflow .texte-sub {
+  color: #4A635B;
+}
+
+.carte-coverflow.pos-centre .texte-sub {
+  color: rgba(248, 245, 238, 0.78);
+}
+
+/* Barre de charge pilule encadrée */
+.charge-pilule {
+  width: 100%;
+  height: 22px;
+  border-radius: 9999px;
+  border: 2px solid #132A13;
+  padding: 3px;
+  background: rgba(19, 42, 19, 0.08);
+}
+
+.carte-coverflow.pos-centre .charge-pilule {
+  border-color: #F8F5EE;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.charge-remplissage {
+  height: 100%;
+  border-radius: 9999px;
+  background: #132A13;
+  transition: width 0.6s ease;
+}
+
+.carte-coverflow.pos-centre .charge-remplissage {
+  background: #84CC16;
+}
+
+@media (max-width: 640px) {
+  .carte-coverflow.pos-gauche-1,
+  .carte-coverflow.pos-droite-1,
+  .carte-coverflow.pos-gauche-2,
+  .carte-coverflow.pos-droite-2 {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+/* ---------- Cartes KPI Boarding Pass Crème & Polices Éditoriales (Anas) ---------- */
+.font-condense {
+  font-family: "Bebas Neue", "Inter", sans-serif;
+  letter-spacing: 0.03em;
+}
+
+.font-script {
+  font-family: "Great Vibes", cursive;
+  font-weight: 400;
+}
+
+.font-serif-italique {
+  font-family: "Playfair Display", Georgia, serif;
+  font-style: italic;
+}
+
+.carte-boarding {
+  background-color: #F8F5EE;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow: 0 12px 28px rgba(13, 59, 46, 0.16);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.separateur-ticket {
+  position: relative;
+  border-top: 2px dashed rgba(19, 42, 19, 0.25);
+  margin: 4px 0;
+}
+
+.separateur-ticket::before,
+.separateur-ticket::after {
+  content: "";
+  position: absolute;
+  top: -11px;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background-color: #1E4D3E;
+}
+
+.separateur-ticket::before {
+  left: -10px;
+}
+
+.separateur-ticket::after {
+  right: -10px;
+}
+
+/* ---------- Cartes Sombres Commandes par Statut (Style Trading / PnL) ---------- */
+.carte-statut-sombre {
+  background-color: #111315;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  padding: 20px;
+  color: #F3F4F6;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.carte-statut-sombre:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.carte-statut-sombre.halo-vert {
+  background: radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.25), #111315 65%);
+}
+
+.carte-statut-sombre.halo-olive {
+  background: radial-gradient(circle at 50% 0%, rgba(132, 204, 22, 0.22), #111315 65%);
+}
+
+.carte-statut-sombre.halo-rouge {
+  background: radial-gradient(circle at 50% 0%, rgba(234, 88, 12, 0.28), #111315 65%);
+}
+
+/* ---------- Sidebar Escamotable Organique au Survol (Anas) ---------- */
+.zone-sidebar {
+  position: fixed;
+  left: 0;
+  top: 0;
+  height: 100vh;
+  width: 16px;
+  z-index: 50;
+}
+
+.zone-sidebar:hover,
+.zone-sidebar.ouverte {
+  width: 260px;
+}
+
+.languette-sidebar {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 14px;
+  height: 92px;
+  background: #0B0F0E;
+  border-radius: 0 20px 20px 0;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.25s ease;
+  box-shadow: 4px 0 16px rgba(0, 0, 0, 0.35);
+}
+
+.barre-languette {
+  width: 3px;
+  height: 34px;
+  border-radius: 9999px;
+  background: #84CC16;
+}
+
+.sidebar-escamotable {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translate(-105%, -50%);
+  width: 248px;
+  max-height: 92vh;
+  overflow-y: auto;
+  background: #0B0F0E;
+  color: #F8F5EE;
+  border-radius: 0 32px 32px 0;
+  border-right: 1px solid rgba(255, 255, 255, 0.10);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.45);
+  padding: 20px 16px;
+  transition: all 0.35s ease;
+}
+
+.zone-sidebar:hover .sidebar-escamotable,
+.zone-sidebar.ouverte .sidebar-escamotable {
+  transform: translate(0, -50%);
+}
+
+.zone-sidebar:hover .languette-sidebar,
+.zone-sidebar.ouverte .languette-sidebar {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---------- Sidebar Glass macOS au Survol (Anas) ---------- */
+.sidebar-glass {
+  position: fixed;
+  left: 12px;
+  top: 12px;
+  bottom: 12px;
+  z-index: 50;
+  width: 72px;
+  overflow: hidden;
+  background: rgba(13, 31, 26, 0.58);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 16px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+  color: #F8F5EE;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1), transform 0.3s ease;
+}
+
+.sidebar-glass:hover,
+.sidebar-glass.ouverte {
+  width: 250px;
+}
+
+.sidebar-glass .label-nav {
+  opacity: 0;
+  white-space: nowrap;
+  transition: opacity 0.2s ease;
+  pointer-events: none;
+}
+
+.sidebar-glass:hover .label-nav,
+.sidebar-glass.ouverte .label-nav {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+@media (max-width: 1023px) {
+  .sidebar-glass {
+    width: 250px;
+    transform: translateX(-120%);
+  }
+
+  .sidebar-glass.ouverte {
+    transform: translateX(0);
+  }
+
+  .sidebar-glass .label-nav {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+/* ---------- Section Vitrine Podium "Top Articles" (Anas) ---------- */
+.vitrine-podium {
+  background: rgba(13, 40, 32, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 16px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22);
+}
+
+.podium-scene {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  min-height: 360px;
+  padding: 16px 0;
+}
+
+.carte-article {
+  position: relative;
+  flex-shrink: 0;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Carte centrale active — Verre strié lumineux vertical */
+.carte-article-active {
+  width: 245px;
+  min-height: 340px;
+  padding: 20px;
+  z-index: 30;
+  transform: scale(1.05);
+  opacity: 1;
+  color: #F8F5EE;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.38);
+  background-color: #132A13;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.12) 0px,
+      rgba(255, 255, 255, 0.12) 2px,
+      rgba(0, 0, 0, 0.08) 4px,
+      transparent 8px
+    ),
+    radial-gradient(circle at 75% 22%, rgba(244, 239, 230, 0.45) 0%, rgba(132, 204, 22, 0.32) 32%, transparent 68%),
+    linear-gradient(155deg, #132A13 0%, #008060 58%, #3D705F 100%);
+}
+
+/* Cartes latérales — Papier Crème Éditorial */
+.carte-article-creme {
+  background-color: #F5F2EB;
+  color: #132A13;
+  border: 1px solid rgba(19, 42, 19, 0.15);
+  padding: 16px;
+  box-shadow: 0 12px 26px rgba(13, 59, 46, 0.16);
+}
+
+.carte-article-creme.podium-cote-1 {
+  width: 205px;
+  min-height: 300px;
+  z-index: 20;
+  transform: scale(0.90);
+  opacity: 0.90;
+}
+
+.carte-article-creme.podium-cote-1:hover {
+  opacity: 1;
+  transform: scale(0.94);
+}
+
+.carte-article-creme.podium-cote-2 {
+  width: 185px;
+  min-height: 275px;
+  z-index: 10;
+  transform: scale(0.75);
+  opacity: 0.60;
+}
+
+.carte-article-creme.podium-cote-2:hover {
+  opacity: 0.82;
+}
+
+@media (max-width: 1024px) {
+  .carte-article.podium-cote-2 {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .carte-article.podium-cote-1 {
+    display: none;
+  }
+}
+
+/* ---------- Boîte métallique & Polaroids — Commandes par statut (Anas) ---------- */
+.font-manuscrite {
+  font-family: "Caveat", cursive;
+}
+
+.boite-metal-statuts {
+  position: relative;
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  background-image: url("../assets/images/boite-metal.png");
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 25px 35px rgba(0, 0, 0, 0.35));
+  padding: 44px 9.5% 50px 9.5%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 60px;
+}
+
+.carte-polaroid {
+  position: relative;
+  background-color: #F8F5EE;
+  background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.6) 0%, rgba(234, 228, 211, 0.35) 100%);
+  padding: 10px 10px 18px 10px;
+  border-radius: 4px;
+  border: 1px solid rgba(19, 42, 19, 0.12);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.28);
+  transition: all 0.3s ease;
+  cursor: default;
+  z-index: 10;
+}
+
+.carte-polaroid.angle-1 { transform: rotate(-3deg); }
+.carte-polaroid.angle-2 { transform: rotate(1.5deg); }
+.carte-polaroid.angle-3 { transform: rotate(3deg); }
+.carte-polaroid.angle-4 { transform: rotate(-2.5deg); }
+.carte-polaroid.angle-5 { transform: rotate(2deg); }
+
+.carte-polaroid:hover {
+  transform: rotate(0deg) scale(1.07);
+  z-index: 30;
+  box-shadow: 0 18px 34px rgba(0, 0, 0, 0.38);
+}
+
+.polaroid-ecran {
+  position: relative;
+  background-color: #0E1714;
+  background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.02) 38%, transparent 48%);
+  border-radius: 2px;
+  aspect-ratio: 1 / 0.92;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.65);
+}
+
+.note-scotchee {
+  position: relative;
+  background: #F5F0E4;
+  border: 1px solid rgba(19, 42, 19, 0.14);
+  border-radius: 3px;
+  padding: 22px 16px 16px 16px;
+  transform: rotate(2deg);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.22);
+  transition: transform 0.3s ease;
+  color: #0F2922;
+}
+
+.note-scotchee:hover {
+  transform: rotate(0deg) scale(1.04);
+  z-index: 25;
+}
+
+.note-scotchee::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-2deg);
+  width: 64px;
+  height: 22px;
+  background: rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+}
+
+@media (max-width: 767px) {
+  .boite-metal-statuts {
+    background-image: linear-gradient(145deg, #d8dde2 0%, #aeb6bf 48%, #e2e6ea 100%);
+    border-radius: 24px;
+    border: 3px solid #6b7280;
+    padding: 20px 16px;
+    gap: 20px;
+    filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.28));
+  }
+
+  .carte-polaroid.angle-1,
+  .carte-polaroid.angle-2,
+  .carte-polaroid.angle-3,
+  .carte-polaroid.angle-4,
+  .carte-polaroid.angle-5 {
+    transform: rotate(0deg);
+  }
+}
+
+/* ---------- Aperçu mensuel éditorial — Barres horizontales fondues (Anas) ---------- */
+.carte-editorial-mensuel {
+  background: linear-gradient(160deg, #F8F5EE 0%, #F4F0E6 65%, #EDE7D9 100%);
+  border: 1px solid rgba(19, 42, 19, 0.15);
+  border-radius: 16px;
+  box-shadow: 0 12px 30px rgba(13, 59, 46, 0.10);
+}
+
+.trait-repere-mensuel {
+  width: 24px;
+  height: 1px;
+  background-color: rgba(19, 42, 19, 0.25);
+  flex-shrink: 0;
+}
+
+.barre-mensuelle-piste {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.barre-mensuelle-fondue {
+  height: 100%;
+  border-radius: 4px 0 0 4px;
+  background: linear-gradient(90deg, #2D6A4F 0%, #52B788 65%, rgba(82, 183, 136, 0) 100%);
+  transition: width 0.6s ease, filter 0.2s ease;
+}
+
+.barre-mensuelle-fondue.barre-record {
+  background: linear-gradient(90deg, #132A13 0%, #008060 65%, rgba(0, 128, 96, 0) 100%);
+}
+
+.ligne-mensuelle:hover .barre-mensuelle-fondue {
+  filter: brightness(1.1);
+}
+
+/* ---------- Graphique Nouveaux clients éditorial (Anas) ---------- */
+.font-serif-editorial {
+  font-family: "Playfair Display", Georgia, serif;
+}
+
+.carte-clients-editorial {
+  background-color: #F8F5EE;
+  background-image: radial-gradient(circle at 0% 0%, rgba(0, 128, 96, 0.12), transparent 45%);
+  border: 1px solid rgba(19, 42, 19, 0.15);
+  border-radius: 16px;
+  box-shadow: 0 12px 28px rgba(13, 59, 46, 0.10);
+}
+
+/* ---------- Sections sombres atmosphériques à halos lumineux (Anas) ---------- */
+.section-sombre-halo {
+  background-color: rgba(7, 22, 17, 0.88);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  background-image:
+    radial-gradient(circle at 12% 92%, rgba(163, 230, 53, 0.18) 0%, transparent 48%),
+    radial-gradient(circle at 96% 62%, rgba(163, 230, 53, 0.14) 0%, transparent 40%),
+    radial-gradient(circle at 86% 12%, rgba(16, 185, 129, 0.22) 0%, transparent 48%),
+    radial-gradient(circle at 46% 30%, rgba(20, 184, 166, 0.14) 0%, transparent 52%),
+    radial-gradient(circle at 15% 15%, rgba(234, 228, 211, 0.06) 0%, transparent 42%);
+  border: 1px solid rgba(234, 228, 211, 0.16);
+  border-radius: 16px;
+  box-shadow: 0 24px 48px rgba(7, 22, 17, 0.42);
+  overflow: hidden;
+}
+
+.section-sombre-halo .carte-coverflow {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  color: rgba(255, 255, 255, 0.80);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.30);
+}
+
+.section-sombre-halo .carte-coverflow .badge-rang {
+  background: rgba(255, 255, 255, 0.10);
+  color: rgba(255, 255, 255, 0.80);
+}
+
+.section-sombre-halo .carte-coverflow .texte-sub {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.section-sombre-halo .carte-coverflow .charge-pilule {
+  border-color: rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.section-sombre-halo .carte-coverflow .charge-remplissage {
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.section-sombre-halo .carte-coverflow.pos-centre {
+  background: #0B2219;
+  color: #FFFFFF;
+  border: 1px solid rgba(163, 230, 53, 0.35);
+  box-shadow: 0 22px 45px rgba(0, 0, 0, 0.55);
+}
+
+.section-sombre-halo .carte-coverflow.pos-centre .badge-rang {
+  background: rgba(163, 230, 53, 0.20);
+  color: #BEF264;
+}
+
+.section-sombre-halo .carte-coverflow.pos-centre .texte-sub {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.section-sombre-halo .carte-coverflow.pos-centre .charge-pilule {
+  border-color: rgba(190, 242, 100, 0.55);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.section-sombre-halo .carte-coverflow.pos-centre .charge-remplissage {
+  background: linear-gradient(90deg, #BEF264 0%, #A3E635 100%);
+}
+
+/* Sélecteurs natifs dans les sections sombres */
+.section-sombre-halo select option {
+  background-color: #0B2219;
+  color: #F8F5EE;
+}
+
+/* Barres horizontales « Aperçu mensuel » sur fond sombre */
+.section-sombre-halo .trait-repere-mensuel {
+  background-color: rgba(255, 255, 255, 0.22);
+}
+
+.section-sombre-halo .barre-mensuelle-fondue {
+  background: linear-gradient(90deg, #10B981 0%, #34D399 60%, rgba(16, 185, 129, 0) 100%);
+}
+
+.section-sombre-halo .barre-mensuelle-fondue.barre-record {
+  background: linear-gradient(90deg, #BEF264 0%, #84CC16 55%, rgba(16, 185, 129, 0) 100%);
+}
+
+/* Tableau « Activité récente — Factures » sur fond sombre */
+.section-sombre-halo .table-wrapper th {
+  background: rgba(255, 255, 255, 0.06);
+  color: #BEF264;
+  border-bottom-color: rgba(255, 255, 255, 0.12);
+}
+
+.section-sombre-halo .table-wrapper td {
+  color: rgba(248, 245, 238, 0.90);
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+.section-sombre-halo .table-wrapper tbody tr:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.section-sombre-halo .fleche {
+  color: #BEF264;
+}
+
+.section-sombre-halo .vide {
+  color: rgba(255, 255, 255, 0.60);
+}
+
+.section-sombre-halo .btn-voir,
+.section-sombre-halo .btn-modifier {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #F8F5EE;
+}
+
+.section-sombre-halo .btn-voir:hover,
+.section-sombre-halo .btn-modifier:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.section-sombre-halo .btn-supprimer {
+  background: rgba(239, 68, 68, 0.14);
+  border-color: rgba(248, 113, 113, 0.30);
+  color: #FCA5A5;
+}
+
+.section-sombre-halo .btn-supprimer:hover {
+  background: rgba(239, 68, 68, 0.25);
+}
+
+.section-sombre-halo .pied-tableau {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.section-sombre-halo .tailles button {
+  color: rgba(255, 255, 255, 0.60);
+}
+
+.section-sombre-halo .tailles button.actif {
+  background: rgba(190, 242, 100, 0.18);
+  color: #BEF264;
+}
+
+.section-sombre-halo .pagination button {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #F8F5EE;
+}
+
+.section-sombre-halo .page-courante {
+  background: #BEF264;
+  color: #071611;
+}
+
+.section-sombre-halo .badge-payee,
+.section-sombre-halo .badge-validee,
+.section-sombre-halo .badge-actif {
+  background: rgba(34, 197, 94, 0.18);
+  color: #86EFAC;
+}
+
+.section-sombre-halo .badge-en-attente,
+.section-sombre-halo .badge-attente {
+  background: rgba(250, 204, 21, 0.18);
+  color: #FDE047;
+}
+
+.section-sombre-halo .badge-en-retard,
+.section-sombre-halo .badge-annulee,
+.section-sombre-halo .badge-inactif {
+  background: rgba(248, 113, 113, 0.18);
+  color: #FCA5A5;
 }
