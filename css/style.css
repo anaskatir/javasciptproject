@@ -702,17 +702,57 @@ dialog h2,
   background: #FEE2E2;
 }
 
+/* Menu : le lien de la page ouverte est en vert (Tableau de bord, Clients, Commandes...) */
+.sidebar-link.active {
+  background-color: var(--accent);
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+/* Titre de page : nombre d'éléments en gris + petite phrase sous le titre */
+.page-title .compteur {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+
+.page-subtitle {
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+/* En haut à droite : « Exporter CSV » et « + Nouveau ... » côte à côte */
+.page-actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* Barre de recherche avec son titre « Recherche » au-dessus, comme les filtres */
+.groupe-recherche {
+  flex: 1;
+  min-width: 220px;
+  max-width: 380px;
+}
+
+.groupe-recherche .champ-recherche {
+  max-width: none;
+}
+
+/* Titres de colonnes sur un fond gris clair */
+.table-wrapper th {
+  background-color: #F6F6F7;
+}
+
 /* ---------- Dashboard Velodrome (Anas) & Badges Factures ---------- */
 .hero-velodrome {
   background-color: #132A13;
   background-image:
-    repeating-linear-gradient(
-      90deg,
+    repeating-linear-gradient(90deg,
       rgba(255, 255, 255, 0.04) 0px,
       rgba(255, 255, 255, 0.04) 2px,
       rgba(0, 0, 0, 0.18) 2px,
-      rgba(0, 0, 0, 0.18) 9px
-    ),
+      rgba(0, 0, 0, 0.18) 9px),
     radial-gradient(circle at 68% 45%, rgba(132, 204, 22, 0.45) 0%, rgba(0, 128, 96, 0.35) 38%, rgba(19, 42, 19, 0.94) 78%),
     linear-gradient(125deg, #132A13 0%, #008060 55%, #84CC16 100%);
 }
@@ -736,6 +776,7 @@ dialog h2,
 }
 
 @media print {
+
   #sidebar-bankio,
   .bankio-header-actions {
     display: none !important;
@@ -978,6 +1019,7 @@ dialog h2,
 }
 
 @media (max-width: 640px) {
+
   .carte-coverflow.pos-gauche-1,
   .carte-coverflow.pos-droite-1,
   .carte-coverflow.pos-gauche-2,
@@ -1234,13 +1276,11 @@ dialog h2,
   box-shadow: 0 24px 48px rgba(0, 0, 0, 0.38);
   background-color: #132A13;
   background-image:
-    repeating-linear-gradient(
-      90deg,
+    repeating-linear-gradient(90deg,
       rgba(255, 255, 255, 0.12) 0px,
       rgba(255, 255, 255, 0.12) 2px,
       rgba(0, 0, 0, 0.08) 4px,
-      transparent 8px
-    ),
+      transparent 8px),
     radial-gradient(circle at 75% 22%, rgba(244, 239, 230, 0.45) 0%, rgba(132, 204, 22, 0.32) 32%, transparent 68%),
     linear-gradient(155deg, #132A13 0%, #008060 58%, #3D705F 100%);
 }
@@ -1325,11 +1365,25 @@ dialog h2,
   z-index: 10;
 }
 
-.carte-polaroid.angle-1 { transform: rotate(-3deg); }
-.carte-polaroid.angle-2 { transform: rotate(1.5deg); }
-.carte-polaroid.angle-3 { transform: rotate(3deg); }
-.carte-polaroid.angle-4 { transform: rotate(-2.5deg); }
-.carte-polaroid.angle-5 { transform: rotate(2deg); }
+.carte-polaroid.angle-1 {
+  transform: rotate(-3deg);
+}
+
+.carte-polaroid.angle-2 {
+  transform: rotate(1.5deg);
+}
+
+.carte-polaroid.angle-3 {
+  transform: rotate(3deg);
+}
+
+.carte-polaroid.angle-4 {
+  transform: rotate(-2.5deg);
+}
+
+.carte-polaroid.angle-5 {
+  transform: rotate(2deg);
+}
 
 .carte-polaroid:hover {
   transform: rotate(0deg) scale(1.07);
