@@ -198,8 +198,20 @@
           </div>
         </div>
 
-        <!-- Boutons ronds translucides : Recherche rapide, Notifications (cloche), Profil -->
+        <!-- Boutons ronds translucides : Résumé, Recherche rapide, Notifications (cloche), Profil -->
         <div class="bankio-header-actions flex items-center gap-3">
+          <button
+            type="button"
+            id="btn-ouvrir-resume"
+            title="Afficher la synthèse du tableau de bord"
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#132A13] hover:bg-[#1B3D2F] text-[#F8F5EE] text-xs font-semibold shadow-sm transition cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+            <span>Résumé en direct</span>
+          </button>
+
           <button
             type="button"
             id="btn-recherche-rapide"
@@ -764,6 +776,66 @@
     </div>
   </dialog>
 
+  <!-- Overlay Rail porte-bons & 6 tickets suspendus (Résumé en direct) -->
+  <div
+    id="overlay-rail-resume"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Synthèse du tableau de bord"
+    class="overlay-rail-resume hidden fixed inset-0 z-50 bg-[#071410]/70 backdrop-blur-md flex flex-col justify-center py-8 px-4 md:px-10 overflow-y-auto"
+  >
+    <!-- En-tête discret au-dessus du rail -->
+    <div class="w-full max-w-[1400px] mx-auto flex flex-wrap items-center justify-between gap-3 mb-6">
+      <div>
+        <p class="text-xs font-bold uppercase tracking-[0.22em] text-[#F8F5EE]">SYNTHÈSE DU TABLEAU DE BORD</p>
+        <p id="rail-date-jour" class="text-xs text-[#EAE4D3]/75 mt-0.5 capitalize"></p>
+      </div>
+      <button
+        type="button"
+        id="btn-fermer-rail"
+        class="px-4 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-semibold text-[#F8F5EE] transition cursor-pointer"
+      >
+        Fermer ✕
+      </button>
+    </div>
+
+    <!-- Rail horizontal aluminium + 6 tickets suspendus par des pinces -->
+    <div id="rail-conteneur" class="w-full max-w-[1400px] mx-auto rail-bloc-anime">
+      <div class="rail-aluminium"></div>
+
+      <div class="relative">
+        <button
+          type="button"
+          id="btn-rail-gauche"
+          aria-label="Défiler à gauche"
+          class="btn-scroll-rail absolute left-0 top-1/2 -translate-y-1/2 z-30"
+        >
+          ‹
+        </button>
+
+        <div id="piste-scroll-rail" class="piste-tickets-rail pb-6 pt-2 px-12 -mt-3">
+          <div id="liste-tickets-resume" class="w-max mx-auto flex items-start gap-5"></div>
+        </div>
+
+        <button
+          type="button"
+          id="btn-rail-droite"
+          aria-label="Défiler à droite"
+          class="btn-scroll-rail absolute right-0 top-1/2 -translate-y-1/2 z-30"
+        >
+          ›
+        </button>
+      </div>
+
+      <!-- Barre de progression discrète -->
+      <div id="zone-indicateur-rail" class="text-center mt-1">
+        <div class="indicateur-rail-piste">
+          <div id="rail-curseur" class="indicateur-rail-curseur"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Scripts Flowbite, Chart.js et JavaScript du projet -->
   <script src="https://cdn.jsdelivr.net/npm/flowbite@2.5.2/dist/flowbite.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
@@ -837,6 +909,7 @@
       dessinerPartieAnas();
       initialiserNotifications();
       initialiserTableauFactures();
+      initialiserRailResume();
     });
   </script>
 </body>

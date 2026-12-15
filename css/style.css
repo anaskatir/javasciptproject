@@ -849,7 +849,8 @@ dialog h2,
     filter: none !important;
   }
 
-  .note-scotchee::before {
+  .note-scotchee::before,
+  .overlay-rail-resume {
     display: none !important;
   }
 
@@ -1629,4 +1630,187 @@ dialog h2,
 .section-sombre-halo .badge-inactif {
   background: rgba(248, 113, 113, 0.18);
   color: #FCA5A5;
+}
+
+/* ---------- Rail porte-bons & 6 tickets suspendus — Résumé en direct (Anas) ---------- */
+@keyframes glisserRail {
+  0% {
+    opacity: 0;
+    transform: translateY(-40px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes balancerTicket {
+  0% {
+    opacity: 0;
+    transform: translateY(-18px) rotate(5deg);
+  }
+  35% {
+    opacity: 1;
+    transform: translateY(0) rotate(-3deg);
+  }
+  68% {
+    opacity: 1;
+    transform: translateY(0) rotate(1.5deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg);
+  }
+}
+
+.rail-bloc-anime {
+  animation: glisserRail 0.35s ease-out both;
+}
+
+.rail-aluminium {
+  width: 100%;
+  height: 20px;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, #E5E7EB 0%, #9CA3AF 45%, #D1D5DB 70%, #6B7280 100%);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+  position: relative;
+  z-index: 5;
+}
+
+.ticket-suspendu {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: top center;
+  animation: balancerTicket 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+  z-index: 10;
+}
+
+.ticket-suspendu:hover {
+  z-index: 20;
+}
+
+.pince-ticket {
+  position: relative;
+  width: 38px;
+  height: 22px;
+  margin-bottom: -8px;
+  z-index: 15;
+  border-radius: 4px 4px 2px 2px;
+  background: linear-gradient(180deg, #27272A 0%, #18181B 65%, #09090B 100%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.45);
+}
+
+.pince-ticket::before {
+  content: "";
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 22px;
+  height: 12px;
+  border: 2px solid #D1D5DB;
+  border-bottom: 0;
+  border-radius: 12px 12px 0 0;
+}
+
+.pince-ticket::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  bottom: 3px;
+  height: 2px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.ticket-resume {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 215px;
+  min-width: 215px;
+  min-height: 270px;
+  flex-shrink: 0;
+  background: #FAF7F0;
+  color: #0F2922;
+  padding: 22px 16px 16px 16px;
+  border-radius: 2px 2px 6px 6px;
+  border: 1px solid rgba(19, 42, 19, 0.14);
+  border-bottom: 3px dashed rgba(19, 42, 19, 0.28);
+  box-shadow: 0 18px 30px rgba(0, 0, 0, 0.32);
+  transform-origin: top center;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  text-decoration: none;
+}
+
+.ticket-suspendu:hover .ticket-resume {
+  transform: rotate(-1.5deg) scale(1.04);
+  box-shadow: 0 26px 42px rgba(0, 0, 0, 0.48);
+}
+
+/* Défilement horizontal sans scrollbar grise native */
+.piste-tickets-rail {
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.piste-tickets-rail::-webkit-scrollbar {
+  display: none;
+}
+
+/* Boutons flottants gauche / droite */
+.btn-scroll-rail {
+  width: 42px;
+  height: 42px;
+  border-radius: 9999px;
+  background: rgba(11, 34, 25, 0.88);
+  color: #F8F5EE;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-scroll-rail:hover {
+  background: #BEF264;
+  color: #071611;
+  border-color: #BEF264;
+  transform: scale(1.08);
+}
+
+.btn-scroll-rail.inactif {
+  opacity: 0.25;
+  pointer-events: none;
+}
+
+/* Fine barre de progression sous les tickets */
+.indicateur-rail-piste {
+  width: 140px;
+  height: 4px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.16);
+  overflow: hidden;
+  margin: 4px auto 0;
+}
+
+.indicateur-rail-curseur {
+  height: 100%;
+  width: 45%;
+  border-radius: 9999px;
+  background: #BEF264;
+  transition: transform 0.15s ease, width 0.2s ease;
 }
