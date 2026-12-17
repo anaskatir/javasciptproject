@@ -1354,3 +1354,114 @@ function initialiserRailResume() {
         }
     });
 }
+
+// ===== charts.js — partie Ahmed (Stock par catégorie, Top 5 produits & KPI Rupture) =====
+function dessinerPartieAhmed() {
+    const produits = voir(KEYS.PRODUITS);
+    const categories = voir(KEYS.CATEGORIES);
+    const commandes = voir(KEYS.COMMANDES);
+
+    // 1. KPI : Produits en rupture (stock === 0) et en alerte (stock <= seuilAlerte)
+    const nbRupture = produits.filter((p) => Number(p.stock) === 0).length;
+    const nbAlerte = produits.filter((p) => Number(p.stock) <= Number(p.seuilAlerte)).length;
+
+    const elRupture = document.getElementById('kpi-ahmed-rupture');
+    const elAlerte = document.getElementById('kpi-ahmed-alerte');
+    if (elRupture) elRupture.textContent = nbRupture;
+    if (elAlerte) elAlerte.textContent = nbAlerte;
+
+    // 2. Graphique 1 : Stock par catégorie (Top 8 catégories par stock total)
+    const stockParCat = {};
+    for (let i = 0; i < produits.length; i++) {
+        const catId = produits[i].categorieId;
+        stockParCat[catId] = (stockParCat[catId] || 0) + (Number(produits[i].stock) || 0);
+    }
+
+    const listeStockCat = Object.keys(stockParCat)
+        .map((catId) => {
+            const cat = categories.find((c) => String(c.id) === String(catId));
+            return { nom: cat ? cat.nom : 'Autre', total: stockParCat[catId] };
+        })
+        .sort((a, b) => b.total - a.total)
+        .slice(0, 8);
+
+    const canvasStock = document.getElementById('graphique-stock-categorie');
+    if (canvasStock && typeof Chart !== 'undefined') {
+        new Chart(canvasStock, {
+            type: 'bar',
+            data: {
+                labels: listeStockCat.map((item) => item.nom),
+                datasets: [{
+                    label: 'Unités en stock',
+                    data: listeStockCat.map((item) => item.total),
+                    backgroundColor: listeStockCat.map((_, idx) => idx === 0 ? '#BEF264' : '#10B981'),
+                    borderRadius: 6
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: {
+                    x: { ticks: { color: '#D1D5DB', font: { size: 11 } }, grid: { display: false } },
+                    y: { beginAtZero: true, ticks: { color: '#9CA3AF' }, grid: { color: 'rgba(255,255,255,0.08)' } }
+                }
+            }
+        });
+    }
+
+    // 3. Graphique 2 : Top 5 produits les plus vendus (barres horizontales)
+    const ventesParProd = {};
+    for (let i = 0; i < commandes.length; i++) {
+        const statut = String(commandes[i].statut || '').toLowerCase();
+        if (statut === 'annulée' || statut === 'annulee') continue;
+        const lignes = commandes[i].lignes || [];
+        for (let j = 0; j < lignes.length; j++) {
+            const pId = lignes[j].produitId;
+            ventesParProd[pId] = (ventesParProd[pId] || 0) + (Number(lignes[j].quantite) || 0);
+        }
+    }
+
+    let top5 = Object.keys(ventesParProd)
+        .map((pId) => {
+            const prod = produits.find((p) => String(p.id) === String(pId));
+            return { nom: prod ? prod.nom : 'Produit #' + pId, valeur: ventesParProd[pId] };
+        })
+        .sort((a, b) => b.valeur - a.valeur)
+        .slice(0, 5);
+
+    // Secours si aucune commande : afficher les 5 produits avec le plus de stock
+    if (top5.length === 0) {
+        top5 = produits
+            .slice()
+            .sort((a, b) => Number(b.stock) - Number(a.stock))
+            .slice(0, 5)
+            .map((p) => ({ nom: p.nom, valeur: Number(p.stock) }));
+    }
+
+    const canvasTop = document.getElementById('graphique-top-produits');
+    if (canvasTop && typeof Chart !== 'undefined') {
+        new Chart(canvasTop, {
+            type: 'bar',
+            data: {
+                labels: top5.map((item) => item.nom),
+                datasets: [{
+                    label: 'Quantité vendue',
+                    data: top5.map((item) => item.valeur),
+                    backgroundColor: top5.map((_, idx) => idx === 0 ? '#BEF264' : '#34D399'),
+                    borderRadius: 6
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: {
+                    x: { beginAtZero: true, ticks: { color: '#9CA3AF' }, grid: { color: 'rgba(255,255,255,0.08)' } },
+                    y: { ticks: { color: '#F8F5EE', font: { size: 11 } }, grid: { display: false } }
+                }
+            }
+        });
+    }
+}
