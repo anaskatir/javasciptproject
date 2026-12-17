@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Back-Office — Produits</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    #entetes th {
+      text-align: left;
+      padding: 12px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: #6D7175;
+      border-bottom: 1px solid #E1E3E5;
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+    }
+    #entetes th:hover {
+      color: #202223;
+    }
+    #corps td {
+      padding: 12px 14px;
+      font-size: 14px;
+      border-bottom: 1px solid #E1E3E5;
+      vertical-align: middle;
+    }
+    #corps tr:hover {
+      background-color: #F9FAFB;
+    }
+    #corps td.vide {
+      text-align: center;
+      color: #6D7175;
+      padding: 28px;
+    }
+    #corps td.actions {
+      display: flex;
+      gap: 6px;
+      white-space: nowrap;
+    }
+    .btn-voir,
+    .btn-modifier,
+    .btn-supprimer {
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      border: 1px solid #E1E3E5;
+      background: #FFFFFF;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+    .btn-voir { color: #202223; }
+    .btn-voir:hover { background: #F1F2F4; }
+    .btn-modifier { color: #008060; border-color: #A7F3D0; }
+    .btn-modifier:hover { background: #ECFDF5; }
+    .btn-supprimer { color: #D82C0D; border-color: #FECACA; }
+    .btn-supprimer:hover { background: #FEF2F2; }
+    [data-taille].actif {
+      background-color: #008060;
+      color: #FFFFFF;
+      border-color: #008060;
+    }
+    /* Badges d'alerte stock (Fonction signature Ahmed) */
+    .badge-alerte {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 600;
+      background-color: #FEE2E2;
+      color: #D82C0D;
+      border: 1px solid #FECACA;
+      white-space: nowrap;
+    }
+    .badge-rupture {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 700;
+      background-color: #D82C0D;
+      color: #FFFFFF;
+      white-space: nowrap;
+    }
+    .badge-ok {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 600;
+      background-color: #ECFDF5;
+      color: #008060;
+      border: 1px solid #A7F3D0;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#F1F2F4] text-[#202223]">
+
+  <!-- Navbar supérieure -->
+  <header class="navbar sticky top-0 z-20 h-14 bg-white border-b border-[#E1E3E5] px-5 flex items-center justify-between">
+    <div class="navbar-brand font-bold text-base flex items-center gap-2">
+      <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-[#008060] text-white text-sm">B</span>
+      <span>Back-Office Entreprise</span>
+    </div>
+    <div class="navbar-user flex items-center gap-3 text-sm text-[#6D7175]">
+      <span id="user-info" class="font-medium text-[#202223]">Connecté</span>
+      <button id="btn-logout" type="button" class="btn px-3 py-1.5 rounded-lg border border-[#E1E3E5] bg-white hover:bg-[#F1F2F4] text-[#202223] text-xs font-medium cursor-pointer">
+        Déconnexion
+      </button>
+    </div>
+  </header>
+
+  <div class="app-layout flex flex-col md:flex-row min-h-[calc(100vh-3.5rem)]">
+    <!-- Sidebar (7 liens) -->
+    <aside class="sidebar w-full md:w-60 bg-white border-b md:border-b-0 md:border-r border-[#E1E3E5] p-3 shrink-0">
+      <ul class="sidebar-nav flex flex-row md:flex-col flex-wrap gap-1">
+        <li><a class="sidebar-link block px-3 py-2 rounded-lg text-sm font-medium text-[#6D7175] hover:bg-[#F1F2F4] hover:text-[#202223]" href="../dashboard.html">Dashboard</a></li>
+        <li><a class="sidebar-link block px-3 py-2 rounded-lg text-sm font-medium text-[#6D7175] hover:bg-[#F1F2F4] hover:text-[#202223]" href="categories.html">Catégories</a></li>
+        <li><a class="sidebar-link active block px-3 py-2 rounded-lg text-sm font-semibold bg-[#ECFDF5] text-[#008060]" href="produits.html">Produits</a></li>
+        <li><a class="sidebar-link block px-3 py-2 rounded-lg text-sm font-medium text-[#6D7175] hover:bg-[#F1F2F4] hover:text-[#202223]" href="clients.html">Clients</a></li>
+        <li><a class="sidebar-link block px-3 py-2 rounded-lg text-sm font-medium text-[#6D7175] hover:bg-[#F1F2F4] hover:text-[#202223]" href="commandes.html">Commandes</a></li>
+        <li><a class="sidebar-link block px-3 py-2 rounded-lg text-sm font-medium text-[#6D7175] hover:bg-[#F1F2F4] hover:text-[#202223]" href="factures.html">Factures</a></li>
+        <li><a class="sidebar-link block px-3 py-2 rounded-lg text-sm font-medium text-[#6D7175] hover:bg-[#F1F2F4] hover:text-[#202223]" href="utilisateurs.html">Utilisateurs</a></li>
+      </ul>
+    </aside>
+
+    <!-- Contenu principal -->
+    <main class="main-content flex-1 p-5 sm:p-6 max-w-6xl w-full">
+      <div class="page-header flex flex-wrap items-center justify-between gap-3 mb-5">
+        <div>
+          <div class="flex flex-wrap items-center gap-3">
+            <h1 class="page-title text-xl font-bold text-[#202223]">Gestion des Produits</h1>
+            <span id="badge-total-alertes" class="badge-alerte">⚠ 0 alerte stock</span>
+          </div>
+          <p class="text-xs text-[#6D7175] mt-0.5">Suivi du catalogue, des stocks et des alertes de réapprovisionnement</p>
+        </div>
+        <button
+          type="button"
+          id="btn-ajouter"
+          class="btn btn-primary px-4 py-2 rounded-lg bg-[#008060] hover:bg-[#006E52] text-white text-sm font-semibold shadow-sm cursor-pointer"
+        >
+          + Nouveau produit
+        </button>
+      </div>
+
+      <!-- Carte Tableau (compatible 100% avec table.js) -->
+      <div class="card bg-white border border-[#E1E3E5] rounded-xl shadow-sm p-4">
+        <!-- Barre d'outils : Recherche + 2 filtres combinables + Export CSV -->
+        <div class="flex flex-wrap items-end gap-3 mb-4">
+          <div class="flex-1 min-w-[200px]">
+            <label for="recherche" class="block text-xs font-medium text-[#6D7175] mb-1">Recherche</label>
+            <input
+              id="recherche"
+              type="search"
+              placeholder="Rechercher par nom, SKU, catégorie..."
+              class="w-full rounded-lg border border-[#E1E3E5] px-3 py-2 text-sm focus:border-[#008060] focus:outline-none focus:ring-2 focus:ring-[#008060]/20"
+            />
+          </div>
+
+          <div class="min-w-[180px]">
+            <label for="filtre0" class="block text-xs font-medium text-[#6D7175] mb-1">Catégorie</label>
+            <select
+              id="filtre0"
+              class="w-full rounded-lg border border-[#E1E3E5] bg-white px-3 py-2 text-sm focus:border-[#008060] focus:outline-none"
+            ></select>
+          </div>
+
+          <div class="min-w-[150px]">
+            <label for="filtre1" class="block text-xs font-medium text-[#6D7175] mb-1">État stock</label>
+            <select
+              id="filtre1"
+              class="w-full rounded-lg border border-[#E1E3E5] bg-white px-3 py-2 text-sm focus:border-[#008060] focus:outline-none"
+            ></select>
+          </div>
+
+          <button
+            type="button"
+            id="export-csv"
+            class="px-3.5 py-2 rounded-lg border border-[#E1E3E5] bg-white hover:bg-[#F1F2F4] text-sm font-medium text-[#202223] cursor-pointer"
+          >
+            Exporter CSV
+          </button>
+        </div>
+
+        <!-- Tableau -->
+        <div class="table-wrapper overflow-x-auto">
+          <table class="w-full border-collapse">
+            <thead>
+              <tr id="entetes"></tr>
+            </thead>
+            <tbody id="corps"></tbody>
+          </table>
+        </div>
+
+        <!-- Pied de tableau : Taille (10 / 25 / 50) + Pagination -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mt-4 pt-3 border-t border-[#E1E3E5] text-sm">
+          <div class="flex items-center gap-1.5">
+            <span class="text-xs text-[#6D7175] mr-1">Afficher :</span>
+            <button type="button" data-taille="10" class="px-2.5 py-1 rounded border border-[#E1E3E5] text-xs font-medium cursor-pointer">10</button>
+            <button type="button" data-taille="25" class="px-2.5 py-1 rounded border border-[#E1E3E5] text-xs font-medium cursor-pointer">25</button>
+            <button type="button" data-taille="50" class="px-2.5 py-1 rounded border border-[#E1E3E5] text-xs font-medium cursor-pointer">50</button>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <span id="info" class="text-xs text-[#6D7175] mr-2">0 entrées</span>
+            <button type="button" id="precedent" class="px-2.5 py-1 rounded border border-[#E1E3E5] bg-white hover:bg-[#F1F2F4] disabled:opacity-40 cursor-pointer">‹</button>
+            <span class="text-xs font-medium">Page <span id="numero-page">1</span></span>
+            <button type="button" id="suivant" class="px-2.5 py-1 rounded border border-[#E1E3E5] bg-white hover:bg-[#F1F2F4] disabled:opacity-40 cursor-pointer">›</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- =========================================================
+       MODAL 1 : Ajouter / Modifier un produit
+       ========================================================= -->
+  <div id="modal-form" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-xl border border-[#E1E3E5] shadow-lg w-full max-w-lg p-6 my-8">
+      <h2 id="modal-form-titre" class="text-lg font-bold text-[#202223] mb-4">Ajouter un produit</h2>
+
+      <div id="form-erreur" class="hidden mb-4 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-[#D82C0D]"></div>
+
+      <form id="form-produit" novalidate class="space-y-3.5">
+        <input type="hidden" id="prod-id" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="prod-nom" class="block text-sm font-medium mb-1">Nom <span class="text-[#D82C0D]">*</span></label>
+            <input
+              type="text"
+              id="prod-nom"
+              placeholder="Ex: Dell Latitude 5540"
+              class="w-full rounded-lg border border-[#E1E3E5] px-3 py-2 text-sm focus:border-[#008060] focus:outline-none"
+            />
+          </div>
+          <div>
+            <label for="prod-sku" class="block text-sm font-medium mb-1">SKU <span class="text-[#D82C0D]">*</span></label>
+            <input
+              type="text"
+              id="prod-sku"
+              placeholder="Ex: PRD-2026-081"
+              class="w-full rounded-lg border border-[#E1E3E5] px-3 py-2 text-sm focus:border-[#008060] focus:outline-none"
+            />
+          </div>
+        </div>
+
+        <!-- Menu déroulant categorieId alimenté dynamiquement depuis app_categories -->
+        <div>
+          <label for="prod-categorie" class="block text-sm font-medium mb-1">Catégorie <span class="text-[#D82C0D]">*</span></label>
+          <select
+            id="prod-categorie"
+            class="w-full rounded-lg border border-[#E1E3E5] bg-white px-3 py-2 text-sm focus:border-[#008060] focus:outline-none"
+          ></select>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3">
+          <div>
+            <label for="prod-prix" class="block text-sm font-medium mb-1">Prix (DH) <span class="text-[#D82C0D]">*</span></label>
+            <input
+              type="number"
+              id="prod-prix"
+              step="0.01"
+              min="0"
+              placeholder="0.00"
+              class="w-full rounded-lg border border-[#E1E3E5] px-3 py-2 text-sm focus:border-[#008060] focus:outline-none"
+            />
+          </div>
+          <div>
+            <label for="prod-stock" class="block text-sm font-medium mb-1">Stock <span class="text-[#D82C0D]">*</span></label>
+            <input
+              type="number"
+              id="prod-stock"
+              min="0"
+              placeholder="0"
+              class="w-full rounded-lg border border-[#E1E3E5] px-3 py-2 text-sm focus:border-[#008060] focus:outline-none"
+            />
+          </div>
+          <div>
+            <label for="prod-seuil" class="block text-sm font-medium mb-1">Seuil alerte <span class="text-[#D82C0D]">*</span></label>
+            <input
+              type="number"
+              id="prod-seuil"
+              min="0"
+              placeholder="5"
+              class="w-full rounded-lg border border-[#E1E3E5] px-3 py-2 text-sm focus:border-[#008060] focus:outline-none"
+            />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="prod-statut" class="block text-sm font-medium mb-1">Statut</label>
+            <select
+              id="prod-statut"
+              class="w-full rounded-lg border border-[#E1E3E5] bg-white px-3 py-2 text-sm focus:border-[#008060] focus:outline-none"
+            >
+              <option value="Actif">Actif</option>
+              <option value="Inactif">Inactif</option>
+            </select>
+          </div>
+          <div>
+            <label for="prod-image" class="block text-sm font-medium mb-1">URL Image (optionnel)</label>
+            <input
+              type="text"
+              id="prod-image"
+              placeholder="https://..."
+              class="w-full rounded-lg border border-[#E1E3E5] px-3 py-2 text-sm focus:border-[#008060] focus:outline-none"
+            />
+          </div>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button
+            type="button"
+            id="btn-annuler-form"
+            class="px-4 py-2 rounded-lg border border-[#E1E3E5] bg-white hover:bg-[#F1F2F4] text-sm font-medium cursor-pointer"
+          >
+            Annuler
+          </button>
+          <button
+            type="submit"
+            class="px-4 py-2 rounded-lg bg-[#008060] hover:bg-[#006E52] text-white text-sm font-semibold cursor-pointer"
+          >
+            Enregistrer
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 2 : Voir les détails d'un produit
+       ========================================================= -->
+  <div id="modal-details" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-xl border border-[#E1E3E5] shadow-lg w-full max-w-md p-6">
+      <div class="flex items-center gap-4 mb-4">
+        <img id="detail-image" src="" alt="Produit" class="w-16 h-16 rounded-lg border border-[#E1E3E5] object-cover bg-[#F1F2F4]" />
+        <div class="min-w-0">
+          <h2 id="detail-nom" class="text-lg font-bold text-[#202223] truncate">Nom produit</h2>
+          <p id="detail-sku" class="text-xs text-[#6D7175]">SKU</p>
+          <div id="detail-badge-alerte" class="mt-1"></div>
+        </div>
+      </div>
+
+      <div class="space-y-2 text-sm border-t border-b border-[#E1E3E5] py-4">
+        <p><span class="text-[#6D7175]">ID :</span> <strong id="detail-id">-</strong></p>
+        <p><span class="text-[#6D7175]">Catégorie :</span> <strong id="detail-categorie">-</strong></p>
+        <p><span class="text-[#6D7175]">Prix :</span> <strong id="detail-prix">-</strong></p>
+        <p><span class="text-[#6D7175]">Stock actuel :</span> <strong id="detail-stock">-</strong></p>
+        <p><span class="text-[#6D7175]">Seuil d'alerte :</span> <strong id="detail-seuil">-</strong></p>
+        <p><span class="text-[#6D7175]">Statut :</span> <strong id="detail-statut">-</strong></p>
+        <p><span class="text-[#6D7175]">Date d'ajout :</span> <strong id="detail-date">-</strong></p>
+      </div>
+
+      <div class="flex justify-end mt-4">
+        <button
+          type="button"
+          id="btn-fermer-details"
+          class="px-4 py-2 rounded-lg bg-[#008060] hover:bg-[#006E52] text-white text-sm font-semibold cursor-pointer"
+        >
+          Fermer
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 3 : Confirmation de suppression
+       ========================================================= -->
+  <div id="modal-supprimer" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-xl border border-[#E1E3E5] shadow-lg w-full max-w-md p-6">
+      <h2 class="text-lg font-bold text-[#D82C0D] mb-2">Supprimer le produit</h2>
+      <p id="supprimer-message" class="text-sm text-[#202223] mb-4"></p>
+
+      <div class="flex justify-end gap-2">
+        <button
+          type="button"
+          id="btn-annuler-supprimer"
+          class="px-4 py-2 rounded-lg border border-[#E1E3E5] bg-white hover:bg-[#F1F2F4] text-sm font-medium cursor-pointer"
+        >
+          Annuler
+        </button>
+        <button
+          type="button"
+          id="btn-confirmer-supprimer"
+          class="px-4 py-2 rounded-lg bg-[#D82C0D] hover:bg-red-700 text-white text-sm font-semibold cursor-pointer"
+        >
+          Confirmer la suppression
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts dans l'ordre : Auth -> Storage -> Table -> Logique Produits -->
+  <script src="../js/auth.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/table.js"></script>
+  <script src="../js/produits.js"></script>
+</body>
+</html>
