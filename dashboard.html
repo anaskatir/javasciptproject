@@ -18,6 +18,7 @@
   <link href="https://cdn.jsdelivr.net/npm/flowbite@2.5.2/dist/flowbite.min.css" rel="stylesheet" />
   <!-- 4. Tailwind CSS (CDN) -->
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
 
   <style>
     body {
@@ -758,47 +759,35 @@
           </div>
         </section>
 
-        <!-- 4. ANALYSE CATALOGUE & STOCK — AHMED (xl:col-span-12) -->
+        <!-- 4. ANALYSE CATALOGUE & STOCK — STYLE JAUGES SEGMENTÉES (xl:col-span-12) -->
         <section class="xl:col-span-12 section-sombre-halo rounded-2xl p-6 md:p-8">
-          <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+          <!-- En-tête épuré -->
+          <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
             <div>
-              <h2 class="text-xs font-bold uppercase tracking-widest text-[#BEF264]">CATALOGUE &amp; STOCK</h2>
-              <p class="text-sm text-white/70 mt-1">Répartition du stock par catégorie et classement des 5 produits les plus vendus</p>
+              <h2 class="text-2xl font-normal tracking-[-0.02em] text-[#F8F5EE]">Catalogue &amp; Stock</h2>
             </div>
             <div class="flex flex-wrap items-center gap-2">
-              <span class="inline-flex items-center gap-1.5 rounded-full bg-[#E06D53]/20 border border-[#E06D53]/40 px-3 py-1 text-xs font-semibold text-[#FCA5A5]">
-                ⛔ Rupture : <strong id="kpi-ahmed-rupture">0</strong>
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-[#E06D53]/20 border border-[#E06D53]/40 px-3 py-1 text-xs font-medium text-[#FCA5A5]">
+                Rupture : <strong id="kpi-ahmed-rupture">0</strong>
               </span>
-              <span class="inline-flex items-center gap-1.5 rounded-full bg-[#F5C242]/15 border border-[#F5C242]/35 px-3 py-1 text-xs font-semibold text-[#FDE68A]">
-                ⚠ Stock faible : <strong id="kpi-ahmed-alerte">0</strong>
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-[#F5C242]/15 border border-[#F5C242]/35 px-3 py-1 text-xs font-medium text-[#FDE68A]">
+                Stock faible : <strong id="kpi-ahmed-alerte">0</strong>
               </span>
-              <a href="pages/produits.html" class="rounded-full bg-[#BEF264] hover:bg-[#A3E635] text-[#071611] px-3.5 py-1 text-xs font-semibold transition">
+              <a href="pages/produits.html" class="rounded-full bg-[#BEF264] hover:bg-[#A3E635] text-[#071611] px-4 py-2 text-xs font-semibold transition">
                 Gérer les produits →
               </a>
             </div>
           </div>
 
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <!-- Graphique 1 : Stock par catégorie -->
-            <div class="rounded-xl bg-white/5 border border-white/10 p-5">
-              <h3 class="text-sm font-semibold text-[#F8F5EE] mb-4">Stock par catégorie (Top 8)</h3>
-              <div class="relative h-[260px]">
-                <canvas id="graphique-stock-categorie"></canvas>
-              </div>
-            </div>
+          <!-- Rangée 1 : Top 3 catégories en jauges segmentées (remplies par charts.js) -->
+          <div id="catalogue-jauges-categories" class="grid grid-cols-1 md:grid-cols-3 gap-8"></div>
 
-            <!-- Graphique 2 : Top 5 produits -->
-            <div class="rounded-xl bg-white/5 border border-white/10 p-5">
-              <h3 class="text-sm font-semibold text-[#F8F5EE] mb-4">Top 5 produits vendus</h3>
-              <div class="relative h-[260px]">
-                <canvas id="graphique-top-produits"></canvas>
-              </div>
+          <!-- Rangée 2 : Top 5 produits vendus avec mini-jauges segmentées -->
+          <div class="border-t border-white/10 pt-6 mt-8">
+            <div class="mb-4">
+              <h3 class="text-sm font-medium text-[#F8F5EE]">Top 5 produits vendus</h3>
             </div>
-          </div>
-
-          <div class="mt-6 pt-3 border-t border-white/10 flex flex-wrap justify-between gap-2 text-[10px] uppercase tracking-wider text-white/50">
-            <span>*CALCULÉ EN DIRECT DEPUIS PRODUITS, CATÉGORIES &amp; COMMANDES</span>
-            <span>MODULE CATALOGUE — AHMED</span>
+            <div id="catalogue-top5-produits" class="space-y-3"></div>
           </div>
         </section>
 

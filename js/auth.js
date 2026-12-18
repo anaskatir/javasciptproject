@@ -175,10 +175,50 @@ else
     {
       userinfo.textContent = session.nom + " (" + session.role + ")"
     }
+    const sidebarAvatar = document.getElementById("sidebar-avatar")
+    if(sidebarAvatar && session.nom)
+    {
+      sidebarAvatar.textContent = session.nom.slice(0, 2).toUpperCase()
+    }
+    const sidebarRole = document.getElementById("sidebar-role")
+    if(sidebarRole && session.role)
+    {
+      sidebarRole.textContent = session.role
+    }
     const btnLogout = document.getElementById("btn-logout")
     if(btnLogout)
     {
       btnLogout.addEventListener("click", deconnecter)
     }
+
+    const sidebarGlass = document.getElementById("sidebar-bankio")
+    const btnMenuMobile = document.getElementById("btn-menu-mobile")
+    const btnFermerSidebar = document.getElementById("btn-fermer-sidebar")
+    if(sidebarGlass && btnMenuMobile)
+    {
+      btnMenuMobile.addEventListener("click", function(e) {
+        e.stopPropagation()
+        sidebarGlass.classList.toggle("ouverte")
+      })
+    }
+    if(sidebarGlass && btnFermerSidebar)
+    {
+      btnFermerSidebar.addEventListener("click", function() {
+        sidebarGlass.classList.remove("ouverte")
+      })
+    }
+    if(sidebarGlass)
+    {
+      document.addEventListener("click", function(e) {
+        if(!sidebarGlass.contains(e.target))
+        {
+          sidebarGlass.classList.remove("ouverte")
+        }
+      })
+    }
   }
+}
+
+if (typeof lucide !== "undefined") {
+  lucide.createIcons()
 }

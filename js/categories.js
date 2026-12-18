@@ -1,7 +1,42 @@
 let table = null
 
+// Convertit un ancien emoji (localStorage) ou un nom d'icône en badge Lucide
+function afficherIconeCategorie(valeur) {
+  const correspondance = {
+    "💻": "laptop",
+    "🖥️": "monitor",
+    "🖥": "pc-case",
+    "⌨️": "keyboard",
+    "⌨": "keyboard",
+    "🖱️": "mouse",
+    "🖱": "mouse",
+    "💾": "hard-drive",
+    "💽": "cpu",
+    "🧩": "puzzle",
+    "🎮": "gamepad-2",
+    "⚙️": "settings",
+    "⚙": "settings",
+    "📦": "package"
+  }
+
+  let nomIcone = "package"
+  if (valeur) {
+    const texte = String(valeur).trim()
+    if (correspondance[texte]) {
+      nomIcone = correspondance[texte]
+    } else if (/^[a-z0-9-]+$/.test(texte)) {
+      nomIcone = texte
+    }
+  }
+
+  return '<i data-lucide="' + nomIcone + '" class="w-4 h-4 inline-block text-[#0F2922]"></i>'
+}
+
 function voirCategorie(cat) {
-  document.getElementById("detail-icone").textContent = cat.icone
+  document.getElementById("detail-icone").innerHTML = afficherIconeCategorie(cat.icone)
+  if (typeof lucide !== "undefined") {
+    lucide.createIcons()
+  }
   document.getElementById("detail-nom").textContent = cat.nom
   document.getElementById("detail-description").textContent = cat.description
   document.getElementById("detail-statut").textContent = cat.statut
@@ -25,7 +60,7 @@ function ouvrirAjouter() {
   document.getElementById("cat-nom").value = ""
   document.getElementById("cat-description").value = ""
   document.getElementById("cat-statut").value = "Actif"
-  document.getElementById("cat-icone").value = "📦"
+  document.getElementById("cat-icone").value = "package"
   document.getElementById("form-erreur").classList.add("hidden")
   document.getElementById("modal-form").classList.remove("hidden")
 }
@@ -53,7 +88,7 @@ document.getElementById("form-categorie").addEventListener("submit", function (e
   const nom = document.getElementById("cat-nom").value.trim()
   const description = document.getElementById("cat-description").value.trim()
   const statut = document.getElementById("cat-statut").value
-  const icone = document.getElementById("cat-icone").value.trim() || "📦"
+  const icone = document.getElementById("cat-icone").value.trim() || "package"
 
   if (!nom || !description) {
     document.getElementById("form-erreur").textContent = "Le nom et la description sont obligatoires."
@@ -142,7 +177,14 @@ demarrer("../data").then(function () {
     },
     columns: [
       { key: "id", label: "ID" },
-      { key: "icone", label: "Icône" },
+      {
+        key: "icone",
+        label: "Icône",
+        html: true,
+        format: function (cat) {
+          return afficherIconeCategorie(cat.icone)
+        }
+      },
       { key: "nom", label: "Nom" },
       { key: "description", label: "Description" },
       { key: "statut", label: "Statut" },

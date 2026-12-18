@@ -4,301 +4,269 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Backoffice — Utilisateurs</title>
+  <title>Utilisateurs — Back-Office</title>
   <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg" />
 
-  <!-- 1. CSS du projet (styles de table.js, détails et impression) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@500;600;700&family=Great+Vibes&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,600&display=swap" rel="stylesheet" />
+
   <link rel="stylesheet" href="../css/style.css" />
-  <!-- 2. Flowbite CSS (composants UI prêts à l'emploi) -->
   <link href="https://cdn.jsdelivr.net/npm/flowbite@2.5.2/dist/flowbite.min.css" rel="stylesheet" />
-  <!-- 3. Tailwind CSS (classes utilitaires) -->
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+  </style>
 </head>
 
-<body class="min-h-screen bg-[#F1F2F4] text-[#202223]">
+<body class="fond-emeraude min-h-screen text-[#0F2922]">
 
-  <!-- Barre du haut (Navbar) -->
-  <header class="sticky top-0 z-40 h-14 bg-white border-b border-[#E1E3E5] px-4 sm:px-6 flex items-center justify-between">
-    <div class="flex items-center gap-3">
-      <!-- Bouton menu mobile Flowbite -->
-      <button
-        type="button"
-        data-drawer-target="sidebar-menu"
-        data-drawer-toggle="sidebar-menu"
-        aria-controls="sidebar-menu"
-        class="inline-flex items-center p-2 text-sm text-[#6D7175] rounded-lg md:hidden hover:bg-[#F1F2F4] focus:outline-none focus:ring-2 focus:ring-[#008060]/30"
-      >
-        <span class="sr-only">Ouvrir le menu</span>
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-        </svg>
-      </button>
+  <!-- ==================== SIDEBAR EN VERRE DÉPOLI AU SURVOL ==================== -->
+  <aside id="sidebar-bankio" aria-label="Menu principal" class="sidebar-glass no-print">
+    <div>
+      <div class="pt-4 pb-2 flex items-center justify-between pr-4">
+        <a href="../dashboard.html" class="flex items-center">
+          <span class="w-[70px] shrink-0 flex items-center justify-center text-white">
+            <img src="../assets/images/logo.svg" alt="Logo" class="w-7 h-7 object-contain" />
+          </span>
+          <span class="label-nav font-bold text-base tracking-tight text-white">Back-Office</span>
+        </a>
+        <button type="button" id="btn-fermer-sidebar" aria-label="Fermer le menu" class="lg:hidden text-white/70 hover:text-white text-sm px-1.5 cursor-pointer">✕</button>
+      </div>
 
-      <!-- Logo + Titre -->
-      <a href="../dashboard.html" class="flex items-center gap-2.5 font-bold text-base text-[#202223]">
-        <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#008060] text-white shadow-sm">
-          <img src="../assets/images/logo.svg" alt="Logo" class="w-5 h-5 object-contain" />
+      <p class="label-nav text-[11px] uppercase tracking-widest text-white/40 pl-5 mt-5 mb-2">Menu</p>
+
+      <nav class="space-y-1 text-sm">
+        <a href="../dashboard.html" class="flex items-center py-2.5 text-white/75 hover:text-white hover:bg-white/10 transition">
+          <span class="w-[70px] shrink-0 flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5.5v-6h-5v6H4a1 1 0 01-1-1v-9.5z" />
+            </svg>
+          </span>
+          <span class="label-nav pr-4">Tableau de bord</span>
+        </a>
+
+        <a href="categories.html" class="flex items-center py-2.5 text-white/75 hover:text-white hover:bg-white/10 transition">
+          <span class="w-[70px] shrink-0 flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10" />
+            </svg>
+          </span>
+          <span class="label-nav pr-4">Catégories</span>
+        </a>
+
+        <a href="produits.html" class="flex items-center py-2.5 text-white/75 hover:text-white hover:bg-white/10 transition">
+          <span class="w-[70px] shrink-0 flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 8l-9-5-9 5v8l9 5 9-5V8z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.3 8.2L12 13l8.7-4.8M12 21v-8" />
+            </svg>
+          </span>
+          <span class="label-nav pr-4">Produits</span>
+        </a>
+
+        <a href="clients.html" class="flex items-center py-2.5 text-white/75 hover:text-white hover:bg-white/10 transition">
+          <span class="w-[70px] shrink-0 flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M22 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" />
+            </svg>
+          </span>
+          <span class="label-nav pr-4">Clients</span>
+        </a>
+
+        <a href="commandes.html" class="flex items-center py-2.5 text-white/75 hover:text-white hover:bg-white/10 transition">
+          <span class="w-[70px] shrink-0 flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <circle cx="9" cy="20" r="1.5" />
+              <circle cx="18" cy="20" r="1.5" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2 3h3l2.4 12h11.2l2-8H6" />
+            </svg>
+          </span>
+          <span class="label-nav pr-4">Commandes</span>
+        </a>
+
+        <a href="factures.html" class="flex items-center py-2.5 text-white/75 hover:text-white hover:bg-white/10 transition">
+          <span class="w-[70px] shrink-0 flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M14 2v6h6M8 13h8M8 17h5" />
+            </svg>
+          </span>
+          <span class="label-nav pr-4">Factures</span>
+        </a>
+
+        <a href="utilisateurs.html" class="relative flex items-center py-2.5 bg-gradient-to-r from-white/15 to-transparent text-white font-medium transition">
+          <span class="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-6 bg-white rounded-r-full"></span>
+          <span class="w-[70px] shrink-0 flex items-center justify-center text-white">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <circle cx="12" cy="8" r="4" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 20a7 7 0 0114 0" />
+            </svg>
+          </span>
+          <span class="label-nav flex-1 pr-4 flex items-center justify-between">
+            <span>Utilisateurs</span>
+            <span class="text-white/60 text-xs">›</span>
+          </span>
+        </a>
+      </nav>
+    </div>
+
+    <div>
+      <div class="border-t border-white/10 my-3"></div>
+      <button type="button" id="btn-logout" title="Déconnexion" class="w-full flex items-center py-2.5 text-white/75 hover:text-white hover:bg-white/10 transition cursor-pointer">
+        <span class="w-[70px] shrink-0 flex items-center justify-center">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9" />
+          </svg>
         </span>
-        <span>Backoffice Admin</span>
-      </a>
-    </div>
-
-    <!-- Utilisateur connecté + Déconnexion -->
-    <div class="flex items-center gap-3">
-      <span id="user-info" class="hidden sm:inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-[#F1F2F4] text-[#202223] border border-[#E1E3E5]">
-        Connecté
-      </span>
-      <button
-        type="button"
-        id="btn-logout"
-        class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#202223] bg-white border border-[#E1E3E5] rounded-lg hover:bg-[#F1F2F4] transition cursor-pointer"
-      >
-        Déconnexion
+        <span class="label-nav text-sm font-medium pr-4">Déconnexion</span>
       </button>
-    </div>
-  </header>
 
-  <div class="flex min-h-[calc(100vh-3.5rem)]">
-    <!-- Menu latéral responsive (7 liens) -->
-    <aside
-      id="sidebar-menu"
-      aria-label="Menu principal"
-      class="fixed top-14 left-0 z-30 w-60 h-[calc(100vh-3.5rem)] -translate-x-full md:translate-x-0 md:static transition-transform bg-white border-r border-[#E1E3E5] p-3 shrink-0"
-    >
-      <ul class="space-y-1 text-sm font-medium">
-        <li>
-          <a href="../dashboard.html" class="flex items-center px-3 py-2 rounded-lg text-[#6D7175] hover:bg-[#F1F2F4] hover:text-[#202223] transition">
-            Tableau de bord
-          </a>
-        </li>
-        <li>
-          <a href="categories.html" class="flex items-center px-3 py-2 rounded-lg text-[#6D7175] hover:bg-[#F1F2F4] hover:text-[#202223] transition">
-            Catégories
-          </a>
-        </li>
-        <li>
-          <a href="produits.html" class="flex items-center px-3 py-2 rounded-lg text-[#6D7175] hover:bg-[#F1F2F4] hover:text-[#202223] transition">
-            Produits
-          </a>
-        </li>
-        <li>
-          <a href="clients.html" class="flex items-center px-3 py-2 rounded-lg text-[#6D7175] hover:bg-[#F1F2F4] hover:text-[#202223] transition">
-            Clients
-          </a>
-        </li>
-        <li>
-          <a href="commandes.html" class="flex items-center px-3 py-2 rounded-lg text-[#6D7175] hover:bg-[#F1F2F4] hover:text-[#202223] transition">
-            Commandes
-          </a>
-        </li>
-        <li>
-          <a href="factures.html" class="flex items-center px-3 py-2 rounded-lg text-[#6D7175] hover:bg-[#F1F2F4] hover:text-[#202223] transition">
-            Factures
-          </a>
-        </li>
-        <li>
-          <a href="utilisateurs.html" class="flex items-center px-3 py-2 rounded-lg bg-[#008060] text-white shadow-sm">
-            Utilisateurs
-          </a>
-        </li>
-      </ul>
-    </aside>
-
-    <!-- Contenu principal -->
-    <main class="flex-1 p-4 sm:p-6 max-w-6xl w-full mx-auto">
-      <!-- En-tête de la page -->
-      <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
-        <div>
-          <h1 class="text-xl font-bold text-[#202223]">Utilisateurs</h1>
-          <p class="text-xs text-[#6D7175] mt-0.5">Gérez les comptes d'accès et les rôles du back-office</p>
+      <div class="border-t border-white/10 pt-3 pb-3 flex items-center">
+        <span class="w-[70px] shrink-0 flex items-center justify-center">
+          <span id="sidebar-avatar" class="w-9 h-9 rounded-full bg-[#008060] text-white text-xs font-bold flex items-center justify-center">AD</span>
+        </span>
+        <div class="label-nav flex-1 min-w-0 pr-4 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <p id="user-info" class="text-xs font-semibold text-white truncate">Connecté</p>
+            <p id="sidebar-role" class="text-[11px] text-white/60 truncate">Session active</p>
+          </div>
+          <span class="text-white/50 text-xs">›</span>
         </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            id="export-csv"
-            class="inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-medium text-[#202223] bg-white border border-[#E1E3E5] rounded-lg hover:bg-[#F1F2F4] transition cursor-pointer"
-          >
-            Exporter CSV
-          </button>
-          <button
-            type="button"
-            id="btn-ajouter"
-            class="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold text-white bg-[#008060] hover:bg-[#006E52] rounded-lg shadow-sm transition cursor-pointer"
-          >
-            + Ajouter un utilisateur
-          </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ==================== ZONE PRINCIPALE ==================== -->
+  <div class="relative z-10 w-full max-w-[1440px] mx-auto p-4 md:p-6 lg:py-8 lg:pr-8 lg:pl-[96px] space-y-6">
+
+    <!-- En-tête en verre -->
+    <header class="widget-macos px-5 py-4 flex flex-wrap items-center justify-between gap-4 no-print">
+      <div class="flex items-center gap-3">
+        <button type="button" id="btn-menu-mobile" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-[#F8F5EE]/85 border border-white/70 text-[#0F2922] hover:bg-[#F8F5EE] cursor-pointer">
+          <span class="sr-only">Ouvrir le menu</span>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+        <div>
+          <h1 class="text-2xl font-bold text-[#0F2922]">Utilisateurs</h1>
+          <p class="text-sm text-[#4A635B]">Gérez les comptes et les rôles (Admin / User)</p>
         </div>
       </div>
 
-      <!-- Carte du tableau (géré par js/table.js) -->
-      <div class="bg-white border border-[#E1E3E5] rounded-xl shadow-sm p-4 sm:p-5">
-        <!-- Barre recherche + filtres -->
-        <div class="flex flex-wrap items-end gap-3 mb-4">
-          <div class="flex-1 min-w-[220px] max-w-sm">
-            <label for="recherche" class="block text-xs font-medium text-[#6D7175] mb-1">Recherche</label>
-            <div class="relative">
-              <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-[#6D7175]">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
-                </svg>
-              </span>
-              <input
-                id="recherche"
-                type="search"
-                placeholder="Rechercher un utilisateur..."
-                class="w-full rounded-lg border border-gray-300 bg-white pl-9 pr-3 py-2 text-sm text-[#202223] focus:border-[#008060] focus:ring-[#008060]"
-              />
-            </div>
-          </div>
+      <div class="flex flex-wrap items-center gap-2.5">
+        <button type="button" id="export-csv" class="btn-verre">Exporter CSV</button>
+        <button type="button" id="btn-ajouter" class="btn-pilule">+ Ajouter un utilisateur</button>
+      </div>
+    </header>
 
-          <div class="min-w-[150px]">
-            <label for="filtre0" class="block text-xs font-medium text-[#6D7175] mb-1">Rôle</label>
-            <select
-              id="filtre0"
-              class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-[#202223] focus:border-[#008060] focus:ring-[#008060]"
-            ></select>
+    <!-- Widget macOS : Filtres + Tableau -->
+    <section class="widget-macos p-5">
+      <div class="widget-macos-interne p-4 mb-4 no-print">
+        <div class="flex flex-wrap items-end gap-3">
+          <div class="flex-1 min-w-[200px]">
+            <label for="recherche" class="block text-xs font-medium text-[#4A635B] mb-1">Rechercher</label>
+            <input id="recherche" type="search" placeholder="Nom, email, rôle..." class="w-full rounded-xl border border-[#132A13]/15 bg-white px-3 py-2 text-sm text-[#0F2922] focus:border-[#008060] focus:outline-none" />
           </div>
-
-          <div class="min-w-[150px]">
-            <label for="filtre1" class="block text-xs font-medium text-[#6D7175] mb-1">Statut</label>
-            <select
-              id="filtre1"
-              class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-[#202223] focus:border-[#008060] focus:ring-[#008060]"
-            ></select>
+          <div class="min-w-[160px]">
+            <label for="filtre0" class="block text-xs font-medium text-[#4A635B] mb-1">Rôle</label>
+            <select id="filtre0" class="w-full rounded-xl border border-[#132A13]/15 bg-white px-3 py-2 text-sm text-[#0F2922] focus:border-[#008060] focus:outline-none"></select>
+          </div>
+          <div class="min-w-[160px]">
+            <label for="filtre1" class="block text-xs font-medium text-[#4A635B] mb-1">Statut</label>
+            <select id="filtre1" class="w-full rounded-xl border border-[#132A13]/15 bg-white px-3 py-2 text-sm text-[#0F2922] focus:border-[#008060] focus:outline-none"></select>
           </div>
         </div>
+      </div>
 
-        <!-- Tableau -->
+      <div class="widget-macos-interne overflow-hidden">
         <div class="table-wrapper overflow-x-auto">
           <table class="w-full text-sm text-left">
-            <thead class="bg-[#F9FAFB]">
+            <thead>
               <tr id="entetes"></tr>
             </thead>
             <tbody id="corps"></tbody>
           </table>
         </div>
+      </div>
 
-        <!-- Pied du tableau : taille de page + pagination -->
-        <div class="pied-tableau">
-          <div class="tailles">
-            <button type="button" data-taille="10">10</button> /
-            <button type="button" data-taille="25">25</button> /
-            <button type="button" data-taille="50">50</button>
-          </div>
-          <div class="pagination">
-            <button type="button" id="precedent">‹</button>
-            <span id="numero-page" class="page-courante">1</span>
-            <button type="button" id="suivant">›</button>
-            <span id="info"></span>
-          </div>
+      <div class="pied-tableau no-print">
+        <div class="tailles">
+          <button type="button" data-taille="10">10</button>/<button type="button" data-taille="25">25</button>/<button type="button" data-taille="50">50</button>
+        </div>
+        <div class="pagination">
+          <button type="button" id="precedent">‹</button>
+          <span id="numero-page" class="page-courante">1</span>
+          <button type="button" id="suivant">›</button>
+          <span id="info"></span>
         </div>
       </div>
-    </main>
+    </section>
   </div>
 
   <!-- Fenêtre Ajouter / Modifier un utilisateur -->
-  <dialog id="modal-utilisateur" class="rounded-xl p-6 w-[min(440px,94vw)] bg-white shadow-2xl border border-[#E1E3E5]">
-    <h2 id="modal-titre" class="text-lg font-bold text-[#202223] mb-4">Ajouter un utilisateur</h2>
-
-    <form id="form-utilisateur" novalidate class="space-y-3.5">
+  <dialog id="modal-utilisateur" class="modal-verre p-6 w-[min(460px,94vw)]">
+    <h2 id="modal-titre" class="text-lg font-bold text-[#0F2922] mb-4">Ajouter un utilisateur</h2>
+    <form id="form-utilisateur" novalidate class="space-y-4">
       <input type="hidden" id="utilisateur-id" />
 
       <div>
-        <label for="champ-nom" class="block text-sm font-medium text-[#202223] mb-1">
-          Nom complet <span class="text-[#D82C0D]">*</span>
-        </label>
-        <input
-          type="text"
-          id="champ-nom"
-          placeholder="Ex : Sara Benali"
-          class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-[#202223] focus:border-[#008060] focus:ring-[#008060]"
-        />
+        <label for="champ-nom" class="block text-xs font-semibold text-[#0F2922] mb-1">Nom complet *</label>
+        <input type="text" id="champ-nom" placeholder="Ex : Sara Benali" class="w-full rounded-xl border border-[#132A13]/15 bg-white px-3 py-2 text-sm text-[#0F2922]" />
       </div>
 
       <div>
-        <label for="champ-email" class="block text-sm font-medium text-[#202223] mb-1">
-          Email <span class="text-[#D82C0D]">*</span>
-        </label>
-        <input
-          type="email"
-          id="champ-email"
-          placeholder="Ex : sara@app.com"
-          class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-[#202223] focus:border-[#008060] focus:ring-[#008060]"
-        />
+        <label for="champ-email" class="block text-xs font-semibold text-[#0F2922] mb-1">Email *</label>
+        <input type="email" id="champ-email" placeholder="Ex : sara@app.com" class="w-full rounded-xl border border-[#132A13]/15 bg-white px-3 py-2 text-sm text-[#0F2922]" />
       </div>
 
       <div>
-        <label for="champ-mdp" class="block text-sm font-medium text-[#202223] mb-1">
-          Mot de passe <span class="text-[#D82C0D]">*</span>
-        </label>
-        <input
-          type="password"
-          id="champ-mdp"
-          placeholder="Minimum 4 caractères"
-          class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-[#202223] focus:border-[#008060] focus:ring-[#008060]"
-        />
+        <label for="champ-mdp" class="block text-xs font-semibold text-[#0F2922] mb-1">Mot de passe *</label>
+        <input type="password" id="champ-mdp" placeholder="Minimum 4 caractères" class="w-full rounded-xl border border-[#132A13]/15 bg-white px-3 py-2 text-sm text-[#0F2922]" />
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <div class="grid grid-cols-2 gap-3">
         <div>
-          <label for="champ-role" class="block text-sm font-medium text-[#202223] mb-1">Rôle</label>
-          <select
-            id="champ-role"
-            class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-[#202223] focus:border-[#008060] focus:ring-[#008060]"
-          >
+          <label for="champ-role" class="block text-xs font-semibold text-[#0F2922] mb-1">Rôle</label>
+          <select id="champ-role" class="w-full rounded-xl border border-[#132A13]/15 bg-white px-3 py-2 text-sm text-[#0F2922]">
             <option value="User">User</option>
             <option value="Admin">Admin</option>
           </select>
         </div>
 
         <div>
-          <label for="champ-statut" class="block text-sm font-medium text-[#202223] mb-1">Statut</label>
-          <select
-            id="champ-statut"
-            class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-[#202223] focus:border-[#008060] focus:ring-[#008060]"
-          >
+          <label for="champ-statut" class="block text-xs font-semibold text-[#0F2922] mb-1">Statut</label>
+          <select id="champ-statut" class="w-full rounded-xl border border-[#132A13]/15 bg-white px-3 py-2 text-sm text-[#0F2922]">
             <option value="actif">actif</option>
             <option value="inactif">inactif</option>
           </select>
         </div>
       </div>
 
-      <p id="form-erreur" class="min-h-[18px] text-xs font-medium text-[#D82C0D]"></p>
+      <p id="form-erreur" class="text-xs font-medium text-[#D82C0D] min-h-[16px]"></p>
 
       <div class="flex justify-end gap-2 pt-2">
-        <button
-          type="button"
-          id="btn-annuler"
-          class="px-4 py-2 text-sm font-medium text-[#202223] bg-white border border-[#E1E3E5] rounded-lg hover:bg-[#F1F2F4] transition cursor-pointer"
-        >
-          Annuler
-        </button>
-        <button
-          type="submit"
-          class="px-4 py-2 text-sm font-semibold text-white bg-[#008060] hover:bg-[#006E52] rounded-lg shadow-sm transition cursor-pointer"
-        >
-          Enregistrer
-        </button>
+        <button type="button" id="btn-annuler" class="btn-verre">Annuler</button>
+        <button type="submit" class="btn-pilule">Enregistrer</button>
       </div>
     </form>
   </dialog>
 
   <!-- Fenêtre Détails d'un utilisateur -->
-  <dialog id="modal-details" class="rounded-xl p-6 w-[min(440px,94vw)] bg-white shadow-2xl border border-[#E1E3E5]">
-    <h2 class="text-lg font-bold text-[#202223] mb-4">Détails de l'utilisateur</h2>
+  <dialog id="modal-details" class="modal-verre p-6 w-[min(460px,94vw)]">
+    <h2 class="text-lg font-bold text-[#0F2922] mb-4">Détails de l'utilisateur</h2>
     <dl class="details text-sm" id="contenu-details"></dl>
     <div class="flex justify-end pt-4">
-      <button
-        type="button"
-        id="btn-fermer-details"
-        class="px-4 py-2 text-sm font-semibold text-white bg-[#008060] hover:bg-[#006E52] rounded-lg shadow-sm transition cursor-pointer"
-      >
-        Fermer
-      </button>
+      <button type="button" id="btn-fermer-details" class="btn-pilule">Fermer</button>
     </div>
   </dialog>
 
-  <!-- Scripts Flowbite + JavaScript du projet -->
   <script src="https://cdn.jsdelivr.net/npm/flowbite@2.5.2/dist/flowbite.min.js"></script>
   <script src="../js/storage.js"></script>
   <script src="../js/auth.js"></script>

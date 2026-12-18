@@ -1355,62 +1355,128 @@ function initialiserRailResume() {
     });
 }
 
-// ===== charts.js — partie Ahmed (Stock par catégorie, Top 5 produits & KPI Rupture) =====
-function dessinerPartieAhmed() {
+// ===== charts.js — Section Catalogue & Stock (Jauges segmentées minimalistes) =====
+
+// Crée une barre de bâtonnets verticaux avec fondu d'opacité sur les 3 derniers actifs
+function creerJaugeSegmentee(pourcentage, nbBatonnets, classeConteneur) {
+    const conteneur = document.createElement('div');
+    conteneur.className = classeConteneur || 'jauge-batonnets mb-5';
+
+    // Borner le pourcentage entre 0 et 100
+    let pct = Number(pourcentage) || 0;
+    if (pct < 0) pct = 0;
+    if (pct > 100) pct = 100;
+
+    const nbActifs = Math.round((pct / 100) * nbBatonnets);
+
+    for (let i = 0; i < nbBatonnets; i++) {
+        const baton = document.createElement('span');
+        baton.className = 'jauge-batonnet';
+
+        if (i < nbActifs) {
+            baton.classList.add('jauge-batonnet-actif');
+
+            // Fondu progressif sur les 3 derniers bâtonnets actifs
+            const distanceFin = nbActifs - i;
+            if (distanceFin === 1) baton.style.opacity = '0.25';
+            else if (distanceFin === 2) baton.style.opacity = '0.50';
+            else if (distanceFin === 3) baton.style.opacity = '0.75';
+            else baton.style.opacity = '1';
+        }
+
+        conteneur.appendChild(baton);
+    }
+
+    return conteneur;
+}
+
+// Affiche les 3 grandes jauges de catégories + le Top 5 produits vendus
+function afficherCatalogueMetriques() {
     const produits = voir(KEYS.PRODUITS);
     const categories = voir(KEYS.CATEGORIES);
     const commandes = voir(KEYS.COMMANDES);
 
     // 1. KPI : Produits en rupture (stock === 0) et en alerte (stock <= seuilAlerte)
-    const nbRupture = produits.filter((p) => Number(p.stock) === 0).length;
-    const nbAlerte = produits.filter((p) => Number(p.stock) <= Number(p.seuilAlerte)).length;
+    let nbRupture = 0;
+    let nbAlerte = 0;
+    let stockTotal = 0;
+
+    for (let i = 0; i < produits.length; i++) {
+        const st = Number(produits[i].stock) || 0;
+        const seuil = Number(produits[i].seuilAlerte) || 0;
+        stockTotal += st;
+        if (st === 0) nbRupture++;
+        if (st <= seuil) nbAlerte++;
+    }
 
     const elRupture = document.getElementById('kpi-ahmed-rupture');
     const elAlerte = document.getElementById('kpi-ahmed-alerte');
     if (elRupture) elRupture.textContent = nbRupture;
     if (elAlerte) elAlerte.textContent = nbAlerte;
 
-    // 2. Graphique 1 : Stock par catégorie (Top 8 catégories par stock total)
+    // 2. Calculer le stock par catégorie et garder les 3 premières
     const stockParCat = {};
     for (let i = 0; i < produits.length; i++) {
         const catId = produits[i].categorieId;
         stockParCat[catId] = (stockParCat[catId] || 0) + (Number(produits[i].stock) || 0);
     }
 
-    const listeStockCat = Object.keys(stockParCat)
-        .map((catId) => {
-            const cat = categories.find((c) => String(c.id) === String(catId));
-            return { nom: cat ? cat.nom : 'Autre', total: stockParCat[catId] };
-        })
-        .sort((a, b) => b.total - a.total)
-        .slice(0, 8);
-
-    const canvasStock = document.getElementById('graphique-stock-categorie');
-    if (canvasStock && typeof Chart !== 'undefined') {
-        new Chart(canvasStock, {
-            type: 'bar',
-            data: {
-                labels: listeStockCat.map((item) => item.nom),
-                datasets: [{
-                    label: 'Unités en stock',
-                    data: listeStockCat.map((item) => item.total),
-                    backgroundColor: listeStockCat.map((_, idx) => idx === 0 ? '#BEF264' : '#10B981'),
-                    borderRadius: 6
-                }]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: { legend: { display: false } },
-                scales: {
-                    x: { ticks: { color: '#D1D5DB', font: { size: 11 } }, grid: { display: false } },
-                    y: { beginAtZero: true, ticks: { color: '#9CA3AF' }, grid: { color: 'rgba(255,255,255,0.08)' } }
-                }
+    const listeCat = [];
+    const clesCat = Object.keys(stockParCat);
+    for (let i = 0; i < clesCat.length; i++) {
+        const catId = clesCat[i];
+        let nomCat = 'Autre';
+        for (let c = 0; c < categories.length; c++) {
+            if (String(categories[c].id) === String(catId)) {
+                nomCat = categories[c].nom;
+                break;
             }
-        });
+        }
+        listeCat.push({ nom: nomCat, total: stockParCat[catId] });
     }
 
-    // 3. Graphique 2 : Top 5 produits les plus vendus (barres horizontales)
+    listeCat.sort(function (a, b) { return b.total - a.total; });
+    const top3Cat = listeCat.slice(0, 3);
+
+    const zoneJauges = document.getElementById('catalogue-jauges-categories');
+    if (zoneJauges) {
+        zoneJauges.innerHTML = '';
+
+        for (let i = 0; i < top3Cat.length; i++) {
+            const item = top3Cat[i];
+            const pourcentage = stockTotal > 0 ? Math.round((item.total / stockTotal) * 100) : 0;
+
+            const bloc = document.createElement('div');
+            bloc.className = 'bloc-jauge-segmentee';
+
+            // Échelle graduée 0 - 25 - 50 - 75 - 100
+            const echelle = document.createElement('div');
+            echelle.className = 'flex justify-between text-[10px] text-white/50 mb-2 font-mono';
+            echelle.innerHTML = '<span>0</span><span>25</span><span>50</span><span>75</span><span>100</span>';
+            bloc.appendChild(echelle);
+
+            // Barre de 20 bâtonnets
+            bloc.appendChild(creerJaugeSegmentee(pourcentage, 20, 'jauge-batonnets mb-5'));
+
+            // Grand chiffre clé fin
+            const chiffre = document.createElement('div');
+            chiffre.className = 'text-5xl font-light tracking-[-0.03em] text-[#F8F5EE] mb-2';
+            chiffre.textContent = pourcentage + '%';
+            bloc.appendChild(chiffre);
+
+            // Description propre dessous
+            const desc = document.createElement('div');
+            desc.className = 'text-xs leading-relaxed text-white/65';
+            desc.innerHTML =
+                '<p class="font-medium text-[#F8F5EE]">' + item.nom + '</p>' +
+                '<p>' + item.total + ' unités en stock • Catégorie #' + (i + 1) + ' du catalogue</p>';
+            bloc.appendChild(desc);
+
+            zoneJauges.appendChild(bloc);
+        }
+    }
+
+    // 3. Top 5 produits les plus vendus (avec mini-jauge de 15 bâtonnets)
     const ventesParProd = {};
     for (let i = 0; i < commandes.length; i++) {
         const statut = String(commandes[i].statut || '').toLowerCase();
@@ -1422,46 +1488,65 @@ function dessinerPartieAhmed() {
         }
     }
 
-    let top5 = Object.keys(ventesParProd)
-        .map((pId) => {
-            const prod = produits.find((p) => String(p.id) === String(pId));
-            return { nom: prod ? prod.nom : 'Produit #' + pId, valeur: ventesParProd[pId] };
-        })
-        .sort((a, b) => b.valeur - a.valeur)
-        .slice(0, 5);
+    const listeVentes = [];
+    const clesProd = Object.keys(ventesParProd);
+    for (let i = 0; i < clesProd.length; i++) {
+        const pId = clesProd[i];
+        let nomProd = 'Produit #' + pId;
+        for (let p = 0; p < produits.length; p++) {
+            if (String(produits[p].id) === String(pId)) {
+                nomProd = produits[p].nom;
+                break;
+            }
+        }
+        listeVentes.push({ nom: nomProd, valeur: ventesParProd[pId], unite: 'ventes' });
+    }
+
+    listeVentes.sort(function (a, b) { return b.valeur - a.valeur; });
+    let top5 = listeVentes.slice(0, 5);
 
     // Secours si aucune commande : afficher les 5 produits avec le plus de stock
     if (top5.length === 0) {
-        top5 = produits
-            .slice()
-            .sort((a, b) => Number(b.stock) - Number(a.stock))
-            .slice(0, 5)
-            .map((p) => ({ nom: p.nom, valeur: Number(p.stock) }));
+        const copieProd = produits.slice().sort(function (a, b) {
+            return Number(b.stock) - Number(a.stock);
+        });
+        for (let i = 0; i < copieProd.length && i < 5; i++) {
+            top5.push({ nom: copieProd[i].nom, valeur: Number(copieProd[i].stock), unite: 'en stock' });
+        }
     }
 
-    const canvasTop = document.getElementById('graphique-top-produits');
-    if (canvasTop && typeof Chart !== 'undefined') {
-        new Chart(canvasTop, {
-            type: 'bar',
-            data: {
-                labels: top5.map((item) => item.nom),
-                datasets: [{
-                    label: 'Quantité vendue',
-                    data: top5.map((item) => item.valeur),
-                    backgroundColor: top5.map((_, idx) => idx === 0 ? '#BEF264' : '#34D399'),
-                    borderRadius: 6
-                }]
-            },
-            options: {
-                indexAxis: 'y',
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: { legend: { display: false } },
-                scales: {
-                    x: { beginAtZero: true, ticks: { color: '#9CA3AF' }, grid: { color: 'rgba(255,255,255,0.08)' } },
-                    y: { ticks: { color: '#F8F5EE', font: { size: 11 } }, grid: { display: false } }
-                }
-            }
-        });
+    const zoneTop5 = document.getElementById('catalogue-top5-produits');
+    if (zoneTop5) {
+        zoneTop5.innerHTML = '';
+        const maxVal = top5.length > 0 && top5[0].valeur > 0 ? top5[0].valeur : 1;
+
+        for (let i = 0; i < top5.length; i++) {
+            const prod = top5[i];
+            const pct = Math.round((prod.valeur / maxVal) * 100);
+
+            const ligne = document.createElement('div');
+            ligne.className = 'grid grid-cols-12 items-center gap-3 text-xs';
+
+            const label = document.createElement('span');
+            label.className = 'col-span-5 sm:col-span-4 font-medium text-[#F8F5EE] truncate';
+            label.textContent = prod.nom;
+
+            const jaugeWrap = document.createElement('div');
+            jaugeWrap.className = 'col-span-4 sm:col-span-6';
+            jaugeWrap.appendChild(creerJaugeSegmentee(pct, 15, 'jauge-mini'));
+
+            const val = document.createElement('span');
+            val.className = 'col-span-3 sm:col-span-2 text-right font-light text-sm text-[#BEF264] tabular-nums';
+            val.textContent = prod.valeur + ' ' + prod.unite;
+
+            ligne.appendChild(label);
+            ligne.appendChild(jaugeWrap);
+            ligne.appendChild(val);
+            zoneTop5.appendChild(ligne);
+        }
     }
+}
+
+function dessinerPartieAhmed() {
+    afficherCatalogueMetriques();
 }

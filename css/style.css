@@ -1686,6 +1686,139 @@ dialog h2,
   color: #FCA5A5;
 }
 
+/* =====================================================================
+   COMPOSANTS PARTAGÉS macOS VERRE & CRÈME (toutes les pages)
+   ===================================================================== */
+.widget-macos {
+  background: rgba(248, 245, 238, 0.84);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 1rem;
+  box-shadow: 0 10px 30px rgba(13, 59, 46, 0.12);
+}
+
+.widget-macos-interne {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(19, 42, 19, 0.08);
+  border-radius: 0.875rem;
+  box-shadow: 0 2px 8px rgba(13, 59, 46, 0.06);
+}
+
+.btn-pilule {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1.1rem;
+  border-radius: 9999px;
+  background: #132A13;
+  color: #F8F5EE;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  border: 0;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.btn-pilule:hover {
+  background: #1B3D2F;
+}
+
+.btn-verre {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 9999px;
+  background: rgba(248, 245, 238, 0.85);
+  color: #0F2922;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.btn-verre:hover {
+  background: #F8F5EE;
+}
+
+.widget-macos .table-wrapper th {
+  background: rgba(19, 42, 19, 0.05);
+  color: #0F2922;
+  border-bottom-color: rgba(19, 42, 19, 0.10);
+}
+
+.widget-macos .table-wrapper td {
+  border-bottom-color: rgba(19, 42, 19, 0.10);
+  color: #0F2922;
+}
+
+.widget-macos .table-wrapper tbody tr:hover {
+  background: rgba(19, 42, 19, 0.05);
+}
+
+.modal-verre {
+  background: #F8F5EE;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 1rem;
+  box-shadow: 0 24px 60px rgba(13, 59, 46, 0.28);
+  color: #0F2922;
+}
+
+@media print {
+  .widget-macos,
+  .widget-macos-interne {
+    background: #FFFFFF !important;
+    border: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+  }
+}
+
+/* =====================================================================
+   JAUGES SEGMENTÉES (Catalogue & Stock - Style Suisse minimaliste)
+   ===================================================================== */
+.bloc-jauge-segmentee {
+  display: flex;
+  flex-direction: column;
+}
+
+.jauge-batonnets {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 40px;
+}
+
+.jauge-mini {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 18px;
+}
+
+.jauge-batonnet {
+  flex: 1;
+  height: 100%;
+  border-radius: 3px;
+  background-color: #E5E7EB;
+}
+
+.jauge-batonnet-actif {
+  background-color: #008060;
+}
+
+.section-sombre-halo .jauge-batonnet {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+.section-sombre-halo .jauge-batonnet-actif {
+  background-color: #34D399;
+}
+
 /* ---------- Rail porte-bons & 6 tickets suspendus — Résumé en direct (Anas) ---------- */
 @keyframes glisserRail {
   0% {
