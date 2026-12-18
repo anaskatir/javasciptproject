@@ -32,8 +32,15 @@
 
         <main class="main-content">
             <div class="page-header">
-                <h1 class="page-title">Commandes</h1>
-                <button id="btn-ajouter" class="btn btn-primary">Nouvelle commande</button>
+                <div>
+                    <h1 class="page-title">Commandes <span id="compteur" class="compteur"></span></h1>
+                    <p class="page-subtitle">Créez vos commandes avec plusieurs produits et un total calculé en direct.
+                    </p>
+                </div>
+                <div class="page-actions">
+                    <button type="button" id="bouton-csv" class="btn">Exporter CSV</button>
+                    <button id="btn-ajouter" class="btn btn-primary">+ Nouvelle commande</button>
+                </div>
             </div>
 
             <!-- Panneau : créer (ou modifier) une commande -->
@@ -44,11 +51,16 @@
                         <select id="clientId" aria-label="Client"></select>
                         <input id="date" type="date" aria-label="Date">
                     </div>
-                    <!-- Étape 6 : c'est ICI qu'on ajoutera les lignes de produits -->
-                    <p class="vide">Les produits de la commande seront ajoutés à l'étape suivante.</p>
+                    <!-- NOUVEAU (étape 6) : les lignes de produits. Le JavaScript y ajoute une ligne par produit -->
+                    <div id="lignes"></div>
+                    <button type="button" id="ajouter-ligne" class="btn">+ Ajouter un produit</button>
                 </div>
 
                 <div class="panneau-droit">
+                    <!-- NOUVEAU (étape 6) : le total, mis à jour en direct -->
+                    <div class="ligne-total"><span>Total :</span><strong id="total">0 DH</strong></div>
+                    <div id="alerte-stock" class="alerte" hidden><strong>Stock insuffisant</strong><span
+                            id="texte-alerte"></span></div>
                     <p id="erreur-commande" class="erreur"></p>
                     <label for="statut">Statut</label>
                     <select id="statut">
@@ -64,14 +76,26 @@
                 </div>
             </form>
 
+            <!-- NOUVEAU (étape 6) : le modèle d'UNE ligne produit. Le JavaScript en fait des copies. -->
+            <template id="modele-ligne">
+                <div class="ligne-produit">
+                    <select class="choix-produit"></select>
+                    <label>Qté : <input type="number" min="1" value="1" class="quantite"></label>
+                    <span>Prix : <strong class="prix-valeur">0 DH</strong></span>
+                    <button type="button" class="retirer" title="Retirer">✕</button>
+                </div>
+            </template>
+
             <!-- Le tableau : table.js remplit les en-têtes et les lignes -->
             <div class="card">
                 <div class="barre-outils">
-                    <div class="champ-recherche"><span>🔍</span><input id="recherche" type="search"
-                            placeholder="Rechercher"></div>
+                    <div class="groupe-filtre groupe-recherche">
+                        <label for="recherche">Recherche</label>
+                        <div class="champ-recherche"><span>🔍</span><input id="recherche" type="search"
+                                placeholder="Rechercher une commande..."></div>
+                    </div>
                     <div class="groupe-filtre"><label for="filtre0">Statut</label><select id="filtre0"></select></div>
                     <div class="groupe-filtre"><label for="filtre1">Client</label><select id="filtre1"></select></div>
-                    <button type="button" id="bouton-csv" class="btn">⬇ Exporter CSV</button>
                 </div>
 
                 <div class="table-wrapper">

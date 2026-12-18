@@ -32,18 +32,27 @@
 
         <main class="main-content">
             <div class="page-header">
-                <h1 class="page-title">Clients <span id="compteur" class="compteur"></span></h1>
-                <button id="btn-ajouter" class="btn btn-primary">Nouveau client</button>
+                <div>
+                    <h1 class="page-title">Clients <span id="compteur" class="compteur"></span></h1>
+                    <p class="page-subtitle">Gérez votre base clients : ajout, modification, consultation et
+                        suppression.</p>
+                </div>
+                <div class="page-actions">
+                    <button type="button" id="bouton-csv" class="btn">Exporter CSV</button>
+                    <button id="btn-ajouter" class="btn btn-primary">+ Nouveau client</button>
+                </div>
             </div>
 
             <!-- Le tableau : table.js remplit les en-têtes et les lignes -->
             <div class="card">
                 <div class="barre-outils">
-                    <div class="champ-recherche"><span>🔍</span><input id="recherche" type="search"
-                            placeholder="Rechercher"></div>
+                    <div class="groupe-filtre groupe-recherche">
+                        <label for="recherche">Recherche</label>
+                        <div class="champ-recherche"><span>🔍</span><input id="recherche" type="search"
+                                placeholder="Rechercher un client..."></div>
+                    </div>
                     <div class="groupe-filtre"><label for="filtre0">Ville</label><select id="filtre0"></select></div>
                     <div class="groupe-filtre"><label for="filtre1">Statut</label><select id="filtre1"></select></div>
-                    <button type="button" id="bouton-csv" class="btn">⬇ Exporter CSV</button>
                 </div>
 
                 <div class="table-wrapper">
