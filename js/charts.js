@@ -995,3 +995,362 @@ function initialiserTableauFactures() {
 
     return tableauFactures;
 }
+
+
+// ===== Rail porte-bons & 6 tickets suspendus (Résumé en direct) =====
+
+function genererTicketsResume() {
+    const piste = document.getElementById('liste-tickets-resume');
+    if (!piste) return;
+
+    const factures = voir(KEYS.FACTURES);
+    const commandes = voir(KEYS.COMMANDES);
+    const clients = voir(KEYS.CLIENTS);
+    const produits = voir(KEYS.PRODUITS);
+    const categories = voir(KEYS.CATEGORIES);
+    const utilisateurs = voir(KEYS.UTILISATEURS);
+
+    // 1. Calculs Chiffre d'affaires & Factures
+    let totalCA = 0;
+    let nbFacturesPayees = 0;
+    let nbFacturesAttente = 0;
+    for (let i = 0; i < factures.length; i++) {
+        const f = factures[i];
+        totalCA += Number(f.montantTTC) || 0;
+        if (f.statut === 'Payee' || f.statut === 'Payée') {
+            nbFacturesPayees++;
+        } else if (f.statut === 'En attente' || f.statut === 'En retard') {
+            nbFacturesAttente++;
+        }
+    }
+
+    // 2. Calculs Commandes + ventes par produit et par catégorie
+    let nbLivrees = 0;
+    let nbCmdAttente = 0;
+    let nbAnnulees = 0;
+    const ventesParProduit = {};
+    const ventesParCategorie = {};
+    let totalVentesCat = 0;
+
+    for (let i = 0; i < commandes.length; i++) {
+        const cmd = commandes[i];
+        if (cmd.statut === 'Livrée') nbLivrees++;
+        else if (cmd.statut === 'En attente') nbCmdAttente++;
+        else if (cmd.statut === 'Annulée') nbAnnulees++;
+
+        const lignes = cmd.lignes || [];
+        for (let j = 0; j < lignes.length; j++) {
+            const pid = Number(lignes[j].produitId);
+            const qte = Number(lignes[j].quantite) || 0;
+            const montant = qte * (Number(lignes[j].prixUnitaire) || 0);
+            ventesParProduit[pid] = (ventesParProduit[pid] || 0) + qte;
+
+            for (let p = 0; p < produits.length; p++) {
+                if (Number(produits[p].id) === pid) {
+                    const cid = produits[p].categorieId;
+                    ventesParCategorie[cid] = (ventesParCategorie[cid] || 0) + montant;
+                    totalVentesCat += montant;
+                    break;
+                }
+            }
+        }
+    }
+
+    // 3. Calculs Clients (actifs & inscrits en 2026)
+    let nbClientsActifs = 0;
+    let nbClients2026 = 0;
+    for (let i = 0; i < clients.length; i++) {
+        const st = String(clients[i].statut || '').toLowerCase();
+        if (st === 'actif') nbClientsActifs++;
+        if (clients[i].dateInscription && Number(clients[i].dateInscription.slice(0, 4)) === 2026) {
+            nbClients2026++;
+        }
+    }
+
+    // 4. Calculs Catalogue (stock faible) & Top article
+    let nbStockFaible = 0;
+    let topArticleNom = 'Aucun';
+    let topArticleQte = 0;
+    for (let i = 0; i < produits.length; i++) {
+        if (Number(produits[i].stock) <= Number(produits[i].seuilAlerte)) {
+            nbStockFaible++;
+        }
+        const qte = ventesParProduit[Number(produits[i].id)] || 0;
+        if (qte > topArticleQte) {
+            topArticleQte = qte;
+            topArticleNom = produits[i].nom;
+        }
+    }
+
+    // 5. Meilleure catégorie
+    let topCatNom = 'Aucune';
+    let topCatMontant = 0;
+    for (let i = 0; i < categories.length; i++) {
+        const montantCat = ventesParCategorie[categories[i].id] || 0;
+        if (montantCat > topCatMontant) {
+            topCatMontant = montantCat;
+            topCatNom = categories[i].nom;
+        }
+    }
+    const topCatPct = totalVentesCat > 0 ? Math.round((topCatMontant / totalVentesCat) * 100) : 0;
+
+    // 6. Session active
+    let nomConnecte = 'Administrateur';
+    let roleConnecte = 'Admin';
+    if (typeof getsession === 'function') {
+        const session = getsession();
+        if (session && session.nom) nomConnecte = session.nom;
+        if (session && session.role) roleConnecte = session.role;
+    }
+
+    // Préparer les 6 tickets dans l'ordre du rail
+    const tickets = [
+        {
+            bon: 'BON #01',
+            titre: "CHIFFRE D'AFFAIRES",
+            pastille: '#008060',
+            kpi: formatMAD(totalCA),
+            lignes: [
+                { lib: 'Total factures', val: factures.length },
+                { lib: 'Payées', val: nbFacturesPayees },
+                { lib: 'En attente / retard', val: nbFacturesAttente }
+            ],
+            note: '✓ Facturation à jour',
+            lien: 'pages/factures.html'
+        },
+        {
+            bon: 'BON #02',
+            titre: 'COMMANDES',
+            pastille: '#84CC16',
+            kpi: commandes.length + ' CMD',
+            lignes: [
+                { lib: 'Livrées', val: nbLivrees },
+                { lib: 'En attente', val: nbCmdAttente },
+                { lib: 'Annulées', val: nbAnnulees }
+            ],
+            note: '✓ Suivi en direct',
+            lien: 'pages/commandes.html'
+        },
+        {
+            bon: 'BON #03',
+            titre: 'CLIENTS',
+            pastille: '#10B981',
+            kpi: clients.length + ' clients',
+            lignes: [
+                { lib: 'Actifs', val: nbClientsActifs },
+                { lib: 'Inscrits en 2026', val: nbClients2026 }
+            ],
+            note: '✓ Base active',
+            lien: 'pages/clients.html'
+        },
+        {
+            bon: 'BON #04',
+            titre: 'CATALOGUE',
+            pastille: '#E06D53',
+            kpi: produits.length + ' produits',
+            lignes: [
+                { lib: 'Catégories', val: categories.length },
+                { lib: 'Stock faible', val: nbStockFaible }
+            ],
+            note: nbStockFaible > 0 ? '⚠ Stock à surveiller' : '✓ Stock sain',
+            lien: 'pages/produits.html'
+        },
+        {
+            bon: 'BON #05',
+            titre: 'TOP PERFORMANCE',
+            pastille: '#84CC16',
+            kpi: topCatPct + '% ventes',
+            lignes: [
+                { lib: 'Catégorie', val: topCatNom },
+                { lib: 'Top article', val: topArticleNom }
+            ],
+            note: '★ Meilleure vente',
+            lien: 'pages/categories.html'
+        },
+        {
+            bon: 'BON #06',
+            titre: 'ÉQUIPE & SESSION',
+            pastille: '#0D9488',
+            kpi: utilisateurs.length + ' comptes',
+            lignes: [
+                { lib: 'Connecté', val: nomConnecte },
+                { lib: 'Rôle', val: roleConnecte }
+            ],
+            note: '✓ Session active',
+            lien: 'pages/utilisateurs.html'
+        }
+    ];
+
+    piste.innerHTML = '';
+
+    for (let i = 0; i < tickets.length; i++) {
+        const t = tickets[i];
+        const delai = ((i + 1) * 0.06).toFixed(2) + 's';
+
+        let htmlLignes = '';
+        for (let j = 0; j < t.lignes.length; j++) {
+            htmlLignes +=
+                '<div class="flex items-center justify-between gap-2 text-xs text-[#4A635B]">' +
+                    '<span class="shrink-0">' + t.lignes[j].lib + '</span>' +
+                    '<strong class="text-[#0F2922] font-semibold truncate text-right" title="' + t.lignes[j].val + '">' + t.lignes[j].val + '</strong>' +
+                '</div>';
+        }
+
+        const enveloppe = document.createElement('div');
+        enveloppe.className = 'ticket-suspendu';
+        enveloppe.style.animationDelay = delai;
+
+        enveloppe.innerHTML =
+            '<div class="pince-ticket" aria-hidden="true"></div>' +
+            '<a href="' + t.lien + '" class="ticket-resume">' +
+                '<div>' +
+                    '<div class="flex items-center justify-between gap-2">' +
+                        '<span class="font-mono text-[10px] font-semibold text-[#4A635B]">' + t.bon + '</span>' +
+                        '<span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: ' + t.pastille + ';"></span>' +
+                    '</div>' +
+                    '<h3 class="text-[11px] font-bold uppercase tracking-wider text-[#132A13] mt-1">' + t.titre + '</h3>' +
+                    '<div class="border-t border-dashed border-[#132A13]/25 my-3"></div>' +
+                    '<p class="text-2xl font-bold text-[#0F2922] leading-tight mb-3 truncate" title="' + t.kpi + '">' + t.kpi + '</p>' +
+                    '<div class="space-y-1.5">' + htmlLignes + '</div>' +
+                '</div>' +
+                '<div class="pt-3 mt-4 border-t border-dashed border-[#132A13]/20 flex items-center justify-between">' +
+                    '<span class="font-manuscrite text-base font-bold text-[#008060]">' + t.note + '</span>' +
+                    '<span class="text-[11px] font-semibold text-[#132A13]">Ouvrir →</span>' +
+                '</div>' +
+            '</a>';
+
+        piste.appendChild(enveloppe);
+    }
+}
+
+function mettreAJourScrollRail() {
+    const pisteScroll = document.getElementById('piste-scroll-rail');
+    const btnGauche = document.getElementById('btn-rail-gauche');
+    const btnDroite = document.getElementById('btn-rail-droite');
+    const zoneIndicateur = document.getElementById('zone-indicateur-rail');
+    const curseur = document.getElementById('rail-curseur');
+
+    if (!pisteScroll) return;
+
+    const maxScroll = pisteScroll.scrollWidth - pisteScroll.clientWidth;
+
+    if (maxScroll <= 2) {
+        if (btnGauche) btnGauche.classList.add('hidden');
+        if (btnDroite) btnDroite.classList.add('hidden');
+        if (zoneIndicateur) zoneIndicateur.classList.add('hidden');
+        return;
+    }
+
+    if (btnGauche) {
+        btnGauche.classList.remove('hidden');
+        if (pisteScroll.scrollLeft <= 2) btnGauche.classList.add('inactif');
+        else btnGauche.classList.remove('inactif');
+    }
+
+    if (btnDroite) {
+        btnDroite.classList.remove('hidden');
+        if (pisteScroll.scrollLeft >= maxScroll - 2) btnDroite.classList.add('inactif');
+        else btnDroite.classList.remove('inactif');
+    }
+
+    if (zoneIndicateur) zoneIndicateur.classList.remove('hidden');
+
+    if (curseur) {
+        const pctLargeur = Math.max(25, Math.round((pisteScroll.clientWidth / pisteScroll.scrollWidth) * 100));
+        const largeurPx = (140 * pctLargeur) / 100;
+        const ratio = pisteScroll.scrollLeft / maxScroll;
+        const decalagePx = Math.round(ratio * (140 - largeurPx));
+        curseur.style.width = pctLargeur + '%';
+        curseur.style.transform = 'translateX(' + decalagePx + 'px)';
+    }
+}
+
+function ouvrirRailResume() {
+    const overlay = document.getElementById('overlay-rail-resume');
+    const railConteneur = document.getElementById('rail-conteneur');
+    const pisteScroll = document.getElementById('piste-scroll-rail');
+    const elDate = document.getElementById('rail-date-jour');
+    if (!overlay) return;
+
+    if (elDate) {
+        const opts = { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' };
+        elDate.textContent = new Date().toLocaleDateString('fr-FR', opts);
+    }
+
+    genererTicketsResume();
+
+    // Relancer proprement l'animation de glissement du rail à chaque ouverture
+    if (railConteneur) {
+        railConteneur.classList.remove('rail-bloc-anime');
+        void railConteneur.offsetWidth;
+        railConteneur.classList.add('rail-bloc-anime');
+    }
+
+    overlay.classList.remove('hidden');
+
+    if (pisteScroll) {
+        pisteScroll.scrollLeft = 0;
+    }
+    setTimeout(mettreAJourScrollRail, 60);
+}
+
+function fermerRailResume() {
+    const overlay = document.getElementById('overlay-rail-resume');
+    if (!overlay) return;
+    overlay.classList.add('hidden');
+}
+
+function initialiserRailResume() {
+    const overlay = document.getElementById('overlay-rail-resume');
+    const btnOuvrir = document.getElementById('btn-ouvrir-resume');
+    const btnFermer = document.getElementById('btn-fermer-rail');
+    const pisteScroll = document.getElementById('piste-scroll-rail');
+    const btnGauche = document.getElementById('btn-rail-gauche');
+    const btnDroite = document.getElementById('btn-rail-droite');
+
+    if (btnOuvrir) btnOuvrir.onclick = ouvrirRailResume;
+    if (btnFermer) btnFermer.onclick = fermerRailResume;
+
+    if (btnGauche && pisteScroll) {
+        btnGauche.onclick = function () {
+            pisteScroll.scrollBy({ left: -260, behavior: 'smooth' });
+        };
+    }
+
+    if (btnDroite && pisteScroll) {
+        btnDroite.onclick = function () {
+            pisteScroll.scrollBy({ left: 260, behavior: 'smooth' });
+        };
+    }
+
+    if (pisteScroll) {
+        pisteScroll.onscroll = mettreAJourScrollRail;
+        pisteScroll.onwheel = function (event) {
+            if (pisteScroll.scrollWidth > pisteScroll.clientWidth && event.deltaY !== 0) {
+                event.preventDefault();
+                pisteScroll.scrollLeft += event.deltaY;
+            }
+        };
+    }
+
+    if (overlay) {
+        overlay.onclick = function (event) {
+            if (
+                !event.target.closest('.ticket-suspendu') &&
+                !event.target.closest('.rail-aluminium') &&
+                !event.target.closest('.btn-scroll-rail') &&
+                !event.target.closest('.indicateur-rail-piste')
+            ) {
+                fermerRailResume();
+            }
+        };
+    }
+
+    window.addEventListener('resize', mettreAJourScrollRail);
+
+    document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') {
+            fermerRailResume();
+        }
+    });
+}
