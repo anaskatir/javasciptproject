@@ -235,11 +235,24 @@ let indexArticleActif = 0;
 let categorieArticleActive = 'tous';
 
 const IMAGES_TOP_ARTICLES = {
+    1: 'assets/images/produits/dell-latitude-5540.png',
+    2: 'assets/images/produits/hp-elitebook-840-g10.png',
+    3: 'assets/images/produits/lenovo-thinkpad-t14-gen4.png',
+    4: 'assets/images/produits/apple-macbook-air-m3.png',
     5: 'assets/images/produits/asus-expertbook-b5.png',
-    29: 'assets/images/produits/intel-core-i7-14700k.png',
-    36: 'assets/images/produits/noctua-nh-d15.png',
+    6: 'assets/images/produits/hp-prodesk-400-g9.png',
+    7: 'assets/images/produits/dell-optiplex-7010.png',
+    8: 'assets/images/produits/lenovo-thinkcentre-neo-50s.png',
+    9: 'assets/images/produits/dell-ultrasharp-27.png',
+    10: 'assets/images/produits/lg-ultrawide-34.png',
+    11: 'assets/images/produits/samsung-viewfinity-s6.png',
+    12: 'assets/images/produits/hp-e24-g5.png',
     23: 'assets/images/produits/lacie-rugged-mini-4to.png',
-    24: 'assets/images/produits/crucial-16go-ddr5.png'
+    24: 'assets/images/produits/crucial-16go-ddr5.png',
+    25: 'assets/images/produits/corsair-vengeance-32go-ddr5.png',
+    26: 'assets/images/produits/kingston-fury-16go-ddr4.png',
+    29: 'assets/images/produits/intel-core-i7-14700k.png',
+    36: 'assets/images/produits/noctua-nh-d15.png'
 };
 
 const IMAGE_SECOURS_ARTICLE = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='18' fill='%23EAE4D3'/%3E%3Cpath d='M60 26L28 43v34l32 17 32-17V43L60 26z' fill='none' stroke='%230D3B2E' stroke-width='5' stroke-linejoin='round'/%3E%3Cpath d='M28 43l32 17 32-17M60 60v34' fill='none' stroke='%23008060' stroke-width='5' stroke-linejoin='round'/%3E%3C/svg%3E";

@@ -175,7 +175,7 @@
   <div class="relative z-10 w-full max-w-[1440px] mx-auto p-4 md:p-6 lg:py-8 lg:pr-8 lg:pl-[96px] space-y-6">
 
       <!-- B. BARRE SUPÉRIEURE (HEADER EN VERRE CRÈME) -->
-      <header class="carte-verre rounded-2xl px-5 py-4 flex flex-wrap items-center justify-between gap-4 relative z-30">
+      <header class="carte-verre rounded-2xl px-5 py-4 flex flex-wrap items-center justify-between gap-4 relative z-30 section-reveal">
         <div class="flex items-center gap-3">
           <!-- Bouton menu mobile tactile -->
           <button
@@ -191,7 +191,7 @@
 
           <div>
             <h1 class="text-2xl font-bold text-[#0F2922]">
-              Bonjour, <span id="hero-nom">Administrateur</span>
+              <span class="texte-anime-char">Bonjour,</span> <span id="hero-nom">Administrateur</span>
             </h1>
             <p id="date-du-jour" class="text-sm text-[#4A635B] capitalize">
               Bienvenue sur votre tableau de bord de gestion
@@ -267,12 +267,12 @@
       </header>
 
       <!-- ==================== B2. VITRINE PODIUM "TOP ARTICLES" ==================== -->
-      <section class="vitrine-podium p-6 md:p-8 relative overflow-hidden">
+      <section class="vitrine-podium p-6 md:p-8 relative overflow-hidden section-reveal">
         <!-- Barre supérieure : Titre éditorial + Filtres pilules -->
         <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
           <div class="flex items-baseline gap-2 leading-none">
             <span class="font-script text-3xl text-[#EAE4D3]">Top</span>
-            <h2 class="font-condense text-3xl tracking-wider uppercase text-white">ARTICLES</h2>
+            <h2 class="font-condense text-3xl tracking-wider uppercase text-white texte-anime-char">ARTICLES</h2>
           </div>
 
           <div id="filtres-top-articles" class="flex flex-wrap items-center gap-2"></div>
@@ -303,7 +303,7 @@
       </section>
 
       <!-- ==================== C1. 4 CARTES KPI "BOARDING PASS CRÈME" ==================== -->
-      <section class="grid grid-cols-1 md:grid-cols-2 2xl:grid-cols-4 gap-6">
+      <section class="grid grid-cols-1 md:grid-cols-2 2xl:grid-cols-4 gap-6 section-reveal">
 
         <!-- Carte 1 : Chiffre d'affaires -->
         <article class="carte-boarding">
@@ -312,7 +312,7 @@
             <div class="bg-[#132A13] text-[#F8F5EE] px-5 py-3 flex items-center justify-between gap-2">
               <div class="flex items-baseline gap-1.5 leading-none">
                 <span class="font-script text-2xl text-[#EAE4D3]">Chiffre d'</span>
-                <span class="font-condense text-2xl tracking-wider uppercase">AFFAIRES</span>
+                <span class="font-condense text-2xl tracking-wider uppercase texte-anime-char">AFFAIRES</span>
               </div>
               <span class="border border-white/40 rounded-md px-2.5 py-0.5 text-[10px] tracking-wider uppercase whitespace-nowrap">
                 KPI NO. 01 • LIVE
@@ -363,7 +363,7 @@
             <div class="bg-[#132A13] text-[#F8F5EE] px-5 py-3 flex items-center justify-between gap-2">
               <div class="flex items-baseline gap-1.5 leading-none">
                 <span class="font-script text-2xl text-[#EAE4D3]">Suivi des</span>
-                <span class="font-condense text-2xl tracking-wider uppercase">COMMANDES</span>
+                <span class="font-condense text-2xl tracking-wider uppercase texte-anime-char">COMMANDES</span>
               </div>
               <span class="border border-white/40 rounded-md px-2.5 py-0.5 text-[10px] tracking-wider uppercase whitespace-nowrap">
                 KPI NO. 02 • LIVE
@@ -410,7 +410,7 @@
             <div class="bg-[#132A13] text-[#F8F5EE] px-5 py-3 flex items-center justify-between gap-2">
               <div class="flex items-baseline gap-1.5 leading-none">
                 <span class="font-script text-2xl text-[#EAE4D3]">Base</span>
-                <span class="font-condense text-2xl tracking-wider uppercase">CLIENTS</span>
+                <span class="font-condense text-2xl tracking-wider uppercase texte-anime-char">CLIENTS</span>
               </div>
               <span class="border border-white/40 rounded-md px-2.5 py-0.5 text-[10px] tracking-wider uppercase whitespace-nowrap">
                 KPI NO. 03 • LIVE
@@ -457,7 +457,7 @@
             <div class="bg-[#132A13] text-[#F8F5EE] px-5 py-3 flex items-center justify-between gap-2">
               <div class="flex items-baseline gap-1.5 leading-none">
                 <span class="font-script text-2xl text-[#EAE4D3]">État du</span>
-                <span class="font-condense text-2xl tracking-wider uppercase">STOCK</span>
+                <span class="font-condense text-2xl tracking-wider uppercase texte-anime-char">STOCK</span>
               </div>
               <span class="border border-white/40 rounded-md px-2.5 py-0.5 text-[10px] tracking-wider uppercase whitespace-nowrap">
                 KPI NO. 04 • LIVE
@@ -507,7 +507,7 @@
         <div class="xl:col-span-8 space-y-6">
 
           <!-- Section Commandes par statut (Boîte métallique ouverte + 5 Polaroids + Note scotchée) -->
-          <section aria-label="Commandes par statut" class="py-1">
+          <section aria-label="Commandes par statut" class="py-1 section-reveal">
             <div class="boite-metal-statuts">
               <!-- Compartiment du haut (3 Polaroids : Livrée, Validée, Expédiée) -->
               <div id="compartiment-haut" class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-center"></div>
@@ -517,7 +517,7 @@
                 <div id="compartiment-bas-cartes" class="sm:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-4 items-center"></div>
 
                 <aside class="note-scotchee flex flex-col justify-between text-left">
-                  <p class="font-manuscrite text-2xl font-bold leading-tight text-[#0F2922]">Commandes par statut</p>
+                  <p class="font-manuscrite text-2xl font-bold leading-tight text-[#0F2922] texte-anime-char">Commandes par statut</p>
                   <p class="font-manuscrite text-xl text-[#132A13] mt-2">— <strong id="statuts-total">0</strong> totales</p>
                   <a href="pages/commandes.html" class="font-manuscrite text-lg font-semibold text-[#008060] hover:underline mt-3 inline-block">• Détails →</a>
                 </aside>
@@ -526,10 +526,10 @@
           </section>
 
           <!-- Ligne 2 bis : Carrousel Coverflow Ventes par catégorie (Anas) -->
-          <section class="section-sombre-halo rounded-2xl p-6">
+          <section class="section-sombre-halo rounded-2xl p-6 section-reveal">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
               <div>
-                <h2 class="text-sm font-semibold text-white">Ventes par catégorie</h2>
+                <h2 class="text-sm font-semibold text-white texte-anime-char">Ventes par catégorie</h2>
                 <p class="text-xs text-white/60">Rotation automatique — survolez pour mettre en pause ou cliquez sur une carte</p>
               </div>
 
@@ -562,11 +562,11 @@
           </section>
 
           <!-- Graphique Nouveaux clients par mois (Fond sombre à halos lumineux) -->
-          <section class="section-sombre-halo rounded-2xl p-6 md:p-8">
+          <section class="section-sombre-halo rounded-2xl p-6 md:p-8 section-reveal">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
               <h2 class="font-serif-editorial text-xl md:text-2xl font-bold leading-snug">
                 <span id="total-clients-annee" class="text-[#BEF264]">0 nouveaux clients</span>
-                <span class="text-white"> enregistrés cette année</span>
+                <span class="text-white texte-anime-char"> enregistrés cette année</span>
               </h2>
               <a href="pages/clients.html" class="text-sm font-medium text-[#BEF264] hover:underline shrink-0">Clients →</a>
             </div>
@@ -576,11 +576,11 @@
           </section>
 
           <!-- Ligne 3 : Bloc Tableau "Activité récente" branché sur table.js -->
-          <section id="section-tableau" class="section-sombre-halo rounded-2xl p-6">
+          <section id="section-tableau" class="section-sombre-halo rounded-2xl p-6 section-reveal">
             <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
               <div>
                 <h2 class="text-lg font-semibold text-[#F8F5EE]">
-                  Activité récente — Factures <span id="compteur" class="text-sm font-normal text-[#BEF264]"></span>
+                  <span class="texte-anime-char">Activité récente — Factures</span> <span id="compteur" class="text-sm font-normal text-[#BEF264]"></span>
                 </h2>
                 <p class="text-xs text-white/60">Recherche, filtres combinables, tri et export CSV</p>
               </div>
@@ -642,9 +642,9 @@
         <aside class="xl:col-span-4 space-y-6">
 
           <!-- Carte synthèse Montant impayé -->
-          <div class="carte-emeraude-sombre rounded-2xl p-5 flex items-center justify-between">
+          <div class="carte-emeraude-sombre rounded-2xl p-5 flex items-center justify-between section-reveal">
             <div>
-              <p class="text-xs font-medium text-[#EAE4D3]/75">Montant total impayé</p>
+              <p class="text-xs font-medium text-[#EAE4D3]/75 texte-anime-char">Montant total impayé</p>
               <p id="kpi-revenus-attente" class="text-2xl font-bold text-[#F8F5EE] mt-1">0 MAD</p>
             </div>
             <a href="pages/factures.html" class="bg-[#F8F5EE]/15 hover:bg-[#F8F5EE]/25 text-[#84CC16] text-xs font-semibold rounded-full px-3 py-1.5 transition">
@@ -653,8 +653,8 @@
           </div>
 
           <!-- Carte Actions rapides -->
-          <div class="section-sombre-halo rounded-2xl p-5 space-y-4">
-            <h2 class="text-sm font-semibold text-[#F8F5EE]">Actions rapides</h2>
+          <div class="section-sombre-halo rounded-2xl p-5 space-y-4 section-reveal">
+            <h2 class="text-sm font-semibold text-[#F8F5EE] texte-anime-char">Actions rapides</h2>
 
             <!-- 4 raccourcis ronds avec icônes -->
             <div class="grid grid-cols-4 gap-2 text-center">
@@ -713,10 +713,10 @@
         </aside>
 
         <!-- 3. APERÇU MENSUEL ÉDITORIAL PLEINE LARGEUR (xl:col-span-12) -->
-        <section class="xl:col-span-12 section-sombre-halo rounded-2xl p-6 md:p-8">
+        <section class="xl:col-span-12 section-sombre-halo rounded-2xl p-6 md:p-8 section-reveal">
           <!-- Micro-en-tête -->
           <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
-            <h2 class="text-xs font-bold uppercase tracking-widest text-[#BEF264]">APERÇU MENSUEL</h2>
+            <h2 class="text-xs font-bold uppercase tracking-widest text-[#BEF264] texte-anime-char">APERÇU MENSUEL</h2>
             <select
               id="filtre-periode-revenus"
               aria-label="Période des revenus"
@@ -739,7 +739,7 @@
               </svg>
 
               <h3 class="text-3xl md:text-4xl leading-tight tracking-tight">
-                <span class="font-bold text-[#F8F5EE]">Suivez vos ventes</span>
+                <span class="font-bold text-[#F8F5EE] texte-anime-char">Suivez vos ventes</span>
                 <span class="font-light text-white/65"> mois par mois cette année</span>
               </h3>
 
@@ -760,11 +760,11 @@
         </section>
 
         <!-- 4. ANALYSE CATALOGUE & STOCK — STYLE JAUGES SEGMENTÉES (xl:col-span-12) -->
-        <section class="xl:col-span-12 section-sombre-halo rounded-2xl p-6 md:p-8">
+        <section class="xl:col-span-12 section-sombre-halo rounded-2xl p-6 md:p-8 section-reveal">
           <!-- En-tête épuré -->
           <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
             <div>
-              <h2 class="text-2xl font-normal tracking-[-0.02em] text-[#F8F5EE]">Catalogue &amp; Stock</h2>
+              <h2 class="text-2xl font-normal tracking-[-0.02em] text-[#F8F5EE] texte-anime-char">Catalogue &amp; Stock</h2>
             </div>
             <div class="flex flex-wrap items-center gap-2">
               <span class="inline-flex items-center gap-1.5 rounded-full bg-[#E06D53]/20 border border-[#E06D53]/40 px-3 py-1 text-xs font-medium text-[#FCA5A5]">
@@ -785,7 +785,7 @@
           <!-- Rangée 2 : Top 5 produits vendus avec mini-jauges segmentées -->
           <div class="border-t border-white/10 pt-6 mt-8">
             <div class="mb-4">
-              <h3 class="text-sm font-medium text-[#F8F5EE]">Top 5 produits vendus</h3>
+              <h3 class="text-sm font-medium text-[#F8F5EE] texte-anime-char">Top 5 produits vendus</h3>
             </div>
             <div id="catalogue-top5-produits" class="space-y-3"></div>
           </div>
@@ -876,6 +876,7 @@
   <script src="js/auth.js"></script>
   <script src="js/table.js"></script>
   <script src="js/charts.js"></script>
+  <script src="js/animations.js"></script>
   <script>
     // 1. Afficher la date du jour en français
     const optionsDate = { weekday: "long", day: "numeric", month: "long", year: "numeric" };
@@ -944,6 +945,7 @@
       initialiserNotifications();
       initialiserTableauFactures();
       initialiserRailResume();
+      activerAnimationsScroll();
     });
   </script>
 </body>
