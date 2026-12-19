@@ -159,13 +159,19 @@ a {
   cursor: pointer;
 }
 
-.btn-primary {
+.btn-primary,
+button.btn-primary,
+button[type="button"].btn-primary,
+button[type="submit"].btn-primary {
   background-color: var(--accent);
   border-color: var(--accent);
   color: #FFFFFF;
 }
 
-.btn-primary:hover {
+.btn-primary:hover,
+button.btn-primary:hover,
+button[type="button"].btn-primary:hover,
+button[type="submit"].btn-primary:hover {
   background-color: var(--accent-hover);
 }
 
@@ -678,28 +684,35 @@ dialog h2,
 }
 
 .btn-voir,
+button.btn-voir,
 .btn-modifier,
-.btn-supprimer {
+button.btn-modifier,
+.btn-supprimer,
+button.btn-supprimer {
   padding: 4px 10px;
   border-radius: 6px;
   border: 1px solid var(--border-color);
-  background: var(--bg-surface);
+  background-color: var(--bg-surface);
   color: var(--text-primary);
   font-size: 12px;
   cursor: pointer;
 }
 
 .btn-voir:hover,
-.btn-modifier:hover {
-  background: var(--bg-app);
+button.btn-voir:hover,
+.btn-modifier:hover,
+button.btn-modifier:hover {
+  background-color: var(--bg-app);
 }
 
-.btn-supprimer {
+.btn-supprimer,
+button.btn-supprimer {
   color: var(--danger);
 }
 
-.btn-supprimer:hover {
-  background: #FEE2E2;
+.btn-supprimer:hover,
+button.btn-supprimer:hover {
+  background-color: #FEE2E2;
 }
 
 /* Menu : le lien de la page ouverte est en vert (Tableau de bord, Clients, Commandes...) */
@@ -1685,8 +1698,162 @@ dialog h2,
   background: rgba(248, 113, 113, 0.18);
   color: #FCA5A5;
 <<<<<<< HEAD
+<<<<<<< HEAD
 }
 =======
+=======
+}
+
+/* =====================================================================
+   COMPOSANTS PARTAGÉS macOS VERRE & CRÈME (toutes les pages)
+   ===================================================================== */
+.widget-macos {
+  background: rgba(248, 245, 238, 0.84);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 1rem;
+  box-shadow: 0 10px 30px rgba(13, 59, 46, 0.12);
+}
+
+.widget-macos-interne {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(19, 42, 19, 0.08);
+  border-radius: 0.875rem;
+  box-shadow: 0 2px 8px rgba(13, 59, 46, 0.06);
+}
+
+.btn-pilule,
+button.btn-pilule,
+button[type="button"].btn-pilule,
+button[type="submit"].btn-pilule,
+a.btn-pilule {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1.1rem;
+  border-radius: 9999px;
+  background-color: #008060;
+  color: #FFFFFF;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  border: 0;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 128, 96, 0.25);
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.btn-pilule:hover,
+button.btn-pilule:hover,
+button[type="button"].btn-pilule:hover,
+button[type="submit"].btn-pilule:hover,
+a.btn-pilule:hover {
+  background-color: #006E52;
+}
+
+.btn-verre,
+button.btn-verre,
+button[type="button"].btn-verre,
+button[type="submit"].btn-verre,
+a.btn-verre {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 9999px;
+  background-color: rgba(248, 245, 238, 0.92);
+  color: #0F2922;
+  border: 1px solid rgba(19, 42, 19, 0.16);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-verre:hover,
+button.btn-verre:hover,
+button[type="button"].btn-verre:hover,
+button[type="submit"].btn-verre:hover,
+a.btn-verre:hover {
+  background-color: #FFFFFF;
+  border-color: rgba(0, 128, 96, 0.35);
+}
+
+.widget-macos .table-wrapper th {
+  background: rgba(19, 42, 19, 0.05);
+  color: #0F2922;
+  border-bottom-color: rgba(19, 42, 19, 0.10);
+}
+
+.widget-macos .table-wrapper td {
+  border-bottom-color: rgba(19, 42, 19, 0.10);
+  color: #0F2922;
+}
+
+.widget-macos .table-wrapper tbody tr:hover {
+  background: rgba(19, 42, 19, 0.05);
+}
+
+.modal-verre {
+  background: #F8F5EE;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 1rem;
+  box-shadow: 0 24px 60px rgba(13, 59, 46, 0.28);
+  color: #0F2922;
+}
+
+@media print {
+  .widget-macos,
+  .widget-macos-interne {
+    background: #FFFFFF !important;
+    border: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+  }
+}
+
+/* =====================================================================
+   JAUGES SEGMENTÉES (Catalogue & Stock - Style Suisse minimaliste)
+   ===================================================================== */
+.bloc-jauge-segmentee {
+  display: flex;
+  flex-direction: column;
+}
+
+.jauge-batonnets {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 40px;
+}
+
+.jauge-mini {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 18px;
+}
+
+.jauge-batonnet {
+  flex: 1;
+  height: 100%;
+  border-radius: 3px;
+  background-color: #E5E7EB;
+}
+
+.jauge-batonnet-actif {
+  background-color: #008060;
+}
+
+.section-sombre-halo .jauge-batonnet {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+.section-sombre-halo .jauge-batonnet-actif {
+  background-color: #34D399;
+>>>>>>> 48a4aa68217759e712d0b03873bd00ab5ac2ef27
 }
 
 /* ---------- Rail porte-bons & 6 tickets suspendus — Résumé en direct (Anas) ---------- */
@@ -1823,11 +1990,13 @@ dialog h2,
 }
 
 /* Boutons flottants gauche / droite */
-.btn-scroll-rail {
+.btn-scroll-rail,
+button.btn-scroll-rail,
+button[type="button"].btn-scroll-rail {
   width: 42px;
   height: 42px;
   border-radius: 9999px;
-  background: rgba(11, 34, 25, 0.88);
+  background-color: rgba(11, 34, 25, 0.88);
   color: #F8F5EE;
   border: 1px solid rgba(255, 255, 255, 0.25);
   backdrop-filter: blur(10px);
@@ -1842,8 +2011,10 @@ dialog h2,
   transition: all 0.2s ease;
 }
 
-.btn-scroll-rail:hover {
-  background: #BEF264;
+.btn-scroll-rail:hover,
+button.btn-scroll-rail:hover,
+button[type="button"].btn-scroll-rail:hover {
+  background-color: #BEF264;
   color: #071611;
   border-color: #BEF264;
   transform: scale(1.08);
@@ -1871,4 +2042,65 @@ dialog h2,
   background: #BEF264;
   transition: transform 0.15s ease, width 0.2s ease;
 }
+<<<<<<< HEAD
 >>>>>>> 368f8d91a89cdb7fa6d684a52e26de5e885d2e69
+=======
+
+/* =====================================================================
+   ANIMATIONS AU SCROLL & TITRES CARACTÈRE PAR CARACTÈRE (Anas)
+   ===================================================================== */
+
+/* Apparition douce des sections du dashboard au scroll */
+.section-reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.65s ease-out, transform 0.65s ease-out;
+}
+
+.section-reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Mot enveloppé pour empêcher qu'un mot ne soit coupé au milieu sur mobile */
+.mot-anime {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+/* Effet lettre par lettre façon TextEffect per="char" preset="fade" */
+.char-fade {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(8px);
+  filter: blur(4px);
+  transition: opacity 0.4s ease, transform 0.4s ease, filter 0.4s ease;
+}
+
+.section-reveal.visible .char-fade {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+
+/* Accessibilité : respecter la préférence de réduction des animations */
+@media (prefers-reduced-motion: reduce) {
+  .section-reveal,
+  .char-fade {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
+  }
+}
+
+/* Impression : toujours rendre visibles toutes les sections */
+@media print {
+  .section-reveal,
+  .char-fade {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}
+>>>>>>> 48a4aa68217759e712d0b03873bd00ab5ac2ef27

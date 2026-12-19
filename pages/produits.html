@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Produits — Back-Office</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@500;600;700&family=Great+Vibes&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../css/style.css" />
+  <link href="https://cdn.jsdelivr.net/npm/flowbite@2.5.2/dist/flowbite.min.css" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+  </style>
+</head>
+
+<body class="fond-emeraude min-h-screen text-[#0F2922]">
+
+  <!-- ==================== SIDEBAR EN VERRE DÉPOLI AU SURVOL ==================== -->
+  <aside id="sidebar-bankio" aria-label="Menu principal" class="sidebar-glass no-print">
+    <div>
+      <div class="pt-4 pb-2 flex items-center justify-between pr-4">
+        <a href="../dashboard.html" class="flex items-center">
+          <span class="w-[70px] shrink-0 flex items-center justify-center text-white">
+            <img src="../assets/images/logo.svg" alt="Logo" class="w-7 h-7 object-contain" />
+          </span>
+          <span class="label-nav font-bold text-base tracking-tight text-white">Back-Office</span>
+        </a>
+        <button type="button" id="btn-fermer-sidebar" aria-label="Fermer le menu" class="lg:hidden text-white/70 hover:text-white text-sm px-1.5 cursor-pointer">✕</button>
+      </div>
+
+      <p class="label-nav text-[11px] uppercase tracking-widest text-white/40 pl-5 mt-5 mb-2">Menu</p>
+
+      <nav class="space-y-1 text-sm">
+        <a href="../dashboard.html" class="flex items-center py-2.5 text-white/75 hover:text-white hover:bg-white/10 transition">
+          <span class="w-[70px] shrink-0 flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5.5v-6h-5v6H4a1 1 0 01-1-1v-9.5z" />
+            </svg>
+          </span>
+          <span class="label-nav pr-4">Tableau de bord</span>
+        </a>
+
+        <a href="categories.html" class="flex items-center py-2.5 text-white/75 hover:text-white hover:bg-white/10 transition">
+          <span class="w-[70px] shrink-0 flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10" />
+            </svg>
+          </span>
+          <span class="label-nav pr-4">Catégories</span>
+        </a>
+
+        <a href="produits.html" class="relative flex items-center py-2.5 bg-gradient-to-r from-white/15 to-transparent text-white font-medium transition">
+          <span class="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-6 bg-white rounded-r-full"></span>
+          <span class="w-[70px] shrink-0 flex items-center justify-center text-white">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 8l-9-5-9 5v8l9 5 9-5V8z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.3 8.2L12 13l8.7-4.8M12 21v-8" />
+            </svg>
+          </span>
+          <span class="label-nav flex-1 pr-4 flex items-center justify-between">
+            <span>Produits</span>
+            <span class="text-white/60 text-xs">›</span>
+          </span>
+        </a>
+
+        <a href="clients.html" class="flex items-center py-2.5 text-white/75 hover:text-white hover:bg-white/10 transition">
+          <span class="w-[70px] shrink-0 flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M22 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" />
+            </svg>
+          </span>
+          <span class="label-nav pr-4">Clients</span>
+        </a>
+
+        <a href="commandes.html" class="flex items-center py-2.5 text-white/75 hover:text-white hover:bg-white/10 transition">
+          <span class="w-[70px] shrink-0 flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <circle cx="9" cy="20" r="1.5" />
+              <circle cx="18" cy="20" r="1.5" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2 3h3l2.4 12h11.2l2-8H6" />
+            </svg>
+          </span>
+          <span class="label-nav pr-4">Commandes</span>
+        </a>
+
+        <a href="factures.html" class="flex items-center py-2.5 text-white/75 hover:text-white hover:bg-white/10 transition">
+          <span class="w-[70px] shrink-0 flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M14 2v6h6M8 13h8M8 17h5" />
+            </svg>
+          </span>
+          <span class="label-nav pr-4">Factures</span>
+        </a>
+
+        <a href="utilisateurs.html" class="flex items-center py-2.5 text-white/75 hover:text-white hover:bg-white/10 transition">
+          <span class="w-[70px] shrink-0 flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <circle cx="12" cy="8" r="4" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 20a7 7 0 0114 0" />
+            </svg>
+          </span>
+          <span class="label-nav pr-4">Utilisateurs</span>
+        </a>
+      </nav>
+    </div>
+
+    <div>
+      <div class="border-t border-white/10 my-3"></div>
+      <button type="button" id="btn-logout" title="Déconnexion" class="w-full flex items-center py-2.5 text-white/75 hover:text-white hover:bg-white/10 transition cursor-pointer">
+        <span class="w-[70px] shrink-0 flex items-center justify-center">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9" />
+          </svg>
+        </span>
+        <span class="label-nav text-sm font-medium pr-4">Déconnexion</span>
+      </button>
+
+      <div class="border-t border-white/10 pt-3 pb-3 flex items-center">
+        <span class="w-[70px] shrink-0 flex items-center justify-center">
+          <span id="sidebar-avatar" class="w-9 h-9 rounded-full bg-[#008060] text-white text-xs font-bold flex items-center justify-center">AD</span>
+        </span>
+        <div class="label-nav flex-1 min-w-0 pr-4 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <p id="user-info" class="text-xs font-semibold text-white truncate">Connecté</p>
+            <p id="sidebar-role" class="text-[11px] text-white/60 truncate">Session active</p>
+          </div>
+          <span class="text-white/50 text-xs">›</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ==================== ZONE PRINCIPALE ==================== -->
+  <div class="relative z-10 w-full max-w-[1440px] mx-auto p-4 md:p-6 lg:py-8 lg:pr-8 lg:pl-[96px] space-y-6">
+
+    <!-- En-tête en verre -->
+    <header class="widget-macos px-5 py-4 flex flex-wrap items-center justify-between gap-4 no-print">
+      <div class="flex items-center gap-3">
+        <button type="button" id="btn-menu-mobile" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-[#F8F5EE]/85 border border-white/70 text-[#0F2922] hover:bg-[#F8F5EE] cursor-pointer">
+          <span class="sr-only">Ouvrir le menu</span>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+        <div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <h1 class="text-2xl font-bold text-[#0F2922]">Produits</h1>
+            <span id="badge-total-alertes" class="hidden inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-red-100 text-[#D82C0D] border border-red-200"></span>
+          </div>
+          <p class="text-sm text-[#4A635B]">Gérez le catalogue produits, les catégories associées et les alertes de stock</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2.5">
+        <button type="button" id="export-csv" class="btn-verre">Exporter CSV</button>
+        <button type="button" id="btn-ajouter" class="btn-pilule">+ Ajouter un produit</button>
+      </div>
+    </header>
+
+    <!-- Widget macOS : Filtres + Tableau -->
+    <section class="widget-macos p-5">
+      <div class="widget-macos-interne p-4 mb-4 no-print">
+        <div class="flex flex-wrap items-end gap-3">
+          <div class="flex-1 min-w-[200px]">
+            <label for="recherche" class="block text-xs font-medium text-[#4A635B] mb-1">Rechercher</label>
+            <input type="search" id="recherche" placeholder="Nom, SKU, catégorie..." class="w-full rounded-xl border border-[#132A13]/15 bg-white px-3 py-2 text-sm text-[#0F2922] focus:border-[#008060] focus:outline-none" />
+          </div>
+          <div class="min-w-[160px]">
+            <label for="filtre0" class="block text-xs font-medium text-[#4A635B] mb-1">Catégorie</label>
+            <select id="filtre0" class="w-full rounded-xl border border-[#132A13]/15 bg-white px-3 py-2 text-sm text-[#0F2922] focus:border-[#008060] focus:outline-none"></select>
+          </div>
+          <div class="min-w-[160px]">
+            <label for="filtre1" class="block text-xs font-medium text-[#4A635B] mb-1">Statut</label>
+            <select id="filtre1" class="w-full rounded-xl border border-[#132A13]/15 bg-white px-3 py-2 text-sm text-[#0F2922] focus:border-[#008060] focus:outline-none"></select>
+          </div>
+        </div>
+      </div>
+
+      <div class="widget-macos-interne overflow-hidden">
+        <div class="table-wrapper overflow-x-auto">
+          <table class="w-full text-sm text-left">
+            <thead>
+              <tr id="entetes"></tr>
+            </thead>
+            <tbody id="corps"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 mt-4 pt-3 border-t border-[#132A13]/10 text-sm no-print">
+        <div class="flex items-center gap-1.5">
+          <span class="text-xs text-[#4A635B] mr-1">Afficher :</span>
+          <button type="button" data-taille="10" class="px-2.5 py-1 rounded-lg border border-[#132A13]/15 bg-white/80 text-xs font-medium cursor-pointer">10</button>
+          <button type="button" data-taille="25" class="px-2.5 py-1 rounded-lg border border-[#132A13]/15 bg-white/80 text-xs font-medium cursor-pointer">25</button>
+          <button type="button" data-taille="50" class="px-2.5 py-1 rounded-lg border border-[#132A13]/15 bg-white/80 text-xs font-medium cursor-pointer">50</button>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <span id="info" class="text-xs text-[#4A635B] mr-2">0 entrées</span>
+          <button type="button" id="precedent" class="px-2.5 py-1 rounded-lg border border-[#132A13]/15 bg-white/80 hover:bg-white disabled:opacity-40 cursor-pointer">‹</button>
+          <span class="text-xs font-medium text-[#0F2922]">Page <span id="numero-page" class="page-courante">1</span></span>
+          <button type="button" id="suivant" class="px-2.5 py-1 rounded-lg border border-[#132A13]/15 bg-white/80 hover:bg-white disabled:opacity-40 cursor-pointer">›</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- MODAL 1 : Ajouter / Modifier un produit -->
+  <div id="modal-form" class="hidden fixed inset-0 z-50 bg-[#0F2922]/50 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="modal-verre w-full max-w-lg p-6 my-8">
+      <h2 id="modal-form-titre" class="text-lg font-bold text-[#0F2922] mb-4">Ajouter un produit</h2>
+      <div id="form-erreur" class="hidden mb-4 rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-sm text-[#D82C0D]"></div>
+
+      <form id="form-produit" novalidate class="space-y-3.5">
+        <input type="hidden" id="prod-id" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="prod-nom" class="block text-sm font-medium mb-1">Nom <span class="text-[#D82C0D]">*</span></label>
+            <input type="text" id="prod-nom" placeholder="Ex: Dell Latitude 5540" class="w-full rounded-xl border border-[#132A13]/15 bg-white px-3 py-2 text-sm focus:border-[#008060] focus:outline-none" />
+          </div>
+          <div>
+            <label for="prod-sku" class="block text-sm font-medium mb-1">SKU <span class="text-[#D82C0D]">*</span></label>
+            <input type="text" id="prod-sku" placeholder="Ex: PRD-2026-081" class="w-full rounded-xl border border-[#132A13]/15 bg-white px-3 py-2 text-sm focus:border-[#008060] focus:outline-none" />
+          </div>
+        </div>
+
+        <div>
+          <label for="prod-categorie" class="block text-sm font-medium mb-1">Catégorie <span class="text-[#D82C0D]">*</span></label>
+          <select id="prod-categorie" class="w-full rounded-xl border border-[#132A13]/15 bg-white px-3 py-2 text-sm focus:border-[#008060] focus:outline-none"></select>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3">
+          <div>
+            <label for="prod-prix" class="block text-sm font-medium mb-1">Prix (DH) <span class="text-[#D82C0D]">*</span></label>
+            <input type="number" id="prod-prix" step="0.01" min="0" placeholder="0.00" class="w-full rounded-xl border border-[#132A13]/15 bg-white px-3 py-2 text-sm focus:border-[#008060] focus:outline-none" />
+          </div>
+          <div>
+            <label for="prod-stock" class="block text-sm font-medium mb-1">Stock <span class="text-[#D82C0D]">*</span></label>
+            <input type="number" id="prod-stock" min="0" placeholder="0" class="w-full rounded-xl border border-[#132A13]/15 bg-white px-3 py-2 text-sm focus:border-[#008060] focus:outline-none" />
+          </div>
+          <div>
+            <label for="prod-seuil" class="block text-sm font-medium mb-1">Seuil alerte <span class="text-[#D82C0D]">*</span></label>
+            <input type="number" id="prod-seuil" min="0" placeholder="5" class="w-full rounded-xl border border-[#132A13]/15 bg-white px-3 py-2 text-sm focus:border-[#008060] focus:outline-none" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="prod-statut" class="block text-sm font-medium mb-1">Statut</label>
+            <select id="prod-statut" class="w-full rounded-xl border border-[#132A13]/15 bg-white px-3 py-2 text-sm focus:border-[#008060] focus:outline-none">
+              <option value="Actif">Actif</option>
+              <option value="Inactif">Inactif</option>
+            </select>
+          </div>
+          <div>
+            <label for="prod-image" class="block text-sm font-medium mb-1">URL Image (optionnel)</label>
+            <input type="text" id="prod-image" placeholder="https://..." class="w-full rounded-xl border border-[#132A13]/15 bg-white px-3 py-2 text-sm focus:border-[#008060] focus:outline-none" />
+          </div>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" id="btn-annuler-form" class="btn-verre">Annuler</button>
+          <button type="submit" class="btn-pilule">Enregistrer</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 2 : Détails d'un produit -->
+  <div id="modal-details" class="hidden fixed inset-0 z-50 bg-[#0F2922]/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="modal-verre w-full max-w-md p-6">
+      <div class="flex items-center gap-4 mb-4">
+        <img id="detail-image" src="" alt="Produit" class="w-16 h-16 rounded-xl border border-[#132A13]/15 object-cover bg-white" />
+        <div class="min-w-0">
+          <h2 id="detail-nom" class="text-lg font-bold text-[#0F2922] truncate">Nom produit</h2>
+          <p id="detail-sku" class="text-xs text-[#4A635B]">SKU</p>
+          <div id="detail-badge-alerte" class="mt-1"></div>
+        </div>
+      </div>
+
+      <div class="space-y-2 text-sm border-t border-b border-[#132A13]/10 py-4">
+        <p><span class="text-[#4A635B]">ID :</span> <strong id="detail-id">-</strong></p>
+        <p><span class="text-[#4A635B]">Catégorie :</span> <strong id="detail-categorie">-</strong></p>
+        <p><span class="text-[#4A635B]">Prix :</span> <strong id="detail-prix">-</strong></p>
+        <p><span class="text-[#4A635B]">Stock actuel :</span> <strong id="detail-stock">-</strong></p>
+        <p><span class="text-[#4A635B]">Seuil d'alerte :</span> <strong id="detail-seuil">-</strong></p>
+        <p><span class="text-[#4A635B]">Statut :</span> <strong id="detail-statut">-</strong></p>
+        <p><span class="text-[#4A635B]">Date d'ajout :</span> <strong id="detail-date">-</strong></p>
+      </div>
+
+      <div class="flex justify-end mt-4">
+        <button type="button" id="btn-fermer-details" class="btn-pilule">Fermer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3 : Confirmation de suppression -->
+  <div id="modal-supprimer" class="hidden fixed inset-0 z-50 bg-[#0F2922]/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="modal-verre w-full max-w-md p-6">
+      <h2 class="text-lg font-bold text-[#D82C0D] mb-2">Supprimer le produit</h2>
+      <p id="supprimer-message" class="text-sm text-[#0F2922] mb-4"></p>
+      <div class="flex justify-end gap-2">
+        <button type="button" id="btn-annuler-supprimer" class="btn-verre">Annuler</button>
+        <button type="button" id="btn-confirmer-supprimer" class="px-4 py-2 rounded-full bg-[#D82C0D] hover:bg-red-700 text-white text-xs font-semibold cursor-pointer">Confirmer la suppression</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/flowbite@2.5.2/dist/flowbite.min.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/table.js"></script>
+  <script src="../js/produits.js"></script>
+</body>
+</html>

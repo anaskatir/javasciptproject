@@ -60,6 +60,8 @@ const Table = {
                 badge.className = 'badge badge-' + nomDeClasse(texte);
                 badge.textContent = texte;
                 cellule.appendChild(badge);
+            } else if (colonne.html) {
+                cellule.innerHTML = texte;
             } else {
                 cellule.textContent = texte;
             }
@@ -242,6 +244,10 @@ const Table = {
                 let symbole = '';
                 if (i === colonneTri) symbole = (sens === 1) ? '▲' : '▼';
                 fleches[i].textContent = symbole;
+            }
+
+            if (typeof lucide !== 'undefined') {
+                lucide.createIcons();
             }
         }
 

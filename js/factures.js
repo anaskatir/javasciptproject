@@ -1,5 +1,6 @@
 // Variable globale pour rafraîchir le tableau après chaque action
 let tableau = null;
+let factureCourante = null;
 
 // Récupérer les éléments HTML de la page
 const modalFacture = document.getElementById("modal-facture");
@@ -21,6 +22,9 @@ const formErreur = document.getElementById("form-erreur");
 const modalDetails = document.getElementById("modal-details");
 const contenuDetails = document.getElementById("contenu-details");
 const detailsLignes = document.getElementById("details-lignes");
+const zoneListeFactures = document.getElementById("zone-liste-factures");
+const vueFactureImprimable = document.getElementById("vue-facture-imprimable");
+const contenuImpression = document.getElementById("contenu-impression");
 
 // Arrondir un nombre à 2 décimales
 function arrondir2(nombre) {
@@ -223,6 +227,7 @@ function ouvrirModification(facture) {
 
 // 11. Afficher les DÉTAILS d'une facture (+ lignes de la commande si disponibles)
 function voirDetails(facture) {
+  factureCourante = facture;
   contenuDetails.innerHTML =
     "<dt>Numéro</dt><dd>" + facture.numero + "</dd>" +
     "<dt>Client</dt><dd>" + facture.clientNom + "</dd>" +
@@ -268,6 +273,91 @@ function voirDetails(facture) {
   }
 
   modalDetails.showModal();
+}
+
+// 11b. Ouvrir la vue facture imprimable dédiée (Signature Anas)
+function ouvrirVueImprimable(facture) {
+  if (!facture) return;
+
+  const commandes = voir(KEYS.COMMANDES);
+  let commandeLiee = null;
+  for (let i = 0; i < commandes.length; i++) {
+    if (String(commandes[i].id) === String(facture.commandeId)) {
+      commandeLiee = commandes[i];
+      break;
+    }
+  }
+
+  let lignesHtml = "";
+  if (commandeLiee && commandeLiee.lignes && commandeLiee.lignes.length > 0) {
+    for (let j = 0; j < commandeLiee.lignes.length; j++) {
+      const lig = commandeLiee.lignes[j];
+      const sousTotal = arrondir2(Number(lig.quantite) * Number(lig.prixUnitaire));
+      lignesHtml +=
+        '<tr class="border-b border-[#E1E3E5]">' +
+        '<td class="py-2.5 px-3 text-[#202223]">' + trouverNomProduit(lig.produitId) + "</td>" +
+        '<td class="py-2.5 px-3 text-right">' + lig.quantite + "</td>" +
+        '<td class="py-2.5 px-3 text-right">' + formaterMAD(lig.prixUnitaire) + "</td>" +
+        '<td class="py-2.5 px-3 text-right font-medium">' + formaterMAD(sousTotal) + "</td>" +
+        "</tr>";
+    }
+  } else {
+    lignesHtml =
+      '<tr><td colspan="4" class="py-3 px-3 text-center text-[#6D7175]">Prestation / Commande #' + facture.commandeId + "</td></tr>";
+  }
+
+  contenuImpression.innerHTML =
+    '<div class="flex flex-wrap justify-between gap-4 pb-6 mb-6 border-b border-[#E1E3E5]">' +
+    '  <div>' +
+    '    <h2 class="text-xl font-bold text-[#202223]">Back-Office Entreprise</h2>' +
+    '    <p class="text-xs text-[#6D7175] mt-1">EMSI Option 3IIR • Facturation</p>' +
+    '  </div>' +
+    '  <div class="text-right">' +
+    '    <p class="text-xs uppercase tracking-wider text-[#6D7175]">Facture</p>' +
+    '    <p class="text-lg font-bold text-[#008060]">' + facture.numero + "</p>" +
+    '    <p class="text-xs text-[#6D7175] mt-1">Statut : <strong class="text-[#202223]">' + facture.statut + "</strong></p>" +
+    '  </div>' +
+    '</div>' +
+    '<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6 text-sm">' +
+    '  <div>' +
+    '    <p class="text-xs uppercase tracking-wider text-[#6D7175] mb-1">Facturé à</p>' +
+    '    <p class="font-semibold text-[#202223]">' + facture.clientNom + "</p>" +
+    '    <p class="text-xs text-[#6D7175]">Commande liée : #' + facture.commandeId + "</p>" +
+    '  </div>' +
+    '  <div class="sm:text-right">' +
+    '    <p class="text-xs text-[#6D7175]">Date d\'émission : <strong class="text-[#202223]">' + facture.date + "</strong></p>" +
+    '    <p class="text-xs text-[#6D7175] mt-1">Date d\'échéance : <strong class="text-[#202223]">' + (facture.dateEcheance || "-") + "</strong></p>" +
+    '  </div>' +
+    '</div>' +
+    '<div class="border border-[#E1E3E5] rounded-lg overflow-hidden mb-6">' +
+    '  <table class="w-full text-sm text-left">' +
+    '    <thead class="bg-[#F9FAFB] text-xs uppercase text-[#6D7175] border-b border-[#E1E3E5]">' +
+    '      <tr>' +
+    '        <th class="py-2.5 px-3">Produit</th>' +
+    '        <th class="py-2.5 px-3 text-right">Qté</th>' +
+    '        <th class="py-2.5 px-3 text-right">Prix unitaire</th>' +
+    '        <th class="py-2.5 px-3 text-right">Total</th>' +
+    '      </tr>' +
+    '    </thead>' +
+    '    <tbody>' + lignesHtml + "</tbody>" +
+    '  </table>' +
+    '</div>' +
+    '<div class="flex justify-end">' +
+    '  <div class="w-full sm:w-64 space-y-2 text-sm">' +
+    '    <div class="flex justify-between text-[#6D7175]"><span>Montant HT</span><span>' + formaterMAD(facture.montantHT) + "</span></div>" +
+    '    <div class="flex justify-between text-[#6D7175]"><span>TVA (20%)</span><span>' + formaterMAD(facture.tva) + "</span></div>" +
+    '    <div class="flex justify-between pt-2 border-t border-[#E1E3E5] text-base font-bold text-[#202223]"><span>Total TTC</span><span>' + formaterMAD(facture.montantTTC) + "</span></div>" +
+    '  </div>' +
+    '</div>';
+
+  modalDetails.close();
+  zoneListeFactures.classList.add("hidden");
+  vueFactureImprimable.classList.remove("hidden");
+}
+
+function fermerVueImprimable() {
+  vueFactureImprimable.classList.add("hidden");
+  zoneListeFactures.classList.remove("hidden");
 }
 
 // 12. SUPPRIMER une facture (uniquement si Admin)
@@ -362,6 +452,13 @@ document.getElementById("btn-annuler").onclick = function () {
 };
 document.getElementById("btn-fermer-details").onclick = function () {
   modalDetails.close();
+};
+document.getElementById("btn-imprimer-details").onclick = function () {
+  ouvrirVueImprimable(factureCourante);
+};
+document.getElementById("btn-retour-liste").onclick = fermerVueImprimable;
+document.getElementById("btn-lancer-impression").onclick = function () {
+  window.print();
 };
 champCommande.onchange = quandCommandeChange;
 champHT.oninput = calculerMontants;

@@ -235,11 +235,24 @@ let indexArticleActif = 0;
 let categorieArticleActive = 'tous';
 
 const IMAGES_TOP_ARTICLES = {
+    1: 'assets/images/produits/dell-latitude-5540.png',
+    2: 'assets/images/produits/hp-elitebook-840-g10.png',
+    3: 'assets/images/produits/lenovo-thinkpad-t14-gen4.png',
+    4: 'assets/images/produits/apple-macbook-air-m3.png',
     5: 'assets/images/produits/asus-expertbook-b5.png',
-    29: 'assets/images/produits/intel-core-i7-14700k.png',
-    36: 'assets/images/produits/noctua-nh-d15.png',
+    6: 'assets/images/produits/hp-prodesk-400-g9.png',
+    7: 'assets/images/produits/dell-optiplex-7010.png',
+    8: 'assets/images/produits/lenovo-thinkcentre-neo-50s.png',
+    9: 'assets/images/produits/dell-ultrasharp-27.png',
+    10: 'assets/images/produits/lg-ultrawide-34.png',
+    11: 'assets/images/produits/samsung-viewfinity-s6.png',
+    12: 'assets/images/produits/hp-e24-g5.png',
     23: 'assets/images/produits/lacie-rugged-mini-4to.png',
-    24: 'assets/images/produits/crucial-16go-ddr5.png'
+    24: 'assets/images/produits/crucial-16go-ddr5.png',
+    25: 'assets/images/produits/corsair-vengeance-32go-ddr5.png',
+    26: 'assets/images/produits/kingston-fury-16go-ddr4.png',
+    29: 'assets/images/produits/intel-core-i7-14700k.png',
+    36: 'assets/images/produits/noctua-nh-d15.png'
 };
 
 const IMAGE_SECOURS_ARTICLE = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='18' fill='%23EAE4D3'/%3E%3Cpath d='M60 26L28 43v34l32 17 32-17V43L60 26z' fill='none' stroke='%230D3B2E' stroke-width='5' stroke-linejoin='round'/%3E%3Cpath d='M28 43l32 17 32-17M60 60v34' fill='none' stroke='%23008060' stroke-width='5' stroke-linejoin='round'/%3E%3C/svg%3E";
@@ -1353,4 +1366,200 @@ function initialiserRailResume() {
             fermerRailResume();
         }
     });
+}
+
+// ===== charts.js — Section Catalogue & Stock (Jauges segmentées minimalistes) =====
+
+// Crée une barre de bâtonnets verticaux avec fondu d'opacité sur les 3 derniers actifs
+function creerJaugeSegmentee(pourcentage, nbBatonnets, classeConteneur) {
+    const conteneur = document.createElement('div');
+    conteneur.className = classeConteneur || 'jauge-batonnets mb-5';
+
+    // Borner le pourcentage entre 0 et 100
+    let pct = Number(pourcentage) || 0;
+    if (pct < 0) pct = 0;
+    if (pct > 100) pct = 100;
+
+    const nbActifs = Math.round((pct / 100) * nbBatonnets);
+
+    for (let i = 0; i < nbBatonnets; i++) {
+        const baton = document.createElement('span');
+        baton.className = 'jauge-batonnet';
+
+        if (i < nbActifs) {
+            baton.classList.add('jauge-batonnet-actif');
+
+            // Fondu progressif sur les 3 derniers bâtonnets actifs
+            const distanceFin = nbActifs - i;
+            if (distanceFin === 1) baton.style.opacity = '0.25';
+            else if (distanceFin === 2) baton.style.opacity = '0.50';
+            else if (distanceFin === 3) baton.style.opacity = '0.75';
+            else baton.style.opacity = '1';
+        }
+
+        conteneur.appendChild(baton);
+    }
+
+    return conteneur;
+}
+
+// Affiche les 3 grandes jauges de catégories + le Top 5 produits vendus
+function afficherCatalogueMetriques() {
+    const produits = voir(KEYS.PRODUITS);
+    const categories = voir(KEYS.CATEGORIES);
+    const commandes = voir(KEYS.COMMANDES);
+
+    // 1. KPI : Produits en rupture (stock === 0) et en alerte (stock <= seuilAlerte)
+    let nbRupture = 0;
+    let nbAlerte = 0;
+    let stockTotal = 0;
+
+    for (let i = 0; i < produits.length; i++) {
+        const st = Number(produits[i].stock) || 0;
+        const seuil = Number(produits[i].seuilAlerte) || 0;
+        stockTotal += st;
+        if (st === 0) nbRupture++;
+        if (st <= seuil) nbAlerte++;
+    }
+
+    const elRupture = document.getElementById('kpi-ahmed-rupture');
+    const elAlerte = document.getElementById('kpi-ahmed-alerte');
+    if (elRupture) elRupture.textContent = nbRupture;
+    if (elAlerte) elAlerte.textContent = nbAlerte;
+
+    // 2. Calculer le stock par catégorie et garder les 3 premières
+    const stockParCat = {};
+    for (let i = 0; i < produits.length; i++) {
+        const catId = produits[i].categorieId;
+        stockParCat[catId] = (stockParCat[catId] || 0) + (Number(produits[i].stock) || 0);
+    }
+
+    const listeCat = [];
+    const clesCat = Object.keys(stockParCat);
+    for (let i = 0; i < clesCat.length; i++) {
+        const catId = clesCat[i];
+        let nomCat = 'Autre';
+        for (let c = 0; c < categories.length; c++) {
+            if (String(categories[c].id) === String(catId)) {
+                nomCat = categories[c].nom;
+                break;
+            }
+        }
+        listeCat.push({ nom: nomCat, total: stockParCat[catId] });
+    }
+
+    listeCat.sort(function (a, b) { return b.total - a.total; });
+    const top3Cat = listeCat.slice(0, 3);
+
+    const zoneJauges = document.getElementById('catalogue-jauges-categories');
+    if (zoneJauges) {
+        zoneJauges.innerHTML = '';
+
+        for (let i = 0; i < top3Cat.length; i++) {
+            const item = top3Cat[i];
+            const pourcentage = stockTotal > 0 ? Math.round((item.total / stockTotal) * 100) : 0;
+
+            const bloc = document.createElement('div');
+            bloc.className = 'bloc-jauge-segmentee';
+
+            // Échelle graduée 0 - 25 - 50 - 75 - 100
+            const echelle = document.createElement('div');
+            echelle.className = 'flex justify-between text-[10px] text-white/50 mb-2 font-mono';
+            echelle.innerHTML = '<span>0</span><span>25</span><span>50</span><span>75</span><span>100</span>';
+            bloc.appendChild(echelle);
+
+            // Barre de 20 bâtonnets
+            bloc.appendChild(creerJaugeSegmentee(pourcentage, 20, 'jauge-batonnets mb-5'));
+
+            // Grand chiffre clé fin
+            const chiffre = document.createElement('div');
+            chiffre.className = 'text-5xl font-light tracking-[-0.03em] text-[#F8F5EE] mb-2';
+            chiffre.textContent = pourcentage + '%';
+            bloc.appendChild(chiffre);
+
+            // Description propre dessous
+            const desc = document.createElement('div');
+            desc.className = 'text-xs leading-relaxed text-white/65';
+            desc.innerHTML =
+                '<p class="font-medium text-[#F8F5EE]">' + item.nom + '</p>' +
+                '<p>' + item.total + ' unités en stock • Catégorie #' + (i + 1) + ' du catalogue</p>';
+            bloc.appendChild(desc);
+
+            zoneJauges.appendChild(bloc);
+        }
+    }
+
+    // 3. Top 5 produits les plus vendus (avec mini-jauge de 15 bâtonnets)
+    const ventesParProd = {};
+    for (let i = 0; i < commandes.length; i++) {
+        const statut = String(commandes[i].statut || '').toLowerCase();
+        if (statut === 'annulée' || statut === 'annulee') continue;
+        const lignes = commandes[i].lignes || [];
+        for (let j = 0; j < lignes.length; j++) {
+            const pId = lignes[j].produitId;
+            ventesParProd[pId] = (ventesParProd[pId] || 0) + (Number(lignes[j].quantite) || 0);
+        }
+    }
+
+    const listeVentes = [];
+    const clesProd = Object.keys(ventesParProd);
+    for (let i = 0; i < clesProd.length; i++) {
+        const pId = clesProd[i];
+        let nomProd = 'Produit #' + pId;
+        for (let p = 0; p < produits.length; p++) {
+            if (String(produits[p].id) === String(pId)) {
+                nomProd = produits[p].nom;
+                break;
+            }
+        }
+        listeVentes.push({ nom: nomProd, valeur: ventesParProd[pId], unite: 'ventes' });
+    }
+
+    listeVentes.sort(function (a, b) { return b.valeur - a.valeur; });
+    let top5 = listeVentes.slice(0, 5);
+
+    // Secours si aucune commande : afficher les 5 produits avec le plus de stock
+    if (top5.length === 0) {
+        const copieProd = produits.slice().sort(function (a, b) {
+            return Number(b.stock) - Number(a.stock);
+        });
+        for (let i = 0; i < copieProd.length && i < 5; i++) {
+            top5.push({ nom: copieProd[i].nom, valeur: Number(copieProd[i].stock), unite: 'en stock' });
+        }
+    }
+
+    const zoneTop5 = document.getElementById('catalogue-top5-produits');
+    if (zoneTop5) {
+        zoneTop5.innerHTML = '';
+        const maxVal = top5.length > 0 && top5[0].valeur > 0 ? top5[0].valeur : 1;
+
+        for (let i = 0; i < top5.length; i++) {
+            const prod = top5[i];
+            const pct = Math.round((prod.valeur / maxVal) * 100);
+
+            const ligne = document.createElement('div');
+            ligne.className = 'grid grid-cols-12 items-center gap-3 text-xs';
+
+            const label = document.createElement('span');
+            label.className = 'col-span-5 sm:col-span-4 font-medium text-[#F8F5EE] truncate';
+            label.textContent = prod.nom;
+
+            const jaugeWrap = document.createElement('div');
+            jaugeWrap.className = 'col-span-4 sm:col-span-6';
+            jaugeWrap.appendChild(creerJaugeSegmentee(pct, 15, 'jauge-mini'));
+
+            const val = document.createElement('span');
+            val.className = 'col-span-3 sm:col-span-2 text-right font-light text-sm text-[#BEF264] tabular-nums';
+            val.textContent = prod.valeur + ' ' + prod.unite;
+
+            ligne.appendChild(label);
+            ligne.appendChild(jaugeWrap);
+            ligne.appendChild(val);
+            zoneTop5.appendChild(ligne);
+        }
+    }
+}
+
+function dessinerPartieAhmed() {
+    afficherCatalogueMetriques();
 }
