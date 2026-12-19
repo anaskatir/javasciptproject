@@ -88,6 +88,10 @@ function lancerPage() {
 
   // ---------- 6. Supprimer avec confirmation ----------
   function supprimerClient(client) {
+    if (typeof estAdmin === 'function' && !estAdmin()) {
+      alert('Action refusée : seul un administrateur peut supprimer un client.');
+      return;
+    }
     if (confirm('Supprimer le client "' + client.nom + '" ?')) {
       Donnees.remove(KEYS.CLIENTS, client.id);
       tableau.refresh();

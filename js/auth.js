@@ -75,6 +75,10 @@ function connecter(email,motDePasse)
   const user = chargerUtilisateurs().find((u)=> u.email.toLowerCase() === emailclean && u.motDePasse=== mdpclean)
   if(user)
   {
+    if(user.statut && user.statut.toLowerCase() !== "actif")
+    {
+      return { success: false, erreur: "Ce compte est inactif. Contactez un administrateur." }
+    }
     const session =
     {
       id :user.id,

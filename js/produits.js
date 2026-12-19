@@ -14,7 +14,7 @@ function getEtatStock(stock, seuil) {
 }
 
 function remplirSelectCategories() {
-  const options = voir(KEYS.CATEGORIES).map((c) => `<option value="${c.id}">${c.icone} ${c.nom}</option>`).join("")
+  const options = voir(KEYS.CATEGORIES).map((c) => `<option value="${c.id}">${c.nom}</option>`).join("")
   $("prod-categorie").innerHTML = '<option value="">-- Choisir une catégorie --</option>' + options
 }
 
@@ -41,7 +41,7 @@ function voirProduit(prod) {
   $("detail-sku").textContent = "SKU : " + prod.sku
   $("detail-id").textContent = prod.id
   $("detail-categorie").textContent = getNomCategorie(prod.categorieId)
-  $("detail-prix").textContent = prod.prix + " DH"
+  $("detail-prix").textContent = prod.prix + " MAD"
   $("detail-stock").textContent = prod.stock
   $("detail-seuil").textContent = prod.seuilAlerte
   $("detail-statut").textContent = prod.statut
@@ -139,7 +139,7 @@ demarrer("../data").then(() => {
       { key: "sku", label: "SKU" },
       { key: "nom", label: "Produit" },
       { key: "categorieNom", label: "Catégorie" },
-      { key: "prix", label: "Prix", format: (p) => p.prix + " DH" },
+      { key: "prix", label: "Prix", format: (p) => p.prix + " MAD" },
       { key: "stock", label: "Stock" },
       { key: "seuilAlerte", label: "Seuil" },
       { key: "etatStock", label: "État stock", badge: true }

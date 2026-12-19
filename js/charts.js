@@ -760,7 +760,7 @@ function afficherCarrouselCategories() {
                 '</div>' +
             '</div>' +
             '<div class="flex items-center justify-between pt-2 text-xs" style="border-top: 1px solid rgba(255, 255, 255, 0.12);">' +
-                '<strong class="font-bold">' + Math.round(cat.total).toLocaleString('fr-FR') + ' DH</strong>' +
+                '<strong class="font-bold">' + Math.round(cat.total).toLocaleString('fr-FR') + ' MAD</strong>' +
                 '<span class="texte-sub">' + cat.unites + ' ventes</span>' +
             '</div>';
 
