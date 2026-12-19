@@ -1697,11 +1697,6 @@ button.btn-supprimer:hover {
 .section-sombre-halo .badge-inactif {
   background: rgba(248, 113, 113, 0.18);
   color: #FCA5A5;
-<<<<<<< HEAD
-<<<<<<< HEAD
-}
-=======
-=======
 }
 
 /* =====================================================================
@@ -1805,6 +1800,7 @@ a.btn-verre:hover {
 }
 
 @media print {
+
   .widget-macos,
   .widget-macos-interne {
     background: #FFFFFF !important;
@@ -1853,7 +1849,6 @@ a.btn-verre:hover {
 
 .section-sombre-halo .jauge-batonnet-actif {
   background-color: #34D399;
->>>>>>> 48a4aa68217759e712d0b03873bd00ab5ac2ef27
 }
 
 /* ---------- Rail porte-bons & 6 tickets suspendus — Résumé en direct (Anas) ---------- */
@@ -1862,6 +1857,7 @@ a.btn-verre:hover {
     opacity: 0;
     transform: translateY(-40px);
   }
+
   100% {
     opacity: 1;
     transform: translateY(0);
@@ -1873,14 +1869,17 @@ a.btn-verre:hover {
     opacity: 0;
     transform: translateY(-18px) rotate(5deg);
   }
+
   35% {
     opacity: 1;
     transform: translateY(0) rotate(-3deg);
   }
+
   68% {
     opacity: 1;
     transform: translateY(0) rotate(1.5deg);
   }
+
   100% {
     opacity: 1;
     transform: translateY(0) rotate(0deg);
@@ -2042,9 +2041,6 @@ button[type="button"].btn-scroll-rail:hover {
   background: #BEF264;
   transition: transform 0.15s ease, width 0.2s ease;
 }
-<<<<<<< HEAD
->>>>>>> 368f8d91a89cdb7fa6d684a52e26de5e885d2e69
-=======
 
 /* =====================================================================
    ANIMATIONS AU SCROLL & TITRES CARACTÈRE PAR CARACTÈRE (Anas)
@@ -2085,6 +2081,7 @@ button[type="button"].btn-scroll-rail:hover {
 
 /* Accessibilité : respecter la préférence de réduction des animations */
 @media (prefers-reduced-motion: reduce) {
+
   .section-reveal,
   .char-fade {
     opacity: 1;
@@ -2096,6 +2093,7 @@ button[type="button"].btn-scroll-rail:hover {
 
 /* Impression : toujours rendre visibles toutes les sections */
 @media print {
+
   .section-reveal,
   .char-fade {
     opacity: 1 !important;
@@ -2103,4 +2101,3 @@ button[type="button"].btn-scroll-rail:hover {
     filter: none !important;
   }
 }
->>>>>>> 48a4aa68217759e712d0b03873bd00ab5ac2ef27

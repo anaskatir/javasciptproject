@@ -78,7 +78,7 @@ function lancerPage() {
     // On remplit la liste déroulante avec tous les produits
     const optionVide = document.createElement('option');
     optionVide.value = '';
-    optionVide.textContent = '— Choisir un produit —';
+    optionVide.textContent = ' Choisir un produit ';
     listeProduits.appendChild(optionVide);
     const produits = Donnees.getAll(KEYS.PRODUITS);
     for (let i = 0; i < produits.length; i++) {
@@ -190,7 +190,7 @@ function lancerPage() {
     listeClients.innerHTML = '';
     const optionVide = document.createElement('option');
     optionVide.value = '';
-    optionVide.textContent = '— Choisir un client —';
+    optionVide.textContent = ' Choisir un client ';
     listeClients.appendChild(optionVide);
     const clients = Donnees.getAll(KEYS.CLIENTS);
     for (let i = 0; i < clients.length; i++) {
