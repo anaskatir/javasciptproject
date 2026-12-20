@@ -30,6 +30,10 @@ function prochainId() {
 
 // 2. Ouvrir la fenêtre pour AJOUTER un utilisateur
 function ouvrirAjout() {
+  if (typeof estAdmin === "function" && !estAdmin()) {
+    Table.afficherMessage("Action refusée", "Seul un administrateur peut ajouter un utilisateur.");
+    return;
+  }
   modalTitre.textContent = "Ajouter un utilisateur";
   champId.value = "";
   champNom.value = "";
@@ -43,6 +47,10 @@ function ouvrirAjout() {
 
 // 3. Ouvrir la fenêtre pour MODIFIER un utilisateur (pré-remplie)
 function ouvrirModification(utilisateur) {
+  if (typeof estAdmin === "function" && !estAdmin()) {
+    Table.afficherMessage("Action refusée", "Seul un administrateur peut modifier un utilisateur.");
+    return;
+  }
   modalTitre.textContent = "Modifier l'utilisateur";
   champId.value = utilisateur.id;
   champNom.value = utilisateur.nom;
@@ -93,6 +101,10 @@ function supprimerUtilisateur(utilisateur) {
 // 6. Enregistrer le formulaire (Ajout ou Modification)
 function enregistrerUtilisateur(event) {
   event.preventDefault();
+  if (typeof estAdmin === "function" && !estAdmin()) {
+    Table.afficherMessage("Action refusée", "Seul un administrateur peut gérer les utilisateurs.");
+    return;
+  }
 
   const nom = champNom.value.trim();
   const email = champEmail.value.trim().toLowerCase();
@@ -153,7 +165,14 @@ function enregistrerUtilisateur(event) {
 }
 
 // 7. Brancher les boutons et lancer le tableau
-document.getElementById("btn-ajouter").onclick = ouvrirAjout;
+const btnAjouter = document.getElementById("btn-ajouter");
+if (btnAjouter) {
+  if (typeof estAdmin === "function" && !estAdmin()) {
+    btnAjouter.hidden = true;
+  } else {
+    btnAjouter.onclick = ouvrirAjout;
+  }
+}
 document.getElementById("btn-annuler").onclick = function () {
   modalUtilisateur.close();
 };

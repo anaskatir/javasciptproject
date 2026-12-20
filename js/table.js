@@ -28,12 +28,14 @@ const Table = {
             listesFiltres.push(document.getElementById('filtre' + i));
         }
 
-        // Contrôle des rôles : seul un Admin peut supprimer
-        const estAutoriseSupprimer = (typeof estAdmin !== 'function' || estAdmin());
-        const onView = actions ? actions.view : cfg.onView;
-        const onEdit = actions ? actions.edit : cfg.onEdit;
+        // Contrôle des rôles : seul un Admin a accès aux actions (Voir, Modifier, Supprimer)
+        const estAutoriseActions = (typeof estAdmin !== 'function' || estAdmin());
+        const onViewBrut = actions ? actions.view : cfg.onView;
+        const onEditBrut = actions ? actions.edit : cfg.onEdit;
         const onDeleteBrut = actions ? actions.remove : cfg.onDelete;
-        const onDelete = (onDeleteBrut && estAutoriseSupprimer) ? onDeleteBrut : null;
+        const onView = (onViewBrut && estAutoriseActions) ? onViewBrut : null;
+        const onEdit = (onEditBrut && estAutoriseActions) ? onEditBrut : null;
+        const onDelete = (onDeleteBrut && estAutoriseActions) ? onDeleteBrut : null;
         const hasActions = Boolean(onView || onEdit || onDelete);
 
         // ---------- 3. Petites fonctions utiles ----------

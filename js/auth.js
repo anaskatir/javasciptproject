@@ -220,6 +220,44 @@ else
         }
       })
     }
+
+    // Mode lecture seule pour le rôle User : masquer ajout/création et bloquer la soumission CRUD
+    if(!estAdmin())
+    {
+      const btnAjouterPage = document.getElementById("btn-ajouter")
+      if(btnAjouterPage)
+      {
+        btnAjouterPage.hidden = true
+      }
+      const panneauCommande = document.getElementById("f-commande")
+      if(panneauCommande)
+      {
+        panneauCommande.hidden = true
+      }
+      const idsFormulairesCrud = [
+        "form-categorie",
+        "form-produit",
+        "f-client",
+        "f-commande",
+        "form-facture",
+        "form-utilisateur"
+      ]
+      for(let i = 0; i < idsFormulairesCrud.length; i++)
+      {
+        const formCrud = document.getElementById(idsFormulairesCrud[i])
+        if(formCrud)
+        {
+          formCrud.addEventListener("submit", function(e) {
+            e.preventDefault()
+            e.stopImmediatePropagation()
+            if(typeof Table !== "undefined" && typeof Table.afficherMessage === "function")
+            {
+              Table.afficherMessage("Action refusée", "Votre compte est en mode lecture seule (Admin requis).")
+            }
+          }, true)
+        }
+      }
+    }
   }
 }
 
