@@ -89,13 +89,17 @@ function lancerPage() {
   // ---------- 6. Supprimer avec confirmation ----------
   function supprimerClient(client) {
     if (typeof estAdmin === 'function' && !estAdmin()) {
-      alert('Action refusée : seul un administrateur peut supprimer un client.');
+      Table.afficherMessage('Action refusée', 'Seul un administrateur peut supprimer un client.');
       return;
     }
-    if (confirm('Supprimer le client "' + client.nom + '" ?')) {
-      Donnees.remove(KEYS.CLIENTS, client.id);
-      tableau.refresh();
-    }
+    Table.confirmerSuppression(
+      'Supprimer le client',
+      'Voulez-vous vraiment supprimer le client "' + client.nom + '" ? Cette action est irréversible.',
+      function () {
+        Donnees.remove(KEYS.CLIENTS, client.id);
+        tableau.refresh();
+      }
+    );
   }
 }
 

@@ -68,17 +68,7 @@ const Table = {
             return cellule;
         }
 
-        // Fabrique un bouton d'action (style icône Mohammed ou style texte Anas/Ahmed)
-        function creerBoutonIcone(icone, titre, classe, fonction, ligne) {
-            const bouton = document.createElement('button');
-            bouton.type = 'button';
-            bouton.className = classe ? 'bouton-icone ' + classe : 'bouton-icone';
-            bouton.textContent = icone;
-            bouton.title = titre;
-            bouton.onclick = function () { fonction(ligne); };
-            return bouton;
-        }
-
+        // Fabrique un bouton d'action texte harmonisé (Voir / Modifier / Supprimer)
         function creerBoutonTexte(texte, classe, fonction, ligne) {
             const bouton = document.createElement('button');
             bouton.type = 'button';
@@ -102,7 +92,6 @@ const Table = {
             }
             if (hasActions) {
                 const thActions = document.createElement('th');
-                if (actions) thActions.className = 'colonne-actions';
                 thActions.textContent = 'Actions';
                 ligneEntetes.appendChild(thActions);
             }
@@ -209,19 +198,10 @@ const Table = {
 
                 if (hasActions) {
                     const tdActions = document.createElement('td');
-                    if (actions) {
-                        // Syntaxe Mohammed : cfg.actions ({ view, edit, remove })
-                        tdActions.className = 'cellule-actions';
-                        if (onView) tdActions.appendChild(creerBoutonIcone('👁', 'Voir détails', '', onView, ligne));
-                        if (onEdit) tdActions.appendChild(creerBoutonIcone('✎', 'Modifier', '', onEdit, ligne));
-                        if (onDelete) tdActions.appendChild(creerBoutonIcone('🗑', 'Supprimer', 'btn-supprimer', onDelete, ligne));
-                    } else {
-                        // Syntaxe Anas / Ahmed : onView, onEdit, onDelete
-                        tdActions.className = 'actions';
-                        if (onView) tdActions.appendChild(creerBoutonTexte('Voir', 'btn-voir', onView, ligne));
-                        if (onEdit) tdActions.appendChild(creerBoutonTexte('Modifier', 'btn-modifier', onEdit, ligne));
-                        if (onDelete) tdActions.appendChild(creerBoutonTexte('Supprimer', 'btn-supprimer', onDelete, ligne));
-                    }
+                    tdActions.className = 'actions';
+                    if (onView) tdActions.appendChild(creerBoutonTexte('Voir', 'btn-voir', onView, ligne));
+                    if (onEdit) tdActions.appendChild(creerBoutonTexte('Modifier', 'btn-modifier', onEdit, ligne));
+                    if (onDelete) tdActions.appendChild(creerBoutonTexte('Supprimer', 'btn-supprimer', onDelete, ligne));
                     tr.appendChild(tdActions);
                 }
                 corps.appendChild(tr);
@@ -328,5 +308,91 @@ const Table = {
         construireEntetes();
         afficher();
         return { refresh: afficher, exportCSV: exporterCSV };
+    },
+
+    // ---------- 11. Modale partagée (confirmation suppression & messages) ----------
+    obtenirModaleConfirmation: function () {
+        let overlay = document.getElementById('modal-confirmation-globale');
+        if (overlay) return overlay;
+
+        overlay = document.createElement('div');
+        overlay.id = 'modal-confirmation-globale';
+        overlay.className = 'hidden fixed inset-0 z-50 bg-[#0F2922]/50 backdrop-blur-sm flex items-center justify-center p-4';
+        overlay.setAttribute('role', 'dialog');
+        overlay.setAttribute('aria-modal', 'true');
+        overlay.innerHTML =
+            '<div class="modal-verre w-full max-w-md p-6">' +
+                '<h2 id="modal-conf-titre" class="text-lg font-bold text-[#D82C0D] mb-2"></h2>' +
+                '<p id="modal-conf-message" class="text-sm text-[#0F2922] mb-4"></p>' +
+                '<div class="flex justify-end gap-2">' +
+                    '<button type="button" id="modal-conf-annuler" class="btn-verre">Annuler</button>' +
+                    '<button type="button" id="modal-conf-valider" class="btn-danger-pilule">Confirmer la suppression</button>' +
+                    '<button type="button" id="modal-conf-fermer" class="btn-pilule" hidden>Fermer</button>' +
+                '</div>' +
+            '</div>';
+
+        document.body.appendChild(overlay);
+
+        function fermerModale() {
+            overlay.classList.add('hidden');
+        }
+
+        overlay.addEventListener('click', function (event) {
+            if (event.target === overlay) fermerModale();
+        });
+
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape' && !overlay.classList.contains('hidden')) {
+                fermerModale();
+            }
+        });
+
+        return overlay;
+    },
+
+    confirmerSuppression: function (titre, message, surConfirmer) {
+        const overlay = Table.obtenirModaleConfirmation();
+        const elTitre = document.getElementById('modal-conf-titre');
+        const elMessage = document.getElementById('modal-conf-message');
+        const btnAnnuler = document.getElementById('modal-conf-annuler');
+        const btnValider = document.getElementById('modal-conf-valider');
+        const btnFermer = document.getElementById('modal-conf-fermer');
+
+        elTitre.textContent = titre;
+        elMessage.textContent = message;
+        btnAnnuler.hidden = false;
+        btnValider.hidden = false;
+        btnFermer.hidden = true;
+
+        btnAnnuler.onclick = function () {
+            overlay.classList.add('hidden');
+        };
+        btnValider.onclick = function () {
+            overlay.classList.add('hidden');
+            if (typeof surConfirmer === 'function') surConfirmer();
+        };
+
+        overlay.classList.remove('hidden');
+    },
+
+    afficherMessage: function (titre, message) {
+        const overlay = Table.obtenirModaleConfirmation();
+        const elTitre = document.getElementById('modal-conf-titre');
+        const elMessage = document.getElementById('modal-conf-message');
+        const btnAnnuler = document.getElementById('modal-conf-annuler');
+        const btnValider = document.getElementById('modal-conf-valider');
+        const btnFermer = document.getElementById('modal-conf-fermer');
+
+        elTitre.textContent = titre;
+        elMessage.textContent = message;
+        btnAnnuler.hidden = true;
+        btnValider.hidden = true;
+        btnFermer.hidden = false;
+
+        btnFermer.onclick = function () {
+            overlay.classList.add('hidden');
+        };
+
+        overlay.classList.remove('hidden');
     }
 };

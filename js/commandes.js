@@ -303,13 +303,17 @@ function lancerPage() {
   // ---------- 10. Supprimer avec confirmation ----------
   function supprimerCommande(ligneTableau) {
     if (typeof estAdmin === 'function' && !estAdmin()) {
-      alert('Action refusée : seul un administrateur peut supprimer une commande.');
+      Table.afficherMessage('Action refusée', 'Seul un administrateur peut supprimer une commande.');
       return;
     }
-    if (confirm('Supprimer la commande ' + Outils.numeroCommande(ligneTableau.id, ligneTableau.date) + ' ?')) {
-      Donnees.remove(KEYS.COMMANDES, ligneTableau.id);
-      tableau.refresh();
-    }
+    Table.confirmerSuppression(
+      'Supprimer la commande',
+      'Voulez-vous vraiment supprimer la commande ' + Outils.numeroCommande(ligneTableau.id, ligneTableau.date) + ' ? Cette action est irréversible.',
+      function () {
+        Donnees.remove(KEYS.COMMANDES, ligneTableau.id);
+        tableau.refresh();
+      }
+    );
   }
 
   remettreEnModeCreation();

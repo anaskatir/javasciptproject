@@ -963,15 +963,18 @@ function initialiserTableauFactures() {
 
     function supprimerFacture(facture) {
         if (typeof estAdmin === 'function' && !estAdmin()) {
-            alert('Action refusée : seul un administrateur peut supprimer une facture.');
+            Table.afficherMessage('Action refusée', 'Seul un administrateur peut supprimer une facture.');
             return;
         }
-        const ok = confirm('Supprimer la facture ' + facture.numero + ' ?');
-        if (ok) {
-            supprimer(KEYS.FACTURES, facture.id);
-            if (tableauFactures) tableauFactures.refresh();
-            dessinerPartieAnas();
-        }
+        Table.confirmerSuppression(
+            'Supprimer la facture',
+            'Voulez-vous vraiment supprimer la facture ' + facture.numero + ' ? Cette action est irréversible.',
+            function () {
+                supprimer(KEYS.FACTURES, facture.id);
+                if (tableauFactures) tableauFactures.refresh();
+                dessinerPartieAnas();
+            }
+        );
     }
 
     tableauFactures = Table.init({

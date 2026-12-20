@@ -1815,6 +1815,39 @@ a.btn-verre:hover {
   border-color: rgba(0, 128, 96, 0.35);
 }
 
+.btn-danger-pilule,
+button.btn-danger-pilule,
+button[type="button"].btn-danger-pilule,
+button[type="submit"].btn-danger-pilule {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1.1rem;
+  border-radius: 9999px;
+  background-color: #D82C0D;
+  color: #FFFFFF;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  border: 0;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(216, 44, 13, 0.25);
+  transition: background-color 0.15s ease;
+}
+
+.btn-danger-pilule:hover,
+button.btn-danger-pilule:hover,
+button[type="button"].btn-danger-pilule:hover,
+button[type="submit"].btn-danger-pilule:hover {
+  background-color: #B91C1C;
+}
+
+.btn-pilule.hidden,
+.btn-verre.hidden,
+.btn-danger-pilule.hidden {
+  display: none !important;
+}
+
 .widget-macos .table-wrapper th {
   background: rgba(19, 42, 19, 0.05);
   color: #0F2922;

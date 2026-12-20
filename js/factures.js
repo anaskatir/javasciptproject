@@ -363,15 +363,18 @@ function fermerVueImprimable() {
 // 12. SUPPRIMER une facture (uniquement si Admin)
 function supprimerFacture(facture) {
   if (typeof estAdmin === "function" && !estAdmin()) {
-    alert("Action refusée : seul un administrateur peut supprimer une facture.");
+    Table.afficherMessage("Action refusée", "Seul un administrateur peut supprimer une facture.");
     return;
   }
-  const confirme = confirm("Voulez-vous vraiment supprimer la facture " + facture.numero + " ?");
-  if (confirme) {
-    supprimer(KEYS.FACTURES, facture.id);
-    tableau.refresh();
-    mettreAJourResume();
-  }
+  Table.confirmerSuppression(
+    "Supprimer la facture",
+    "Voulez-vous vraiment supprimer la facture " + facture.numero + " ? Cette action est irréversible.",
+    function () {
+      supprimer(KEYS.FACTURES, facture.id);
+      tableau.refresh();
+      mettreAJourResume();
+    }
+  );
 }
 
 // 13. Enregistrer le formulaire (Ajout ou Modification)

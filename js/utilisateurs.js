@@ -69,22 +69,25 @@ function voirDetails(utilisateur) {
 function supprimerUtilisateur(utilisateur) {
   // Contrôle des rôles : un User ne peut pas supprimer
   if (!estAdmin()) {
-    alert("Action refusée : seul un administrateur peut supprimer.");
+    Table.afficherMessage("Action refusée", "Seul un administrateur peut supprimer un utilisateur.");
     return;
   }
 
   // Empêcher de supprimer le compte actuellement connecté
   const session = getsession();
   if (session && String(session.id) === String(utilisateur.id)) {
-    alert("Vous ne pouvez pas supprimer votre propre compte connecté.");
+    Table.afficherMessage("Action refusée", "Vous ne pouvez pas supprimer votre propre compte connecté.");
     return;
   }
 
-  const confirme = confirm("Voulez-vous vraiment supprimer " + utilisateur.nom + " ?");
-  if (confirme) {
-    supprimer(KEYS.UTILISATEURS, utilisateur.id);
-    tableau.refresh();
-  }
+  Table.confirmerSuppression(
+    "Supprimer l'utilisateur",
+    'Voulez-vous vraiment supprimer l\'utilisateur "' + utilisateur.nom + '" ? Cette action est irréversible.',
+    function () {
+      supprimer(KEYS.UTILISATEURS, utilisateur.id);
+      tableau.refresh();
+    }
+  );
 }
 
 // 6. Enregistrer le formulaire (Ajout ou Modification)
